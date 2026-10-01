@@ -117,10 +117,12 @@ Static training samples are captured only through an explicit user action to avo
 - `Space` requests a capture.
 - The system collects a short window of approximately 0.5 seconds of valid feature frames.
 - The window is accepted only if the hand remains sufficiently stable.
-- A representative sample is produced from the accepted window (robust aggregate, e.g. median across frames for continuous feature arrays).
+- Calculate the coordinate-wise median normalized pose as a robust center, then choose the actual valid `HandFeatures` frame nearest to that center by RMS over all 63 normalized landmark coordinates. This pose medoid is the representative sample; ties select the earliest frame in capture order.
 - If stability is insufficient, the capture is rejected and nothing is written.
 
 The system must not save one arbitrary instantaneous frame merely because the key was pressed.
+
+Coordinator Ruling CR-001: a synthetic component-wise median may violate the `HandFeatures` normalization invariant even when every source frame is valid. The median pose is therefore only a selection reference; the representative copies the selected real frame's numeric features and retains its feature timestamp. The capture timestamp records window completion, and handedness remains window-level majority metadata.
 
 ### 8.2 Storage
 
@@ -184,7 +186,7 @@ Test without a physical camera:
 - zero/near-zero normalization scale is rejected safely;
 - stable capture windows are accepted;
 - moving/unstable windows are rejected;
-- representative capture aggregation is deterministic;
+- representative pose-medoid selection and independent feature copies are deterministic;
 - serialization round-trips without silently changing values.
 
 ### Manual integration check

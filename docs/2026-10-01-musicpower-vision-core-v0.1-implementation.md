@@ -228,6 +228,7 @@ Report: changed paths, tests, commit SHA if available, exact produced feature sh
 **Ownership / mutation scope:**
 
 - Create/modify only: `src/musicpower/vision/motion.py`, `src/musicpower/vision/stability.py`, `src/musicpower/vision/capture.py`, `tests/test_motion.py`, `tests/test_stability.py`, `tests/test_capture.py`.
+- Coordinator Ruling CR-001 additionally authorizes the focused representative-contract edits in `docs/2026-10-01-musicpower-vision-core-v0.1-design.md` and this implementation plan, plus the task report `docs/agent-reports/agent-c-motion-capture-task3.md`.
 - Task 1/2 files are read-only.
 
 **Interfaces:**
@@ -239,7 +240,7 @@ Report: changed paths, tests, commit SHA if available, exact produced feature sh
   - `StabilityMetrics` with `frame_count`, `valid_fraction`, `duration_s`, `wrist_radius`, `pose_rms`, `is_stable`;
   - `assess_stability(valid_frames: Sequence[HandFeatures], total_observations: int, duration_s: float, config: StabilityConfig) -> StabilityMetrics`;
   - `CaptureState` enum: `READY`, `CAPTURING`, `ACCEPTED`, `REJECTED_UNSTABLE`, `REJECTED_NO_HAND`;
-  - `CapturedSample` containing `schema_version="0.1"`, label, capture timestamp, handedness, representative `HandFeatures`, stability metrics;
+  - `CapturedSample` containing `schema_version="0.1"`, `label`, `capture_timestamp_s` (completion time), `handedness`, `features` (representative `HandFeatures` retaining the selected source timestamp), and `stability` metrics;
   - `CaptureController.state: CaptureState`;
   - `CaptureController.request(label: str, timestamp_s: float)`;
   - `CaptureController.update(features: HandFeatures | None, timestamp_s: float) -> CapturedSample | None`.
@@ -274,16 +275,26 @@ Expected: PASS.
 
 - [ ] **Step 7: Add failing capture-controller tests**
 
-Cover: `Space` equivalent request enters `CAPTURING`; no immediate single-frame acceptance; finish only when elapsed time reaches 0.5 s; no-hand/insufficient-valid window -> `REJECTED_NO_HAND`; unstable -> `REJECTED_UNSTABLE`; stable -> exactly one `CapturedSample` and `ACCEPTED`; median aggregation deterministic; handedness chosen by majority of non-None frames; requesting while already capturing does not start a second overlapping capture.
+Cover: `Space` equivalent request enters `CAPTURING`; no immediate single-frame acceptance; finish only when elapsed time reaches 0.5 s; no-hand/insufficient-valid window -> `REJECTED_NO_HAND`; unstable -> `REJECTED_UNSTABLE`; stable -> exactly one `CapturedSample` and `ACCEPTED`; deterministic pose-medoid selection and source-array copies; selected source feature timestamp versus completion capture timestamp; handedness chosen by majority of non-None frames; requesting while already capturing does not start a second overlapping capture.
+
+CR-001 regression: build a stability-accepted window with valid unit-normalized source poses but a synthetic median with zero/unsafe 0->9 scale, using the legal `max_pose_rms=0.2`. It must return a valid real medoid, enter `ACCEPTED`, emit once, preserve independent copies and allow a later request. Add this failing regression before correcting an existing median implementation.
 
 - [ ] **Step 8: Run capture tests and observe failure**
 
 Run: `python -m pytest tests/test_capture.py -q`
 Expected: FAIL.
 
-- [ ] **Step 9: Implement capture controller and representative median aggregation**
+- [ ] **Step 9: Implement capture controller and representative pose medoid (CR-001)**
 
-For optional acceleration, aggregate only available non-`None` values; keep `None` if none exist. Re-normalize median `palm_normal` if nonzero.
+For an accepted window, keep valid `HandFeatures` in original capture order and:
+
+1. Compute the coordinate-wise median of their `(21,3)` `normalized_landmarks`. This synthetic pose is only the selection reference and is never returned as representative landmarks.
+2. For each source frame compute `sqrt(mean((frame.normalized_landmarks - median_pose) ** 2))` across all 63 XYZ coordinates.
+3. Select the actual source frame with minimum score; an exact tie selects the earliest frame in capture order (NumPy `argmin` first-occurrence semantics).
+4. Construct a new `HandFeatures` with independent copies of that selected real frame's `normalized_landmarks`, `bone_vectors`, `joint_angles_rad`, `finger_distances`, `palm_center`, `palm_normal`, `wrist_position`, `wrist_velocity` and `wrist_acceleration`. Preserve `None` acceleration when the selected frame has `None`; otherwise copy its array. Preserve the selected palm normal exactly. Do not median-aggregate numerical features, re-normalize the selected normal or recompute Agent B features.
+5. Preserve the selected source frame's `HandFeatures.timestamp_s`. Set `CapturedSample.capture_timestamp_s` to capture completion time. Resolve window-level handedness by majority of non-`None` labels, breaking ties with the first encountered tied winning label; all `None` yields `None`. Use this resolved handedness in both the new `HandFeatures` and `CapturedSample`, even if it overrides the selected frame's handedness metadata.
+
+A synthetic component-wise median is not closed under the `HandFeatures` normalization invariant: valid source poses can yield a median with zero/unsafe 0->9 scale. Selecting a real pose medoid preserves source validity and coherent numeric features. Keep Agent A/B contracts and normalization unchanged, and keep all stability formulas and inclusive thresholds unchanged. In particular, configurable `max_pose_rms=0.2` remains legal; no undocumented upper bound or post-stability rejection is added.
 
 - [ ] **Step 10: Run Task 3 tests**
 
