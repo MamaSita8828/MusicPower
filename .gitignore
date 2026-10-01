@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+models/*.task
+
+# Local secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials*
+secrets*
+
+# Runtime models, samples, recordings, and caches
+*.task
+data/samples/
+data/recordings/
+recordings/
+.cache/
+
+# Review packages and temporary files
+docs/agent-reports/*.zip
+*.log
+*.tmp
+*.swp
+*.swo
+*~

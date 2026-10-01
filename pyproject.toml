@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "musicpower"
+version = "0.1.0"
+description = "MusicPower Vision Core"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "mediapipe==0.10.35",
+    "numpy",
+    # Match MediaPipe's GUI cv2 provider and keep the required OpenCV 4.x API.
+    "opencv-contrib-python>=4,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/musicpower"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
