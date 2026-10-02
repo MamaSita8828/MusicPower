@@ -8,6 +8,12 @@ from musicpower.gesture.models import (
     GestureRecognizerConfig,
 )
 from musicpower.gesture.recognizer import recognize_gesture, unknown_prediction
+from musicpower.gesture.evaluation import (
+    EvaluationError,
+    EvaluationReport,
+    evaluate_directory,
+    evaluate_samples,
+)
 
 __all__ = (
     "GestureLabel",
@@ -17,4 +23,8 @@ __all__ = (
     "GesturePrediction",
     "recognize_gesture",
     "unknown_prediction",
+    "EvaluationError",
+    "EvaluationReport",
+    "evaluate_samples",
+    "evaluate_directory",
 )
