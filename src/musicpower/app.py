@@ -11,6 +11,7 @@ import time
 
 import cv2
 
+from .gesture import GestureStabilizer, recognize_gesture, unknown_prediction
 from .vision.capture import CaptureController, CaptureState
 from .vision.debug_view import render_debug_frame
 from .vision.features import extract_features
@@ -66,6 +67,7 @@ def _run(args: argparse.Namespace) -> int:
         resources.callback(tracker.close)
         motion_estimator = MotionEstimator()
         capture_controller = CaptureController()
+        gesture_stabilizer = GestureStabilizer()
         last_sequence = -1
         last_processed_at = None
         last_space_event = None
@@ -87,10 +89,15 @@ def _run(args: argparse.Namespace) -> int:
                 if hand_frame is None:
                     motion_estimator.reset()
                     sample = capture_controller.update(None, frame.timestamp_s)
+                    prediction = unknown_prediction()
                 else:
                     motion = motion_estimator.update(hand_frame)
                     features = extract_features(hand_frame, motion)
                     sample = capture_controller.update(features, hand_frame.timestamp_s)
+                    prediction = recognize_gesture(features)
+
+                # Hand loss uses UNKNOWN observations, preserving release dwell.
+                gesture_update = gesture_stabilizer.update(prediction, frame.timestamp_s)
 
                 if sample is not None:
                     try:
@@ -114,7 +121,7 @@ def _run(args: argparse.Namespace) -> int:
                 last_processed_at = processed_at
                 rendered = render_debug_frame(
                     frame.bgr, hand_frame, features, capture_controller.state,
-                    args.label, fps, message,
+                    args.label, fps, message, gesture_update,
                 )
                 cv2.imshow(_WINDOW_TITLE, rendered)
             else:

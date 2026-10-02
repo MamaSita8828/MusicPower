@@ -5,6 +5,8 @@ from __future__ import annotations
 import cv2
 import numpy as np
 
+from musicpower.gesture import GestureUpdate
+
 from .capture import CaptureState
 from .models import HandFeatures, HandFrame
 from .topology import HAND_CONNECTIONS
@@ -18,6 +20,7 @@ def render_debug_frame(
     active_label: str,
     fps: float,
     message: str | None = None,
+    gesture_update: GestureUpdate | None = None,
 ) -> np.ndarray:
     """Copy the frame, draw raw landmarks and overlay current pipeline state."""
     rendered = bgr.copy()
@@ -52,8 +55,28 @@ def render_debug_frame(
     ]
     if message:
         lines.append(f"Status: {message}")
+    if gesture_update is not None:
+        raw = gesture_update.raw
+        lines.extend([
+            f"Raw gesture: {raw.label.value}",
+            f"Score: {raw.score:.2f}",
+            f"Stable gesture: {gesture_update.stable_label.value}",
+            f"Index: {raw.fingers.index.value}",
+            f"Middle: {raw.fingers.middle.value}",
+            f"Ring: {raw.fingers.ring.value}",
+            f"Pinky: {raw.fingers.pinky.value}",
+        ])
+        event = gesture_update.event
+        if event is not None:
+            lines.append(
+                f"Gesture event: {event.type.value} {event.previous.value} -> {event.current.value}"
+            )
+    # Fit the extended block in common 240 px previews; keep legacy spacing
+    # for callers without gesture state and for taller camera frames.
+    line_step = (min(24, max(14, (height - 30) // len(lines)))
+                 if gesture_update is not None else 24)
     for index, text in enumerate(lines):
-        origin = (8, 22 + index * 24)
+        origin = (8, 22 + index * line_step)
         # Two strokes keep text readable over changing camera pixels.
         cv2.putText(rendered, text, origin, cv2.FONT_HERSHEY_SIMPLEX,
                     0.45, (0, 0, 0), 3, cv2.LINE_AA)
