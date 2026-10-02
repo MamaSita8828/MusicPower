@@ -13,6 +13,12 @@ from musicpower.gesture.models import (
 )
 from musicpower.gesture.recognizer import recognize_gesture, unknown_prediction
 from musicpower.gesture.stabilizer import GestureStabilizer
+from musicpower.gesture.evaluation import (
+    EvaluationError,
+    EvaluationReport,
+    evaluate_directory,
+    evaluate_samples,
+)
 
 __all__ = (
     "GestureLabel",
@@ -27,4 +33,8 @@ __all__ = (
     "GestureEvent",
     "GestureUpdate",
     "GestureStabilizer",
+    "EvaluationError",
+    "EvaluationReport",
+    "evaluate_samples",
+    "evaluate_directory",
 )
