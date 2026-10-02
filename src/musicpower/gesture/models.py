@@ -67,3 +67,47 @@ class GesturePrediction:
         _require_finite(self.score, "score")
         if not 0.0 <= self.score <= 1.0:
             raise ValueError("score must be in [0, 1]")
+
+
+@dataclass(frozen=True)
+class GestureStabilizerConfig:
+    activation_dwell_s: float = 0.12
+    release_dwell_s: float = 0.18
+    min_known_score: float = 0.50
+
+    def __post_init__(self) -> None:
+        _require_finite(self.activation_dwell_s, "activation_dwell_s")
+        _require_finite(self.release_dwell_s, "release_dwell_s")
+        _require_finite(self.min_known_score, "min_known_score")
+        if self.activation_dwell_s < 0 or self.release_dwell_s < 0:
+            raise ValueError("dwell values must be nonnegative")
+        if not 0.0 <= self.min_known_score <= 1.0:
+            raise ValueError("min_known_score must be in [0, 1]")
+
+
+class GestureEventType(str, Enum):
+    ENTER = "ENTER"
+    CHANGE = "CHANGE"
+    EXIT = "EXIT"
+
+
+@dataclass(frozen=True)
+class GestureEvent:
+    type: GestureEventType
+    timestamp_s: float
+    previous: GestureLabel
+    current: GestureLabel
+
+    def __post_init__(self) -> None:
+        _require_finite(self.timestamp_s, "timestamp_s")
+
+
+@dataclass(frozen=True)
+class GestureUpdate:
+    timestamp_s: float
+    raw: GesturePrediction
+    stable_label: GestureLabel
+    event: GestureEvent | None
+
+    def __post_init__(self) -> None:
+        _require_finite(self.timestamp_s, "timestamp_s")
