@@ -57,7 +57,10 @@ class GestureRecognizerConfig:
 
 @dataclass(frozen=True)
 class GesturePrediction:
-    """A label, heuristic geometry score, and the four observed finger states."""
+    """A label, recognizer-specific score in [0,1], and four observed finger states.
+
+    The score is not guaranteed to be a calibrated probability.
+    """
 
     label: GestureLabel
     score: float
