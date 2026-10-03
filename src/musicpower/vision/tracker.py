@@ -16,6 +16,10 @@ import numpy as np
 from .models import CameraFrame, HandFrame, normalize_landmarks
 
 
+_CAMERA_GRACEFUL_CLOSE_TIMEOUT_S = 0.5
+_CAMERA_FORCED_CLOSE_TIMEOUT_S = 2.0
+
+
 class HandTracker:
     """Track one hand in VIDEO mode using an externally supplied .task file.
 
@@ -175,7 +179,10 @@ class LatestFrameCamera:
                     self._sequence = frame.sequence
                     self._latest = frame
         finally:
-            self._release_capture()
+            # Stop-driven cleanup belongs to close(), after its graceful join.
+            # Unexpected worker exits still release their own capture.
+            if not self._stop.is_set():
+                self._release_capture()
 
     def get_latest(self, after_sequence: int = -1) -> CameraFrame | None:
         """Return a copied latest frame only when its sequence is newer."""
@@ -192,15 +199,19 @@ class LatestFrameCamera:
                 self._released = True
 
     def close(self) -> None:
-        """Stop capture, release to unblock a read, and join the worker."""
+        """Join gracefully first; release and join again if capture is blocked."""
         with self._lifecycle_lock:
             self._closed = True
             self._stop.set()
-            self._release_capture()
-            if self._thread is not None:
-                self._thread.join(timeout=2.0)
+            if self._thread is not None and self._thread.is_alive():
+                self._thread.join(timeout=_CAMERA_GRACEFUL_CLOSE_TIMEOUT_S)
+            if self._thread is not None and self._thread.is_alive():
+                self._release_capture()
+                self._thread.join(timeout=_CAMERA_FORCED_CLOSE_TIMEOUT_S)
                 if self._thread.is_alive():
                     raise RuntimeError("Camera capture thread did not stop after release")
+            else:
+                self._release_capture()
             with self._slot_lock:
                 self._latest = None
 

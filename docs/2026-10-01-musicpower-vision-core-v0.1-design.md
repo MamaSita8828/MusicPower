@@ -172,6 +172,8 @@ It must terminate with a clear error when the camera cannot be opened at startup
 
 Camera and OpenCV resources must always be released on normal exit and exceptions handled by the application boundary.
 
+**CR-003:** Repeated Windows hardware runs reported a camera-thread shutdown error on normal `Esc` exit. `LatestFrameCamera.close()` signals stop and first joins the worker gracefully for 0.5 s without releasing capture concurrently with an active read. If the worker stops naturally, capture is released after that join. If it remains blocked, capture is released as an unblock fallback and the worker is joined again for 2.0 s. A worker still alive after the forced phase raises `RuntimeError`; shutdown failures are not suppressed. Cleanup remains release-once and idempotent.
+
 ## 11. Testing strategy
 
 ### Unit tests

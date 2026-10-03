@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from queue import Queue
-from threading import Thread, current_thread
+from threading import Event, Thread, current_thread
 from types import SimpleNamespace
 
 import cv2
@@ -230,8 +230,208 @@ class ControlledCapture:
         self.await_read(next_read)
 
 
+class ShutdownCapture:
+    """Keep one read active until the test (or forced release) permits exit."""
+
+    def __init__(self) -> None:
+        self.read_entered = Event()
+        self.read_active = Event()
+        self.allow_return = Event()
+        self.release_unblocks = False
+        self.release_while_reading = False
+        self.release_calls = 0
+        self.events: list[str] = []
+        self.read_result = (True, np.zeros((2, 2, 3), dtype=np.uint8))
+        self.read_error: Exception | None = None
+        self.worker_error: RuntimeError | None = None
+
+    def isOpened(self) -> bool:
+        return self.release_calls == 0
+
+    def read(self) -> tuple[bool, np.ndarray | None]:
+        self.read_active.set()
+        self.events.append("read_enter")
+        self.read_entered.set()
+        try:
+            assert self.allow_return.wait(5), "test did not permit read to finish"
+            if self.read_error is not None:
+                raise self.read_error
+            return self.read_result
+        finally:
+            self.read_active.clear()
+            self.events.append("read_exit")
+
+    def release(self) -> None:
+        self.release_while_reading |= self.read_active.is_set()
+        self.events.append("release")
+        self.release_calls += 1
+        if self.release_unblocks:
+            self.allow_return.set()
+
+
+@pytest.fixture
+def shutdown_camera_rig(monkeypatch):
+    capture = ShutdownCapture()
+    monkeypatch.setattr(tracker_module.cv2, "VideoCapture", lambda index: capture)
+    camera = LatestFrameCamera()
+    capture_loop = camera._capture_loop
+
+    def run(capture):
+        try:
+            capture_loop(capture)
+        except RuntimeError as error:
+            # Observe an unexpected backend exit without an unhandled-thread warning.
+            capture.worker_error = error
+        finally:
+            capture.events.append("worker_exit")
+
+    monkeypatch.setattr(camera, "_capture_loop", run)
+    try:
+        yield camera, capture
+    finally:
+        capture.allow_return.set()
+        if camera._thread is not None:
+            Thread.join(camera._thread, timeout=5)
+            assert not camera._thread.is_alive(), "test worker failed to escape"
+        camera.close()
+
+
+@pytest.mark.parametrize("read_outcome", ["success", "failure", "cv2_error"])
+def test_camera_normal_close_joins_before_release_without_read_overlap(
+    shutdown_camera_rig, monkeypatch, read_outcome,
+) -> None:
+    camera, capture = shutdown_camera_rig
+    if read_outcome == "failure":
+        capture.read_result = (False, None)
+    elif read_outcome == "cv2_error":
+        capture.read_error = cv2.error("transient failure during shutdown")
+    camera.start()
+    assert capture.read_entered.wait(5)
+    worker = camera._thread
+    join = worker.join
+    timeouts = []
+
+    def graceful_join(timeout=None):
+        assert camera._stop.is_set()
+        capture.events.append("stop_seen")
+        timeouts.append(timeout)
+        capture.allow_return.set()
+        join(timeout=timeout)
+
+    monkeypatch.setattr(worker, "join", graceful_join)
+    camera.close()
+    assert not capture.release_while_reading
+    assert not worker.is_alive()
+    assert capture.worker_error is None
+    assert capture.events == [
+        "read_enter", "stop_seen", "read_exit", "worker_exit", "release",
+    ]
+    assert timeouts == [0.5]
+    assert tracker_module._CAMERA_FORCED_CLOSE_TIMEOUT_S == 2.0
+    assert capture.release_calls == 1
+    camera.close()
+    assert capture.release_calls == 1 and camera._thread is worker
+    assert timeouts == [0.5] and camera.get_latest() is None
+
+
+def test_camera_forced_close_unblocks_read_only_after_graceful_join(
+    shutdown_camera_rig, monkeypatch,
+) -> None:
+    camera, capture = shutdown_camera_rig
+    capture.release_unblocks = True
+    monkeypatch.setattr(tracker_module, "_CAMERA_GRACEFUL_CLOSE_TIMEOUT_S", 0.0,
+                        raising=False)
+    monkeypatch.setattr(tracker_module, "_CAMERA_FORCED_CLOSE_TIMEOUT_S", 1.0,
+                        raising=False)
+    camera.start()
+    assert capture.read_entered.wait(5)
+    worker, timeouts = camera._thread, []
+    join = worker.join
+
+    def recorded_join(timeout=None):
+        assert camera._stop.is_set()
+        timeouts.append(timeout)
+        capture.events.append(f"join_{len(timeouts)}")
+        join(timeout=timeout)
+
+    monkeypatch.setattr(worker, "join", recorded_join)
+    camera.close()
+    assert timeouts == [0.0, 1.0]
+    assert capture.events.index("join_1") < capture.events.index("release")
+    assert capture.events.index("release") < capture.events.index("join_2")
+    assert capture.events.index("read_exit") < capture.events.index("worker_exit")
+    assert capture.release_while_reading  # Concurrency is intentional in fallback.
+    assert not worker.is_alive() and capture.worker_error is None
+    camera.close()
+    assert capture.release_calls == 1 and camera._thread is worker
+    assert timeouts == [0.0, 1.0] and camera.get_latest() is None
+
+
+def test_camera_stubborn_worker_still_raises_after_both_close_phases(
+    shutdown_camera_rig, monkeypatch,
+) -> None:
+    camera, capture = shutdown_camera_rig
+    monkeypatch.setattr(tracker_module, "_CAMERA_GRACEFUL_CLOSE_TIMEOUT_S", 0.0,
+                        raising=False)
+    monkeypatch.setattr(tracker_module, "_CAMERA_FORCED_CLOSE_TIMEOUT_S", 0.0,
+                        raising=False)
+    camera.start()
+    assert capture.read_entered.wait(5)
+    worker, timeouts = camera._thread, []
+    join = worker.join
+
+    def recorded_join(timeout=None):
+        assert camera._stop.is_set()
+        timeouts.append(timeout)
+        capture.events.append(f"join_{len(timeouts)}")
+        # Keep even the old hardcoded timeout fast while observing its argument.
+        join(timeout=0.0)
+
+    monkeypatch.setattr(worker, "join", recorded_join)
+    with pytest.raises(RuntimeError, match="Camera capture thread did not stop after release"):
+        camera.close()
+    assert timeouts == [0.0, 0.0]
+    assert capture.events == ["read_enter", "join_1", "release", "join_2"]
+    assert capture.release_calls == 1 and worker.is_alive()
+    # The fixture also permits escape if any earlier assertion fails.
+    capture.allow_return.set()
+    join(timeout=5)
+    assert not worker.is_alive() and capture.worker_error is None
+    camera.close()
+    assert capture.release_calls == 1 and timeouts == [0.0, 0.0]
+
+
+@pytest.mark.parametrize("stop_requested", [False, True])
+def test_camera_close_handles_worker_already_exited(
+    shutdown_camera_rig, monkeypatch, stop_requested,
+) -> None:
+    camera, capture = shutdown_camera_rig
+    camera.start()
+    assert capture.read_entered.wait(5)
+    worker = camera._thread
+    if stop_requested:
+        camera._stop.set()
+    else:
+        capture.read_error = RuntimeError("backend stopped unexpectedly")
+    capture.allow_return.set()
+    worker.join(timeout=5)
+    assert not worker.is_alive()
+    assert capture.release_calls == (0 if stop_requested else 1)
+    if not stop_requested:
+        assert str(capture.worker_error) == "backend stopped unexpectedly"
+    timeouts = []
+    monkeypatch.setattr(worker, "join", lambda timeout=None: timeouts.append(timeout))
+    camera.close()
+    camera.close()
+    assert timeouts == []
+    assert capture.release_calls == 1 and not capture.release_while_reading
+
+
 @pytest.fixture
 def camera_rig(monkeypatch):
+    # Queue-controlled reads need fallback; exercise it without a real grace delay.
+    monkeypatch.setattr(tracker_module, "_CAMERA_GRACEFUL_CLOSE_TIMEOUT_S", 0.0,
+                        raising=False)
     capture = ControlledCapture()
     sources = []
 

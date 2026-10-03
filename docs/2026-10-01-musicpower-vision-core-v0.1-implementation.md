@@ -176,6 +176,8 @@ Expected: FAIL because tracker/camera adapter is not implemented.
 
 Use the current MediaPipe Tasks `mp.tasks.vision.HandLandmarker` API. Configure `num_hands=1`. Tracker must accept a model path; do not embed/download a model inside library code. Camera capture thread may overwrite exactly one latest frame under a lock; no list/deque FIFO.
 
+CR-003 camera lifecycle correction, triggered by repeated Windows hardware shutdown failures on normal `Esc` exit: signal stop, then join the worker gracefully for 0.5 s before releasing capture. On the normal path, the stopped worker leaves release to `close()` so release follows worker termination. If the worker is still blocked, release capture and join again for 2.0 s; retain `RuntimeError` if it remains alive. Keep release-once/idempotency and unexpected worker-exit cleanup. Add event-controlled tests for normal release order, forced unblocking, and a stubborn worker; patch test timeouts rather than waiting real multi-second delays.
+
 - [ ] **Step 8: Run Task 1 tests**
 
 Run: `python -m pytest tests/test_models.py tests/test_tracker.py -q`
