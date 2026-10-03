@@ -29,3 +29,7 @@ docs/agent-reports/*.zip
 *.swp
 *.swo
 *~
+
+# Private Gesture ML dataset and local trained models
+data/gesture_ml/
+models/*.joblib
