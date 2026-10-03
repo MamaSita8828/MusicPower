@@ -147,6 +147,39 @@ def test_duplicate_older_and_idle_sequences_never_replay_gestures(monkeypatch, t
     assert len(probe.rendered) == 3 and len(probe.sleeps) == 3
 
 
+@pytest.mark.parametrize("label", [GestureLabel.OPEN_PALM, GestureLabel.FIST,
+                                   GestureLabel.VICTORY, GestureLabel.INDEX_UP])
+def test_new_sequences_with_duplicate_timestamps_are_processed_without_advancing_dwell(
+    monkeypatch, tmp_path, label,
+):
+    timestamps = [1.0, 1.0, 1.05, 1.119, 1.12]
+    frames = [camera_frame(index, timestamp) for index, timestamp in enumerate(timestamps)]
+    probe = gesture_runtime(monkeypatch, tmp_path, frames,
+                            [gesture_hand(timestamp, label) for timestamp in timestamps],
+                            clocks=[100.0, 200.0, 300.0, 400.0, 500.0])
+    assert frames[1].sequence == frames[0].sequence + 1
+    assert frames[1].timestamp_s == frames[0].timestamp_s
+    assert probe.app.main(probe.argv) == 0
+    assert probe.tracker_calls == timestamps
+    assert probe.after_sequences == [-1, 0, 1, 2, 3]
+    assert len(probe.recognized) == len(probe.gesture_calls) == len(probe.rendered) == 5
+    assert [sent for _, _, sent in probe.gesture_calls] == timestamps
+    assert [update.timestamp_s for update in probe.gesture_updates] == timestamps
+    assert probe.unknowns == probe.sleeps == []
+    for view, (features, raw), (_, sent, _) in zip(
+        probe.rendered, probe.recognized, probe.gesture_calls,
+    ):
+        assert features is view.features
+        assert raw.label is label and sent is raw
+        assert view.gesture_update.raw is raw
+    assert all(update.stable_label is GestureLabel.UNKNOWN and update.event is None
+               for update in probe.gesture_updates[:-1])
+    assert probe.gesture_updates[-1].event == GestureEvent(
+        GestureEventType.ENTER, 1.12, GestureLabel.UNKNOWN, label,
+    )
+    assert_cleaned(probe)
+
+
 @pytest.mark.parametrize("lost", [None, InvalidLandmarksError("unsafe scale")])
 def test_hand_loss_sends_unknown_without_recognizing_stale_features(monkeypatch, tmp_path, lost):
     probe = gesture_runtime(monkeypatch, tmp_path, stable_frames(count=3),

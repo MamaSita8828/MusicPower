@@ -357,7 +357,7 @@ def test_custom_dwells_are_used_for_activation_and_release() -> None:
     assert stabilizer.update(unknown, 1.25).event.type == GestureEventType.EXIT
 
 
-@pytest.mark.parametrize("timestamp", (0.0, -0.1, *INVALID_REAL_VALUES))
+@pytest.mark.parametrize("timestamp", (-0.1, *INVALID_REAL_VALUES))
 def test_invalid_update_cannot_advance_or_interrupt_pending_enter(timestamp) -> None:
     stabilizer = GestureStabilizer()
     assert stabilizer.update(prediction(), 0.0).event is None
@@ -368,7 +368,7 @@ def test_invalid_update_cannot_advance_or_interrupt_pending_enter(timestamp) -> 
                                          GestureLabel.UNKNOWN, GestureLabel.FIST)
 
 
-@pytest.mark.parametrize("timestamp", (1.0, 0.99, *INVALID_REAL_VALUES))
+@pytest.mark.parametrize("timestamp", (0.99, *INVALID_REAL_VALUES))
 def test_invalid_update_cannot_clear_pending_exit(timestamp) -> None:
     stabilizer = GestureStabilizer()
     activate(stabilizer)
@@ -387,6 +387,165 @@ def test_invalid_first_timestamp_does_not_establish_history(timestamp) -> None:
     with pytest.raises(ValueError):
         stabilizer.update(prediction(), timestamp)
     assert stabilizer.update(prediction(), -100.0).event.type == GestureEventType.ENTER
+
+
+@pytest.mark.parametrize("timestamp", [10.0, 1e20, 1e308])
+def test_equal_timestamp_is_accepted_without_skipping_positive_dwell(timestamp) -> None:
+    stabilizer = GestureStabilizer()
+    raw = prediction()
+    for _ in range(2):
+        update = stabilizer.update(raw, timestamp)
+        assert update.timestamp_s == timestamp
+        assert update.raw is raw
+        assert update.stable_label == GestureLabel.UNKNOWN
+        assert update.event is None
+
+
+def test_duplicate_timestamp_does_not_advance_activation_dwell() -> None:
+    stabilizer = GestureStabilizer()
+    raw = prediction(GestureLabel.OPEN_PALM)
+    for timestamp in (1.0, 1.0, 1.05, 1.119):
+        update = stabilizer.update(raw, timestamp)
+        assert update.timestamp_s == timestamp
+        assert update.stable_label == GestureLabel.UNKNOWN
+        assert update.event is None
+    entered = stabilizer.update(raw, 1.12)
+    assert entered.event == GestureEvent(
+        GestureEventType.ENTER, 1.12, GestureLabel.UNKNOWN, GestureLabel.OPEN_PALM,
+    )
+    assert entered.stable_label == GestureLabel.OPEN_PALM
+    assert stabilizer.update(raw, 1.12).event is None
+
+
+def test_duplicate_timestamp_does_not_advance_release_dwell() -> None:
+    stabilizer = GestureStabilizer()
+    activate(stabilizer)
+    raw = prediction(GestureLabel.UNKNOWN, 0.0)
+    for timestamp in (2.0, 2.0, 2.1, 2.179):
+        update = stabilizer.update(raw, timestamp)
+        assert update.timestamp_s == timestamp
+        assert update.stable_label == GestureLabel.FIST
+        assert update.event is None
+    exited = stabilizer.update(raw, 2.18)
+    assert exited.event == GestureEvent(
+        GestureEventType.EXIT, 2.18, GestureLabel.FIST, GestureLabel.UNKNOWN,
+    )
+    assert exited.stable_label == GestureLabel.UNKNOWN
+    assert stabilizer.update(raw, 2.18).event is None
+
+
+def test_duplicate_timestamp_does_not_advance_change_dwell() -> None:
+    stabilizer = GestureStabilizer()
+    activate(stabilizer)
+    raw = prediction(GestureLabel.VICTORY)
+    for timestamp in (3.0, 3.0, 3.119):
+        update = stabilizer.update(raw, timestamp)
+        assert update.timestamp_s == timestamp
+        assert update.stable_label == GestureLabel.FIST
+        assert update.event is None
+    changed = stabilizer.update(raw, 3.12)
+    assert changed.event == GestureEvent(
+        GestureEventType.CHANGE, 3.12, GestureLabel.FIST, GestureLabel.VICTORY,
+    )
+    assert changed.stable_label == GestureLabel.VICTORY
+    assert stabilizer.update(raw, 3.12).event is None
+
+
+@pytest.mark.parametrize("timestamp", [1e20, 1e308])
+@pytest.mark.parametrize("label", [GestureLabel.VICTORY, GestureLabel.UNKNOWN])
+def test_equal_large_timestamp_does_not_skip_pending_change_or_exit(timestamp, label) -> None:
+    stabilizer = GestureStabilizer()
+    activate(stabilizer)
+    raw = prediction(label)
+    for _ in range(2):
+        update = stabilizer.update(raw, timestamp)
+        assert update.timestamp_s == timestamp
+        assert update.stable_label == GestureLabel.FIST
+        assert update.event is None
+
+
+@pytest.mark.parametrize("stable,candidate,event_type,before,boundary", [
+    (GestureLabel.UNKNOWN, GestureLabel.FIST, GestureEventType.ENTER, 1.119, 1.12),
+    (GestureLabel.FIST, GestureLabel.VICTORY, GestureEventType.CHANGE, 1.119, 1.12),
+    (GestureLabel.FIST, GestureLabel.UNKNOWN, GestureEventType.EXIT, 1.179, 1.18),
+])
+def test_decreasing_timestamp_preserves_history_stable_candidate_and_start(
+    stable, candidate, event_type, before, boundary,
+) -> None:
+    stabilizer = GestureStabilizer()
+    if stable != GestureLabel.UNKNOWN:
+        activate(stabilizer, stable)
+    raw = prediction(candidate)
+    assert stabilizer.update(raw, 1.0).event is None
+    assert stabilizer.update(raw, 1.05).event is None
+    with pytest.raises(ValueError, match="timestamp_s"):
+        stabilizer.update(prediction(GestureLabel.OPEN_PALM), 1.04)
+    # A failed call cannot move history backward and make 1.049 valid.
+    with pytest.raises(ValueError, match="timestamp_s"):
+        stabilizer.update(prediction(GestureLabel.OPEN_PALM), 1.049)
+    for timestamp in (1.05, before):
+        update = stabilizer.update(raw, timestamp)
+        assert update.stable_label == stable and update.event is None
+    transitioned = stabilizer.update(raw, boundary)
+    assert transitioned.event == GestureEvent(event_type, boundary, stable, candidate)
+    assert transitioned.stable_label == candidate
+
+
+def test_equal_timestamp_candidate_switch_starts_its_own_dwell() -> None:
+    stabilizer = GestureStabilizer()
+    assert stabilizer.update(prediction(GestureLabel.OPEN_PALM), 0.95).event is None
+    assert stabilizer.update(prediction(GestureLabel.OPEN_PALM), 1.0).event is None
+    raw = prediction(GestureLabel.VICTORY)
+    for timestamp in (1.0, 1.07, 1.119):
+        update = stabilizer.update(raw, timestamp)
+        assert update.raw is raw
+        assert update.stable_label == GestureLabel.UNKNOWN and update.event is None
+    entered = stabilizer.update(raw, 1.12)
+    assert entered.event == GestureEvent(
+        GestureEventType.ENTER, 1.12, GestureLabel.UNKNOWN, GestureLabel.VICTORY,
+    )
+
+
+def test_equal_timestamp_return_to_stable_gesture_clears_pending_exit() -> None:
+    stabilizer = GestureStabilizer()
+    activate(stabilizer)
+    unknown = prediction(GestureLabel.UNKNOWN, 0.0)
+    assert stabilizer.update(unknown, 1.0).event is None
+    returned = stabilizer.update(prediction(), 1.0)
+    assert returned.stable_label == GestureLabel.FIST and returned.event is None
+    for timestamp in (1.1, 1.18):
+        update = stabilizer.update(unknown, timestamp)
+        assert update.stable_label == GestureLabel.FIST and update.event is None
+    assert stabilizer.update(unknown, 1.28).event.type == GestureEventType.EXIT
+
+
+def test_zero_dwells_allow_one_immediate_event_per_equal_timestamp_update() -> None:
+    stabilizer = GestureStabilizer(GestureStabilizerConfig(0.0, 0.0))
+    expected = (
+        (GestureLabel.FIST, GestureEventType.ENTER, GestureLabel.UNKNOWN),
+        (GestureLabel.VICTORY, GestureEventType.CHANGE, GestureLabel.FIST),
+        (GestureLabel.UNKNOWN, GestureEventType.EXIT, GestureLabel.VICTORY),
+    )
+    for label, event_type, previous in expected:
+        update = stabilizer.update(prediction(label), 10.0)
+        assert update.timestamp_s == 10.0
+        assert update.event == GestureEvent(event_type, 10.0, previous, label)
+        assert update.stable_label == label
+
+
+def test_reset_after_duplicates_clears_history_stable_and_candidate() -> None:
+    stabilizer = GestureStabilizer()
+    activate(stabilizer)
+    for _ in range(2):
+        assert stabilizer.update(prediction(GestureLabel.VICTORY), 5.0).event is None
+    assert stabilizer.reset() is None
+    for _ in range(2):
+        update = stabilizer.update(prediction(), 4.0)
+        assert update.stable_label == GestureLabel.UNKNOWN and update.event is None
+    entered = stabilizer.update(prediction(), 4.12)
+    assert entered.event == GestureEvent(
+        GestureEventType.ENTER, 4.12, GestureLabel.UNKNOWN, GestureLabel.FIST,
+    )
 
 
 def test_reset_clears_stable_and_timestamp_history_without_an_event() -> None:

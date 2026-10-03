@@ -546,17 +546,19 @@ Thus a brief `UNKNOWN` between otherwise stable observations does not immediatel
 
 ## 14. Stabilizer time contract
 
-Public update timestamps are in seconds and must be finite.
+Public update timestamps are in seconds and must be finite and non-decreasing.
 
-After the first update, timestamps must be strictly increasing.
+After the first update, `timestamp[n] >= timestamp[n-1]` is required. Equal consecutive timestamps are valid and contribute zero elapsed dwell time. Dwell remains measured from the first uninterrupted candidate observation; duplicate timestamps cannot accelerate a transition.
 
-A non-finite or non-increasing timestamp raises:
+A non-finite or decreasing timestamp is rejected before any state mutation and raises:
 
 ```text
 ValueError
 ```
 
 The stabilizer must not fabricate elapsed time or silently repair invalid timestamps.
+
+**CR-002:** Manual Windows acceptance exposed duplicate adjacent `CameraFrame.timestamp_s` values. The stabilizer contract is aligned with Vision Core: monotonic feature timestamps need not be strictly distinct. Runtime continues to pass the original `frame.timestamp_s` without synthesizing unique timestamps.
 
 Suggested API:
 
@@ -909,7 +911,8 @@ Use synthetic predictions and controlled timestamps:
 - candidate interruption resets dwell;
 - low score behaves as unknown;
 - exactly-on-boundary dwell behavior;
-- non-increasing timestamp rejected;
+- equal timestamps accepted without advancing activation/change/release dwell;
+- decreasing or non-finite timestamp rejected before state mutation;
 - reset behavior;
 - no duplicate events.
 

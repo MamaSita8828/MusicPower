@@ -379,8 +379,12 @@ Known raw label with `score < min_known_score` is treated internally as `UNKNOWN
 - `activation_dwell_s=0` permits immediate ENTER/CHANGE on that observation.
 - `release_dwell_s=0` permits immediate EXIT on an UNKNOWN observation.
 - Every post-reset timestamp must be finite.
-- Subsequent timestamps must be strictly increasing.
+- Subsequent timestamps must be non-decreasing (`timestamp[n] >= timestamp[n-1]`).
+- Equal timestamps are valid and contribute zero elapsed dwell; dwell remains based on time since the first uninterrupted candidate observation.
+- Non-finite or decreasing timestamps raise `ValueError` before any state mutation.
 - `reset()` clears stable state, candidate state, and timestamp history; it emits nothing.
+
+**CR-002 correction:** Manual Windows acceptance exposed equal timestamps on adjacent new camera observations. Align the stabilizer with Vision Core's monotonic feature time; preserve the original `frame.timestamp_s`, candidate timing, dwell defaults, and inclusive boundaries. Do not generate unique timestamps.
 
 - [ ] **Step B1: Write config/model tests**
   Validate defaults and reject negative/non-finite dwell, non-finite/out-of-range score threshold.
@@ -399,7 +403,8 @@ Known raw label with `score < min_known_score` is treated internally as `UNKNOWN
   - zero dwell transitions immediately;
   - one update emits at most one event;
   - non-finite timestamp rejected;
-  - equal/decreasing timestamp rejected;
+  - equal timestamps accepted without advancing ENTER/CHANGE/EXIT dwell;
+  - decreasing timestamp rejected without changing timestamp history, stable state, candidate, or candidate start;
   - reset allows a fresh timestamp sequence and returns stable state to UNKNOWN.
 
 - [ ] **Step B3: Run tests RED**
@@ -625,6 +630,8 @@ A missing hand does **not** reset the gesture stabilizer.
 
 There must be exactly one stabilizer update per processed new camera observation and none while replaying/no-new-frame polling.
 
+**CR-002 runtime regression:** Distinct new `CameraFrame.sequence` values may have equal `timestamp_s`. Both observations must be processed through the application harness and stabilizer without advancing dwell time for the duplicate timestamp. Repeated/older sequences and no-new-frame polling remain ignored.
+
 ### Debug API extension
 
 Preserve existing positional call compatibility by adding the new value as a final optional argument:
@@ -665,6 +672,7 @@ When no hand exists, runtime supplies an UNKNOWN prediction with all finger stat
   Required:
   - recognizer/stabilizer invoked once per new valid camera sequence;
   - no invocation for repeated/no-new camera sequence;
+  - CR-002: distinct new sequences with equal `frame.timestamp_s` both reach the recognizer/stabilizer, preserve the camera timebase, do not accelerate dwell, and clean up normally;
   - no-hand frame feeds UNKNOWN and does not call recognizer on stale features;
   - invalid-landmark path behaves as no hand;
   - sustained no hand permits EXIT through normal release dwell rather than reset;

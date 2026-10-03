@@ -29,8 +29,8 @@ class GestureStabilizer:
         timestamp_s: float,
     ) -> GestureUpdate:
         _require_finite(timestamp_s, "timestamp_s")
-        if self._last_timestamp_s is not None and timestamp_s <= self._last_timestamp_s:
-            raise ValueError("timestamp_s must be strictly increasing")
+        if self._last_timestamp_s is not None and timestamp_s < self._last_timestamp_s:
+            raise ValueError("timestamp_s must be non-decreasing")
 
         effective = GestureLabel.UNKNOWN
         if prediction.label in _KNOWN_LABELS and prediction.score >= self._config.min_known_score:
@@ -48,9 +48,10 @@ class GestureStabilizer:
             dwell = (self._config.release_dwell_s if effective == GestureLabel.UNKNOWN
                      else self._config.activation_dwell_s)
             # Compare with the observation-based deadline; no tolerance or
-            # fabricated elapsed time. Positive dwell always needs a later
-            # observation, even if a large timestamp rounds start+dwell to start.
+            # fabricated elapsed time. Positive dwell needs time to advance,
+            # even if a large timestamp rounds start+dwell to start.
             if dwell == 0 or (not candidate_changed
+                              and timestamp_s > self._candidate_start_s
                               and timestamp_s >= self._candidate_start_s + dwell):
                 previous = self._stable_label
                 self._stable_label = effective
