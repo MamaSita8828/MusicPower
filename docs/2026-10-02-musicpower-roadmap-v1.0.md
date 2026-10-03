@@ -1,16 +1,17 @@
 # MusicPower — Roadmap to v1.0
 
-**Date:** 2026-10-02  
+**Date:** 2026-10-03  
 **Status:** Project roadmap  
-**Current accepted milestone:** Vision Core v0.1  
-**Current main:** `d631496eacb0c5d9f53caaaa37ee89785bc2ba4e`
+**Current accepted milestone:** Gesture Engine v0.2  
+**Accepted v0.2 main:** `f69faf9b1be39800bd6c0295c01cdadffa30ac2a`
 
 ---
 
 ## 1. Purpose
 
-This document defines the planned milestone sequence from the accepted
-MusicPower Vision Core v0.1 to the first integrated v1.0 release.
+This document defines the required coursework milestone sequence from
+MusicPower Vision Core v0.1 to the v1.0 Coursework Release. The accepted
+v0.1/v0.2 behavior remains the baseline for later work.
 
 The roadmap defines scope and order, not final implementation details.
 Each milestone receives its own design specification, implementation plan,
@@ -28,14 +29,11 @@ requires a documented contract change.
 | Version | Milestone | Main outcome | Status |
 |---|---|---|---|
 | v0.1 | Vision Core | Reliable hand tracking, features, motion, capture and storage | **ACCEPTED** |
-| v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | Design prepared |
-| v0.3 | Gesture ML | Trainable static-gesture classifier compared with v0.2 baseline | Planned |
-| v0.4 | Dynamic & Continuous Gestures | Dynamic gestures and continuous control signals | Planned |
-| v0.5 | Music Engine | Gesture-to-music state machine, MIDI/FluidSynth and audio output | Planned |
-| v0.6 | Personalization | User-specific calibration and personal models | Planned |
-| v0.7 | Co-adaptive Learning | Safe continual learning, replay, forgetting control and rollback | Planned |
-| v0.8 | Product & Research Validation | Full user-facing product shell and research validation | Planned |
-| v1.0 | Integrated Release | Accepted integrated MusicPower system | Final target |
+| v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | **ACCEPTED** |
+| v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CURRENT** |
+| v0.4 | Music Engine | Gesture-to-music state machine and audio output | **PLANNED** |
+| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **PLANNED** |
+| v1.0 | Coursework Release | Verified integrated coursework prototype | **TARGET** |
 
 ---
 
@@ -130,7 +128,7 @@ Stable Gesture
 ENTER / CHANGE / EXIT
 ```
 
-## Planned capabilities
+## Accepted capabilities
 
 - `EXTENDED / CURLED / AMBIGUOUS` finger states;
 - deterministic geometric gesture rules;
@@ -149,6 +147,11 @@ ENTER / CHANGE / EXIT
 - personalization;
 - music output.
 
+## Status
+
+**ACCEPTED** — including CR-002 non-decreasing gesture timestamps and
+CR-003 two-phase camera shutdown.
+
 ---
 
 # 5. v0.3 — Gesture ML
@@ -164,81 +167,56 @@ geometric baseline.
 ```text
 HandFeatures
       ↓
-small classifier
+82-D static vector
+      ↓
+StandardScaler + MLPClassifier
+      ↓
+UNKNOWN rejection threshold
       ↓
 GesturePrediction
 ```
 
 ## Planned work
 
-- define train/validation/test data separation;
-- create a small classifier, initially likely an MLP;
-- train only on accepted feature vectors;
-- preserve the v0.2 output contract;
-- compare against deterministic rules;
-- measure accuracy, macro-F1, confusion matrix, UNKNOWN behavior, inference time and per-user variation;
-- decide whether ML replaces, complements or falls back to the deterministic baseline.
+- collect approximately 150 accepted samples per session for anonymous
+  participants P01/P02/P03 across S01/S02, with matching frames and features;
+- use S01 for development and S02 only for the final local test; S02 must not
+  influence scaler/classifier fitting, architecture or UNKNOWN-threshold selection;
+- use the frozen 82-D feature vector and StandardScaler + MLPClassifier
+  configuration from the approved v0.3 design and implementation plan;
+- train the four known classes; UNKNOWN is threshold rejection, not a fifth
+  trained class;
+- select the threshold by highest validation macro-F1, with the lowest
+  threshold winning ties;
+- preserve v0.2 rules, stabilizer, CR-002/CR-003 and Vision Core contracts;
+- keep rules as the runtime default and offer an explicit ML backend;
+- compare both methods on the same S02 records using accuracy, macro-F1,
+  per-class/UNKNOWN accuracy and confusion matrices.
+
+ML does not replace the rules automatically. No claim that ML is better is
+made before measurement. Public data is optional and is not an acceptance
+blocker; local participant data stays outside Git.
+
+Authoritative planning documents:
+
+- [Gesture ML v0.3 design](2026-10-03-musicpower-gesture-ml-v0.3-design.md)
+- [Gesture ML v0.3 implementation](2026-10-03-musicpower-gesture-ml-v0.3-implementation.md)
 
 ## Non-goals
 
-- continual learning;
-- EWC;
-- music.
+- dynamic gestures;
+- personalization;
+- continual learning/EWC;
+- music;
+- final GUI redesign.
+
+## Status
+
+**CURRENT** — approved planning scope; not yet implemented or accepted.
 
 ---
 
-# 6. v0.4 — Dynamic & Continuous Gestures
-
-## Goal
-
-Extend interpretation from static hand pose to motion over time.
-
-## Candidate dynamic gestures
-
-```text
-Swipe Left
-Swipe Right
-Move Up
-Move Down
-Rotate CW
-Rotate CCW
-```
-
-The final vocabulary is frozen only in the v0.4 specification.
-
-## Continuous signals
-
-Potential controls include:
-
-- wrist position;
-- velocity;
-- direction;
-- finger spread;
-- palm/wrist rotation;
-- other stable geometric signals justified by measurement.
-
-## Architecture
-
-```text
-HandFeatures(t-N ... t)
-        ↓
-Temporal Gesture Engine
-        ↓
-Dynamic Gesture
-
-HandFeatures(t)
-        ↓
-Continuous Control Extractor
-        ↓
-Continuous Parameters
-```
-
-v0.4 should test whether deterministic trajectory rules are sufficient
-before adopting GRU/TCN or another temporal ML method.
-
----
-
-# 7. v0.5 — Music Engine
+# 6. v0.4 — Music Engine
 
 ## Goal
 
@@ -247,7 +225,7 @@ Turn semantic gesture state into an actual musical instrument.
 ## Architecture
 
 ```text
-Gesture / Gesture Event / Continuous Control
+Gesture / Gesture Event / available HandFeatures
                   ↓
           Music State Machine
                   ↓
@@ -267,8 +245,7 @@ Mappings are not frozen yet, but candidates include:
 - fist muting/stopping notes;
 - victory changing instrument;
 - finger spread controlling reverb;
-- wrist rotation controlling pan;
-- dynamic movement controlling tempo or musical events.
+- wrist rotation controlling pan.
 
 ## Required engineering
 
@@ -283,113 +260,31 @@ Mappings are not frozen yet, but candidates include:
 This is the first milestone where physical-gesture-to-audible-sound latency
 becomes a meaningful end-to-end metric.
 
----
+## Status
 
-# 8. v0.6 — Personalization
-
-## Goal
-
-Adapt the recognizer to a specific user using explicitly labeled examples.
-
-## Planned capabilities
-
-- user profiles;
-- explicit gesture-training mode;
-- Space-triggered labeled examples;
-- personal calibration;
-- personal thresholds and/or classifier weights;
-- user-specific validation data;
-- model/profile versioning;
-- rollback to a previous personal configuration.
-
-## Principle
-
-A model must not use its own unconfirmed prediction as ground truth.
-
-Automatic continual adaptation is deferred to v0.7.
+**PLANNED**
 
 ---
 
-# 9. v0.7 — Co-adaptive Learning
+# 7. v0.5 — Final UI / Demo
 
 ## Goal
 
-Evaluate and implement safe incremental adaptation over repeated user
-sessions while controlling catastrophic forgetting.
+Prepare a coursework-facing interface and polish the integrated gesture and
+music demonstration. Interface details receive their own specification;
+personal profiles and a broad research platform are not required.
 
-## Candidate methods
+## Status
 
-At minimum compare:
-
-```text
-A. No adaptation
-B. Naive fine-tuning
-C. Replay
-D. Replay + EWC
-```
-
-Other continual-learning methods may be added only if justified by the
-v0.7 research design.
-
-## Required measurements
-
-- user-specific accuracy before/after adaptation;
-- base/general accuracy;
-- forgetting;
-- rollback reliability;
-- training time;
-- resource use;
-- effect on realtime processing.
-
-EWC is a candidate method, not an assumed mandatory solution.
+**PLANNED**
 
 ---
 
-# 10. v0.8 — Product & Research Validation
+# 8. v1.0 — Coursework Release
 
 ## Goal
 
-Turn the engineering prototype into a complete user-facing experimental
-product and perform the full planned study.
-
-## Product work
-
-- full GUI;
-- onboarding;
-- calibration flow;
-- gesture configuration;
-- personal profiles;
-- visual/audio feedback;
-- diagnostics;
-- user-facing settings;
-- packaging for Windows;
-- experiment/export tooling.
-
-## Research work
-
-Candidate evaluation areas:
-
-- gesture accuracy;
-- UNKNOWN behavior;
-- lighting robustness;
-- dynamic recognition;
-- gesture-to-sound latency;
-- personalization benefit;
-- forgetting;
-- usability;
-- CPU/RAM/GPU use;
-- long-session stability.
-
-All numeric targets must be measured rather than copied from the original
-concept document.
-
----
-
-# 11. v1.0 — Integrated Release
-
-## Goal
-
-Release the first fully integrated accepted MusicPower system.
+Release the verified integrated MusicPower coursework prototype.
 
 ## Integrated architecture
 
@@ -398,66 +293,57 @@ Vision Core
     +
 Static Gesture Recognition
     +
-Dynamic / Continuous Gesture Engine
-    +
 Trainable Recognition
     +
 Music Engine
     +
-Personalization
-    +
-Co-adaptive Learning
-    +
-Full User Interface
+Final UI / Demo
 ```
 
 ## v1.0 acceptance requires
 
-- every subsystem has an accepted contract;
+- every required coursework subsystem has an accepted contract;
 - complete deterministic and ML test suites are green;
 - clean installation / packaging is verified;
 - no unresolved Critical/Important independent-review findings;
 - manual end-to-end musical acceptance passes;
-- research measurements are separated from assumptions;
+- measured coursework results are separated from assumptions;
 - program/test documentation reflects the actual implementation;
 - known limitations are documented.
 
+Possible future work is not a prerequisite for this release.
+
+## Status
+
+**TARGET**
+
 ---
 
-# 12. Dependency order
+# 9. Dependency order
 
 ```text
 v0.1 Vision Core
       ↓
-v0.2 Deterministic Static Gestures
+v0.2 Gesture Engine
       ↓
-v0.3 Static Gesture ML
+v0.3 Gesture ML
       ↓
-v0.4 Dynamic / Continuous Gestures
+v0.4 Music Engine
       ↓
-v0.5 Music Engine
+v0.5 Final UI / Demo
       ↓
-v0.6 Personalization
-      ↓
-v0.7 Co-adaptive Learning
-      ↓
-v0.8 Product + Research Validation
-      ↓
-v1.0 Integrated Release
+v1.0 Coursework Release
 ```
 
-The sequence keeps each research claim measurable:
+The sequence keeps coursework results measurable:
 
 - ML in v0.3 is compared against the deterministic v0.2 baseline;
-- dynamic recognition is proven before musical use;
 - musical latency is measured only after the audio engine exists;
-- personalization is validated before continual learning;
-- EWC is evaluated rather than assumed;
 - final validation uses already accepted engineering subsystems.
 
 ---
 
-# 13. Versioning rule
+# 10. Versioning rule
 
 A roadmap version identifies an **accepted project milestone**, not merely
 files written by an agent.
@@ -486,7 +372,7 @@ Only after this sequence passes is the milestone considered accepted.
 
 ---
 
-# 14. Change-control rule
+# 11. Change-control rule
 
 The roadmap may change when implementation or experiments reveal a real
 architectural issue.
@@ -503,22 +389,38 @@ Future milestones must not silently rewrite accepted earlier behavior.
 
 ---
 
-# 15. Current project state
+# 12. Current project state
 
-As of 2026-10-02:
+As of 2026-10-03:
 
 ```text
-v0.1 Vision Core          ACCEPTED
-v0.2 Gesture Engine       DESIGN STAGE
-v0.3 Gesture ML           PLANNED
-v0.4 Dynamic Gestures     PLANNED
-v0.5 Music Engine         PLANNED
-v0.6 Personalization      PLANNED
-v0.7 Co-adaptive Learning PLANNED
-v0.8 Product/Research     PLANNED
-v1.0 Integrated Release   TARGET
+v0.1 Vision Core        ACCEPTED
+v0.2 Gesture Engine     ACCEPTED
+v0.3 Gesture ML         CURRENT
+v0.4 Music Engine       PLANNED
+v0.5 Final UI / Demo    PLANNED
+v1.0 Coursework Release TARGET
 ```
 
-The next implementation milestone is:
+The current planning milestone is:
 
-**MusicPower Gesture Engine v0.2**
+**MusicPower Gesture ML v0.3**
+
+---
+
+# 13. Possible future work
+
+The original broader research vision remains possible after the coursework
+release. These ideas are optional and are not required milestones before v1.0:
+
+- dynamic gestures and richer continuous controls, using trajectory rules or
+  temporal models only when justified by measurement;
+- personalization through explicitly labeled examples, calibration and
+  versioned personal models with rollback;
+- co-adaptive/continual learning, replay, forgetting control and evaluation
+  of EWC as a candidate method;
+- broader product and research validation, including robustness, usability,
+  resource use and long-session studies.
+
+Any future adaptation must preserve confirmed ground truth rather than
+treating a model's own unconfirmed predictions as labels.
