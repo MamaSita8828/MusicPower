@@ -12,6 +12,7 @@ import time
 import cv2
 
 from .gesture import GestureStabilizer, recognize_gesture, unknown_prediction
+from .gesture_ml import GestureMlArtifact, load_artifact, recognize_gesture_ml
 from .vision.capture import CaptureController, CaptureState
 from .vision.debug_view import render_debug_frame
 from .vision.features import extract_features
@@ -36,6 +37,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--label", default="OPEN_PALM", help="Explicit sample label")
     parser.add_argument("--data-dir", type=Path, default=Path("data/samples"),
                         help="Sample directory on a hard-link-capable local filesystem")
+    parser.add_argument("--recognizer", choices=("rules", "ml"), default="rules",
+                        help="Gesture decision backend (default: rules)")
+    parser.add_argument("--gesture-model", type=Path, default=None,
+                        help="Trusted local .joblib artifact; required for ml, ignored for rules")
     return parser
 
 
@@ -47,7 +52,7 @@ def _space_event(
     return intentional, now_s
 
 
-def _run(args: argparse.Namespace) -> int:
+def _run(args: argparse.Namespace, ml_artifact: GestureMlArtifact | None = None) -> int:
     """Own camera/tracker resources and consume only the latest new frame."""
     with ExitStack() as resources:
         camera = LatestFrameCamera(args.camera)
@@ -94,7 +99,8 @@ def _run(args: argparse.Namespace) -> int:
                     motion = motion_estimator.update(hand_frame)
                     features = extract_features(hand_frame, motion)
                     sample = capture_controller.update(features, hand_frame.timestamp_s)
-                    prediction = recognize_gesture(features)
+                    prediction = (recognize_gesture(features) if ml_artifact is None
+                                  else recognize_gesture_ml(features, ml_artifact))
 
                 # Hand loss uses UNKNOWN observations, preserving release dwell.
                 gesture_update = gesture_stabilizer.update(prediction, frame.timestamp_s)
@@ -121,7 +127,7 @@ def _run(args: argparse.Namespace) -> int:
                 last_processed_at = processed_at
                 rendered = render_debug_frame(
                     frame.bgr, hand_frame, features, capture_controller.state,
-                    args.label, fps, message, gesture_update,
+                    args.label, fps, message, gesture_update, args.recognizer,
                 )
                 cv2.imshow(_WINDOW_TITLE, rendered)
             else:
@@ -151,7 +157,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         if not args.label.strip():
             raise _ApplicationError("--label must be a non-empty sample label")
-        return _run(args)
+        ml_artifact = None
+        if args.recognizer == "ml":
+            if args.gesture_model is None:
+                raise _ApplicationError("--gesture-model PATH is required with --recognizer ml")
+            try:
+                ml_artifact = load_artifact(args.gesture_model)
+            except (OSError, ValueError) as cause:
+                raise _ApplicationError(
+                    f"Cannot load Gesture ML model {args.gesture_model}: {cause}"
+                ) from cause
+        return _run(args, ml_artifact)
     except (_ApplicationError, cv2.error) as cause:
         print(f"MusicPower error: {cause}", file=sys.stderr)
         return 1

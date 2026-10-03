@@ -82,7 +82,7 @@ def gesture_runtime(monkeypatch, tmp_path, frames, observations, keys=None, *, c
     old_render = probe.app.render_debug_frame
 
     def render(bgr, hand_frame, features, state, label, fps, message=None,
-               gesture_update=None):
+               gesture_update=None, recognizer_mode=None):
         rendered = old_render(bgr, hand_frame, features, state, label, fps, message)
         probe.rendered[-1].gesture_update = gesture_update
         return rendered

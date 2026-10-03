@@ -107,7 +107,7 @@ def runtime(monkeypatch, tmp_path, frames, observations, keys=None, *, clocks=No
         return probe.capture
 
     def render(bgr, hand_frame, features, state, label, fps, message=None,
-               gesture_update=None):
+               gesture_update=None, recognizer_mode=None):
         probe.rendered.append(SimpleNamespace(
             hand=hand_frame, features=features, state=state, label=label,
             fps=fps, message=message, gesture_update=gesture_update,

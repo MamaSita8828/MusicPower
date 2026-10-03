@@ -21,8 +21,14 @@ def render_debug_frame(
     fps: float,
     message: str | None = None,
     gesture_update: GestureUpdate | None = None,
+    recognizer_mode: str | None = None,
 ) -> np.ndarray:
     """Copy the frame, draw raw landmarks and overlay current pipeline state."""
+    mode = None
+    if recognizer_mode is not None:
+        if not isinstance(recognizer_mode, str) or recognizer_mode.lower() not in ("rules", "ml"):
+            raise ValueError("recognizer_mode must be rules or ml")
+        mode = recognizer_mode.upper()
     rendered = bgr.copy()
     height, width = rendered.shape[:2]
     if hand_frame is not None:
@@ -53,6 +59,8 @@ def render_debug_frame(
         f"Capture: {capture_state.value}",
         f"Label: {active_label}",
     ]
+    if mode is not None:
+        lines.append(f"Recognizer: {mode}")
     if message:
         lines.append(f"Status: {message}")
     if gesture_update is not None:
