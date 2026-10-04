@@ -76,6 +76,9 @@ A missing path or directory produces an actionable startup error.
 
 ## Dataset collection
 
+Интерфейс сборщика — русский, с пошаговыми подсказками. Перед записью участников
+см. [инструкцию по записи жестов](docs/gesture-ml-data-collection-guide-ru.md).
+
 ```powershell
 python -m musicpower.collect_dataset `
   --participant P01 `

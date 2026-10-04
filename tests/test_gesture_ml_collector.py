@@ -487,9 +487,9 @@ def runtime(monkeypatch, tmp_path, items, keys, *, plan=None, config=None, real_
     def forbid_recognizer(*args, **kwargs):
         pytest.fail("A collector must use requested ground truth, never a recognizer")
 
-    def text(image, wording, *args, **kwargs):
-        probe.texts.append(wording)
-        return image
+    def render(image, args, control, fonts):
+        probe.texts.extend(cli._build_ui_copy(args, control).lines)
+        return image.copy()
 
     monkeypatch.setattr(cli, "LatestFrameCamera", Camera)
     monkeypatch.setattr(cli, "HandTracker", Tracker)
@@ -500,7 +500,7 @@ def runtime(monkeypatch, tmp_path, items, keys, *, plan=None, config=None, real_
     monkeypatch.setattr(cli, "recognize_gesture_ml", forbid_recognizer, raising=False)
     monkeypatch.setattr(importlib.import_module("musicpower.gesture"), "recognize_gesture", forbid_recognizer)
     monkeypatch.setattr(importlib.import_module("musicpower.gesture.recognizer"), "recognize_gesture", forbid_recognizer)
-    monkeypatch.setattr(cli.cv2, "putText", text)
+    monkeypatch.setattr(cli, "_render_overlay", render)
     monkeypatch.setattr(cli.cv2, "imshow", lambda title, image: probe.displayed.append(image.copy()))
     monkeypatch.setattr(cli.cv2, "waitKey", lambda delay: next(key_iterator))
     monkeypatch.setattr(cli.cv2, "destroyAllWindows", lambda: setattr(probe, "destroyed", probe.destroyed + 1))
@@ -590,8 +590,8 @@ def test_ui_prompts_per_block_and_total_protocol_progress(monkeypatch, tmp_path)
     probe = runtime(monkeypatch, tmp_path, [None], [27])
     assert probe.cli.main(probe.argv) == 0
     text = "\n".join(probe.texts)
-    for expected in ("Participant: P01", "Session: S01", "Gesture: OPEN_PALM",
-                     "Condition: NEAR_FRONT", "Target: 6", "Accepted: 0 / 6",
+    for expected in ("Участник: P01", "Сессия: S01", "Жест: ОТКРЫТАЯ ЛАДОНЬ",
+                     "Положение: БЛИЗКО К КАМЕРЕ", "Поворот кисти: ПРЯМО К КАМЕРЕ", "Записано: 0 / 6",
                      "0 / 150", "ENTER", "Q", "Esc"):
         assert expected in text
     assert "cm" not in text and "degrees" not in text
