@@ -1,53 +1,39 @@
-# MusicPower Gesture Engine v0.2
+# MusicPower Music Engine v0.4
 
-Status: **implemented / under final acceptance**. Vision Core v0.1 remains the
-accepted foundation; final whole-stack review and v0.2 Windows hardware checks
-are still pending.
+MusicPower is a coursework prototype for hand-controlled music.
+
+| Milestone | Status |
+| --- | --- |
+| v0.1 Vision Core | ACCEPTED |
+| v0.2 Gesture Engine | ACCEPTED |
+| v0.3 Gesture ML | CODE COMPLETE / VALIDATION DEFERRED; separate branch |
+| v0.4 Music Engine | CODE COMPLETE / HARDWARE/AUDIO ACCEPTANCE PENDING |
+| v0.5 Final UI / Demo | PLANNED |
+
+Music Engine uses the accepted deterministic v0.2 gesture backend.
+Gesture ML v0.3 is not required for the music runtime and is not merged here.
 
 ## Scope
 
-Webcam → MediaPipe Hand Landmarker → HandFeatures → deterministic geometric
-recognizer → temporal stabilizer → raw/stable gesture overlay.
+Webcam → MediaPipe Hand Landmarker → hand-role router → Play-Hand features
+and geometric gestures → temporal stabilizer → monophonic Music Controller
+→ FluidSynth commands → external General MIDI SoundFont.
 
-The existing geometry/motion pipeline and explicit labeled stable sample capture
-remain available, with local JSON metadata and NPZ arrays.
+Only `AIR_INSTRUMENT` is implemented. `DRUM_PAD` and `LOOPER` are future work.
+The accepted one-hand Vision/Gesture diagnostic application and explicit
+JSON/NPZ sample capture remain available.
 
-## Static gesture baseline
+## Requirements and setup
 
-One hand is supported. Four known static gestures are recognized: `OPEN_PALM`,
-`FIST`, `VICTORY` and `INDEX_UP`. Unsupported or ambiguous geometry produces
-`UNKNOWN`. Recognition uses index, middle, ring and pinky finger states
-(`EXTENDED`, `CURLED`, `AMBIGUOUS`); the thumb is not a required discriminator
-in v0.2.
+- Windows and Python 3.11; the verification runtime is CPython 3.11.16.
+- RGB webcam for real operation.
+- External MediaPipe Hand Landmarker `.task` model.
+- For music: native FluidSynth 2.x and an external General MIDI `.sf2` SoundFont.
+- A hard-link-capable local filesystem for legacy sample storage; the verified
+  Windows development target is NTFS.
 
-The geometric score is heuristic confidence, **not a probability**. A known rule
-match has a score in `[0.5, 1.0]`; `UNKNOWN` has score `0.0`.
-
-Default stabilizer configuration:
-
-| Setting | Default |
-|---|---|
-| Activation dwell | 0.12 s |
-| Release dwell | 0.18 s |
-| Minimum known score | 0.50 |
-
-An eligible known candidate held for the activation dwell produces `ENTER` or
-`CHANGE`. Sustained effective `UNKNOWN` produces `EXIT` after release dwell.
-Short interruptions can change the raw label while the stable label remains.
-Missing-hand observations feed `UNKNOWN` through release dwell; they reset
-Vision Core motion history without resetting the gesture stabilizer.
-
-## Requirements
-
-- Windows.
-- Python 3.11.
-- RGB webcam.
-- A hard-link-capable local filesystem for sample data; the verified Windows
-  target is NTFS.
-
-## Setup
-
-Install Python 3.11, then run from the project root in PowerShell:
+Create and activate a normal Python 3.11 environment from the project root
+in PowerShell:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -55,133 +41,214 @@ py -3.11 -m venv .venv
 python -m pip install -e ".[dev]"
 ```
 
-If activation is unavailable, use `.\.venv\Scripts\python.exe` in place of
-`python` for installation and subsequent commands.
+If activation is unavailable, use `.\.venv\Scripts\python.exe`
+in place of `python`.
+Python dependencies include `mediapipe==0.10.35`,
+`opencv-contrib-python>=4,<5`, `pyFluidSynth==1.4.0`
+and `Pillow>=11,<13`.
+Keep exactly one OpenCV provider installed: `opencv-contrib-python`.
 
-## MediaPipe model
+## External model and audio files
 
-Obtain the official Hand Landmarker model bundle from the **Models** section of
-the [MediaPipe Hand Landmarker documentation](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker).
-Create the `models` directory and place the bundle at
-`models/hand_landmarker.task`, or provide its regular-file path with `--model`.
-The model is external: it is not committed or downloaded automatically.
-A missing path or directory produces an actionable startup error.
+Obtain the official Hand Landmarker model bundle using the
+[MediaPipe Hand Landmarker documentation](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
+and place it at `models/hand_landmarker.task`, or supply its path with
+`--model`. The model is external and untracked.
 
-## Run
+The Python package `pyFluidSynth==1.4.0` is a binding; it does not provide
+the native synthesizer. Native FluidSynth 2.x must be available to the Python
+library loader on Windows. No native FluidSynth binary is bundled or installed
+automatically by MusicPower.
 
-From the project root, with the environment activated:
+Provide a General MIDI-compatible `.sf2` SoundFont at
+`soundfonts/default.sf2`, or supply its path with `--soundfont`.
+No SoundFont is bundled or downloaded automatically. `soundfonts/*.sf2`
+files remain gitignored and are excluded from review packages.
+
+The music runtime validates the external file paths and Russian system fonts,
+then starts audio and the tracker before opening the camera. Missing files,
+unavailable native audio and startup failures print a clear `MusicPower error`
+and return a nonzero exit code.
+
+## Music runtime
+
+With the environment activated:
+
+```powershell
+python -m musicpower.music_app --model models/hand_landmarker.task --soundfont soundfonts/default.sf2
+```
+
+Defaults are `--camera 0 --hand-mode two --hand-roles normal`.
+`--camera` accepts an integer camera index.
+
+Explicit one-hand mode:
+
+```powershell
+python -m musicpower.music_app --model models/hand_landmarker.task --soundfont soundfonts/default.sf2 --hand-mode one
+```
+
+Swapped roles:
+
+```powershell
+python -m musicpower.music_app --model models/hand_landmarker.task --soundfont soundfonts/default.sf2 --hand-roles swapped
+```
+
+Use `python -m musicpower.music_app --help` to inspect the five music options.
+The music runtime has no ML option.
+
+## Hand roles and gestures
+
+`TWO_HAND` is the default. Roles use tracked handedness:
+
+| Configuration | Expression Hand | Play Hand |
+| --- | --- | --- |
+| NORMAL | Left | Right |
+| SWAPPED | Right | Left |
+
+In explicit `ONE_HAND` mode, only the configured Play Hand is required.
+Expression is fixed at **100/127**. There is no automatic TWO_HAND → ONE_HAND
+fallback when a hand disappears.
+
+Only the Play Hand is gesture-recognized:
+
+| Stable gesture | Action |
+| --- | --- |
+| OPEN_PALM | Play |
+| FIST | Stop |
+| VICTORY | Next instrument |
+| INDEX_UP | Toggle SCALE / CONTINUOUS |
+
+Instrument and pitch-mode switches stop the current note and reset pitch bend.
+A new stable OPEN_PALM is required to resume. Brief Play-Hand loss is filtered
+by the accepted stabilizer; sustained loss produces EXIT and stops the note.
+
+The Expression Hand's global palm Y controls live dynamics through MIDI CC11.
+Short loss holds the last expression for 0.18 s, then fades it to zero over
+0.35 s. In TWO_HAND mode, prolonged Expression-Hand loss can make a playing
+note inaudible.
+
+## Pitch and instruments
+
+The instrument is monophonic: at most one note is active.
+Play-Hand global palm Y controls pitch across **C3–C6**.
+
+- **SCALE:** C Major, with hysteresis around note boundaries.
+- **CONTINUOUS:** smooth pitch-bend mode across the same range.
+
+Palm control uses raw image landmarks 0, 5, 9, 13 and 17, within the vertical
+15–85% control zone. Moving upward raises pitch or expression. Position
+smoothing uses a 0.12 s time constant.
+
+| Instrument, in cycle order | Default pitch mode |
+| --- | --- |
+| Piano | SCALE |
+| Violin | CONTINUOUS |
+| Acoustic Guitar — Steel | SCALE |
+| Flute | CONTINUOUS |
+| Cello | CONTINUOUS |
+
+The initial profile is Piano/SCALE. Audible results depend on the supplied
+SoundFont and require separate audio acceptance.
+
+## Music HUD and exit
+
+The Russian HUD shows hand mode, instrument, pitch mode, note, expression,
+Play/Expression detection and playing/silent state. It uses Windows Segoe UI,
+Arial or Calibri system fonts through Pillow; font files are not bundled.
+Fonts load once before the camera starts.
+
+Focus the OpenCV window. **Q**, **q** or **Esc** exits.
+Exit/error cleanup performs best-effort Note Off, All Notes Off and pitch-bend
+reset, then closes audio, tracker, camera and OpenCV windows.
+
+Only new camera-frame sequences advance recognition and music state.
+Equal observation timestamps are valid and contribute zero elapsed time;
+decreasing timestamps are rejected.
+
+## Accepted Vision/Gesture diagnostic runtime
+
+The existing command remains:
 
 ```powershell
 python -m musicpower.app --model models/hand_landmarker.task --camera 0 --label OPEN_PALM --data-dir data/samples
 ```
 
-These are also the default option values. `--camera` accepts an integer;
-`--label` sets the explicit capture label independently of recognized gestures.
-Startup/model/camera errors and storage failures print to stderr and return a
-nonzero exit code.
+It tracks one hand and recognizes OPEN_PALM, FIST, VICTORY, INDEX_UP or UNKNOWN.
+The geometric score is a heuristic, **not a probability**. The thumb is not a
+required discriminator. Default activation dwell is 0.12 s, release dwell
+0.18 s and minimum known score 0.50.
 
-## Controls
+In this diagnostic application, **Space** requests an explicit labeled **0.5 s
+stability window**; it does not instantly record one frame. The capture label
+comes from `--label`, independently of recognition.
+Unstable, insufficient and no-hand windows are rejected without saving.
+Space autorepeat is debounced using 0.30 s of quiet time.
+**Q**, **q** and **Esc** release resources and exit.
 
-- **Space** begins a 0.5 s stability window; it does not instantly record one
-  frame. Unstable or insufficient/no-hand windows are rejected without saving.
-- Space events are debounced using 0.30 s of quiet time since the last observed
-  Space event; ignored repeats extend that interval.
-- **Q**, **q** or **Esc** exits and releases the camera, tracker and OpenCV windows.
+The overlay shows geometry/motion, processing FPS, capture state, raw/stable
+gesture, finger states and transition events. Processing FPS measures processed
+frames, not a guaranteed camera rate. Coordinates and velocities are relative
+MediaPipe/normalized feature quantities; z is not metric depth.
 
-Focus the OpenCV window to send keys. The capture window uses camera-frame
-timestamps, starting at the currently displayed frame. Only new frames are
-processed; the application keeps no camera-frame backlog.
+Accepted timestamp and camera lifecycle corrections remain in place:
+CR-002 permits non-decreasing gesture timestamps; CR-003 uses two-phase camera
+shutdown.
 
-## Debug overlay
+## Saved samples and offline evaluation
 
-The window shows the current hand skeleton, handedness, tracking state,
-processing FPS, wrist x/y/z, wrist velocity, capture state, label and last status.
-It also shows raw gesture, heuristic score, stable gesture, all four finger
-states and any current `ENTER`, `CHANGE` or `EXIT` event.
-No-hand or invalid-landmark frames clear the active skeleton and motion history.
-Their raw gesture is `UNKNOWN` with ambiguous fingers; the stable gesture can
-remain known until release dwell completes.
-
-Processing FPS measures elapsed time between processed frames, not a guaranteed
-camera rate. Wrist x/y are relative image coordinates; z is relative MediaPipe
-depth. Velocity uses those coordinate units per second, not physical m/s.
-The normalized pose uses wrist-relative palm-scale coordinates.
-
-## Saved data
-
-Each accepted capture produces `sample-<uuid>.json` metadata and a matching
-`sample-<uuid>.npz` containing representative feature arrays. The representative
-is a real frame nearest to the window's median normalized pose; its feature
-timestamp and the capture completion timestamp are retained separately.
-
+Each accepted diagnostic capture produces JSON metadata and one matching NPZ.
+Its representative is a real pose medoid from the stability window.
 The complete NPZ is published first, then JSON as the complete-record marker.
-Current v0.1 storage uses same-directory hard links for atomic publication
-without overwriting existing files. The sample directory **must support hard
-links**; the verified Windows target is **NTFS**. Unsupported filesystems cause
-a storage `OSError` and a clear fatal application error, with no unsafe fallback
-or successful-save message. FAT/exFAT, network and cloud filesystems have not
-been verified. A process/OS crash can leave an orphan NPZ.
 
-## Offline evaluation
+Storage uses same-directory hard links for atomic publication without overwrite.
+The sample directory must support hard links; **NTFS** is the verified Windows
+target. Unsupported filesystems raise `OSError` with no unsafe fallback.
+FAT/exFAT, network and cloud filesystems have not been verified.
+A process/OS crash can leave an orphan NPZ.
 
 ```powershell
 python -m musicpower.gesture_eval --data-dir data/samples
 ```
 
-Evaluation loads direct-child JSON records in sorted filename order through
-Vision Core `load_sample()`, including each record's matching NPZ. It applies
-the raw geometric recognizer to independent static samples; temporal
-stabilization is not applied to isolated records.
+The evaluator uses stored samples through `load_sample()`.
+Exact supported ground-truth labels are OPEN_PALM, FIST, VICTORY and INDEX_UP.
+UNKNOWN is a prediction, not valid evaluator ground truth.
+Output includes totals, accuracy, UNKNOWN results, per-class results and a
+4×5 confusion matrix. Corrupt records fail explicitly; an empty directory
+returns a zero report.
 
-Supported stored ground-truth labels are exactly `OPEN_PALM`, `FIST`, `VICTORY`
-and `INDEX_UP`. `UNKNOWN` is a prediction output, **not valid evaluator ground
-truth**. Case/whitespace variants and other stored labels are explicit errors;
-labels are not normalized or silently skipped.
-
-Output includes totals, correct predictions, accuracy, unknown count/rate,
-per-class results, prediction column order and a 4×5 confusion matrix. Row order
-is `OPEN_PALM FIST VICTORY INDEX_UP`; columns use that order followed by `UNKNOWN`.
-An empty directory succeeds with zero-valued metrics. Missing/non-directory
-roots and corrupt records produce a clear error and nonzero exit code.
-
-There is no training or automatic threshold optimization. Samples used to tune
-thresholds are calibration/development data, not an independent final test set.
-
-## Tests
+## Tests and acceptance boundary
 
 ```powershell
 python -m pytest -q
+python -m pip check
+python -m compileall src tests
 ```
 
-Deterministic tests use synthetic camera/tracker inputs and temporary sample
-directories. They need no webcam, real model, GUI display or network. The core
-storage round trip requires hard-link support on the test filesystem and fails
-on an incompatible filesystem.
+Deterministic tests use synthetic observations and fake camera/audio IO.
+They require no real webcam, `.task`, `.sf2`, native FluidSynth or audio device.
+Storage round-trip tests require a hard-link-capable test filesystem.
 
-## Manual v0.2 acceptance check
+The automated v0.4 code gate does **not** prove:
 
-Manual hardware acceptance: **NOT RUN** for this integration. Perform these checks
-on Windows with an official model; record its source, version and SHA256 in the
-test protocol.
+- real two-hand webcam behavior;
+- native FluidSynth availability;
+- the chosen SoundFont's compatibility;
+- audible audio output;
+- real end-to-end latency.
 
-1. `OPEN_PALM` reaches stable `OPEN_PALM`.
-2. `FIST` reaches stable `FIST`.
-3. `VICTORY` reaches stable `VICTORY`.
-4. `INDEX_UP` reaches stable `INDEX_UP`.
-5. An unsupported pose produces `UNKNOWN`.
-6. A brief disturbance is suppressed by dwell filtering.
-7. A sustained different known gesture produces `CHANGE`.
-8. Sustained hand removal produces `EXIT` / stable `UNKNOWN`.
-9. The overlay shows raw label, heuristic score, stable label and four finger states.
-10. v0.1 Space capture/storage still saves one JSON+NPZ pair for stable capture and rejects unstable capture.
+These are separate Windows hardware acceptance steps.
+**Full manual music acceptance is NOT RUN.**
+Use the [v0.4 manual acceptance protocol](docs/2026-10-04-musicpower-music-engine-v0.4-design.md#49-manual-windows-acceptance)
+after independent code review and explicit native/audio setup.
 
-## Limitations
+## Limitations and future work
 
-- One hand; static gestures only.
-- Relative image-landmark feature space.
-- No metric 3D interpretation.
-- Current storage publication requires hard-link support.
-- No ML classifier, PyTorch or ONNX yet.
-- No dynamic gestures or automatic threshold optimization.
-- No MIDI/music output yet.
-- No personalization or continual learning/EWC.
+- Static gestures, one Play Hand and one optional Expression Hand.
+- Relative image landmarks; no metric 3D interpretation.
+- Monophonic AIR_INSTRUMENT only.
+- Native FluidSynth and a compatible external SoundFont are required for sound.
+- v0.3 ML validation remains deferred on its separate branch.
+- DRUM_PAD, LOOPER, personalization and continual learning/EWC are optional
+  future work, not required coursework blockers.
+- No claim of measured latency, accuracy, robustness or instrument fidelity.
