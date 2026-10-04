@@ -1,6 +1,6 @@
 # MusicPower — Roadmap to v1.0
 
-**Date:** 2026-10-03  
+**Date:** 2026-10-04\
 **Status:** Project roadmap  
 **Current accepted milestone:** Gesture Engine v0.2  
 **Accepted v0.2 main:** `f69faf9b1be39800bd6c0295c01cdadffa30ac2a`
@@ -15,8 +15,9 @@ v0.1/v0.2 behavior remains the baseline for later work.
 
 The roadmap defines scope and order, not final implementation details.
 Each milestone receives its own design specification, implementation plan,
-tests, independent review, and acceptance gate before the next milestone
-is treated as authoritative.
+tests, independent review, and acceptance gate before that milestone
+is treated as accepted. Experimental milestones do not block work that uses
+an already accepted functional baseline.
 
 Later milestones must not retroactively dictate implementation details of
 earlier milestones unless a concrete integration defect or measured need
@@ -30,8 +31,8 @@ requires a documented contract change.
 |---|---|---|---|
 | v0.1 | Vision Core | Reliable hand tracking, features, motion, capture and storage | **ACCEPTED** |
 | v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | **ACCEPTED** |
-| v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CURRENT** |
-| v0.4 | Music Engine | Gesture-to-music state machine and audio output | **PLANNED** |
+| v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CODE COMPLETE / VALIDATION DEFERRED** |
+| v0.4 | Music Engine | Gesture-to-music state machine and audio output | **CURRENT** |
 | v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **PLANNED** |
 | v1.0 | Coursework Release | Verified integrated coursework prototype | **TARGET** |
 
@@ -176,7 +177,7 @@ UNKNOWN rejection threshold
 GesturePrediction
 ```
 
-## Planned work
+## Code scope and deferred validation
 
 - collect approximately 150 accepted samples per session for anonymous
   participants P01/P02/P03 across S01/S02, with matching frames and features;
@@ -212,7 +213,10 @@ Authoritative planning documents:
 
 ## Status
 
-**CURRENT** — approved planning scope; not yet implemented or accepted.
+**CODE COMPLETE / VALIDATION DEFERRED** — implementation remains on the separate
+`agent-i/gesture-ml-v0.3-integration` branch and is not merged into stable main.
+Real participant data collection, coursework model training and final S02
+metrics remain deferred. v0.3 is **not accepted** and is not a dependency of v0.4.
 
 ---
 
@@ -225,7 +229,7 @@ Turn semantic gesture state into an actual musical instrument.
 ## Architecture
 
 ```text
-Gesture / Gesture Event / available HandFeatures
+Raw hand landmarks / frozen v0.2 GestureUpdate
                   ↓
           Music State Machine
                   ↓
@@ -238,14 +242,25 @@ Gesture / Gesture Event / available HandFeatures
 
 ## Planned capabilities
 
-Mappings are not frozen yet, but candidates include:
+The approved v0.4 scope is monophonic `AIR_INSTRUMENT`:
 
-- open palm enabling note control;
-- hand height controlling pitch;
-- fist muting/stopping notes;
-- victory changing instrument;
-- finger spread controlling reverb;
-- wrist rotation controlling pan.
+- `TWO_HAND` by default; `ONE_HAND` is an explicit option;
+- NORMAL roles: Left = Expression, Right = Play; SWAPPED reverses them;
+- Play-Hand global palm Y controls pitch; Expression-Hand global palm Y controls CC11;
+- `OPEN_PALM` plays, `FIST` stops, `VICTORY` selects the next instrument,
+  `INDEX_UP` toggles SCALE / CONTINUOUS;
+- C Major SCALE or CONTINUOUS pitch across C3–C6;
+- Piano, Violin, Acoustic Guitar Steel, Flute and Cello;
+- separate `python -m musicpower.music_app` runtime with FluidSynth and an external GM SoundFont.
+
+The accepted one-hand `python -m musicpower.app` remains unchanged. v0.4 uses
+the accepted v0.1/v0.2 foundation and frozen deterministic gesture backend;
+it requires no v0.3 data, ML artifact or empirical ML acceptance.
+
+Authoritative planning documents:
+
+- [Music Engine v0.4 design](2026-10-04-musicpower-music-engine-v0.4-design.md)
+- [Music Engine v0.4 implementation](2026-10-04-musicpower-music-engine-v0.4-implementation.md)
 
 ## Required engineering
 
@@ -254,7 +269,6 @@ Mappings are not frozen yet, but candidates include:
 - one-shot event semantics;
 - continuous-parameter smoothing;
 - instrument switching;
-- audio-thread isolation;
 - tracking-loss safety.
 
 This is the first milestone where physical-gesture-to-audible-sound latency
@@ -262,7 +276,7 @@ becomes a meaningful end-to-end metric.
 
 ## Status
 
-**PLANNED**
+**CURRENT** — approved design and implementation plan; implementation has not started.
 
 ---
 
@@ -326,14 +340,16 @@ v0.1 Vision Core
       ↓
 v0.2 Gesture Engine
       ↓
-v0.3 Gesture ML
-      ↓
 v0.4 Music Engine
       ↓
 v0.5 Final UI / Demo
       ↓
 v1.0 Coursework Release
 ```
+
+Gesture ML v0.3 is a separate code-complete experimental branch from the v0.2
+foundation. Its real-data validation is deferred and is not a prerequisite for
+Music Engine v0.4. No v0.3 implementation merge is required for the music path.
 
 The sequence keeps coursework results measurable:
 
@@ -391,20 +407,20 @@ Future milestones must not silently rewrite accepted earlier behavior.
 
 # 12. Current project state
 
-As of 2026-10-03:
+As of 2026-10-04:
 
 ```text
 v0.1 Vision Core        ACCEPTED
 v0.2 Gesture Engine     ACCEPTED
-v0.3 Gesture ML         CURRENT
-v0.4 Music Engine       PLANNED
+v0.3 Gesture ML         CODE COMPLETE / VALIDATION DEFERRED
+v0.4 Music Engine       CURRENT
 v0.5 Final UI / Demo    PLANNED
 v1.0 Coursework Release TARGET
 ```
 
 The current planning milestone is:
 
-**MusicPower Gesture ML v0.3**
+**MusicPower Music Engine v0.4**
 
 ---
 
@@ -413,6 +429,7 @@ The current planning milestone is:
 The original broader research vision remains possible after the coursework
 release. These ideas are optional and are not required milestones before v1.0:
 
+- Drum Pad and Looper music modes;
 - dynamic gestures and richer continuous controls, using trajectory rules or
   temporal models only when justified by measurement;
 - personalization through explicitly labeled examples, calibration and
