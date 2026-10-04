@@ -76,7 +76,8 @@
 - [ ] Push `main`.
 - [ ] Record result as `V0_4_BASELINE_SHA`.
 
-All Agent A/B/C branches start from `V0_4_BASELINE_SHA`.
+Agent A and Agent B branch independently from `V0_4_BASELINE_SHA` and may run in parallel.
+Agent C starts only after Agent B is independently ACCEPTED and branches from accepted Agent B HEAD.
 
 ---
 
@@ -109,6 +110,11 @@ No MediaPipe, OpenCV, FluidSynth, or filesystem dependency.
 
 ## Agent C — FluidSynth Audio Backend
 
+Branches from accepted Agent B HEAD, only after independent acceptance of B.
+
+Consumes `MusicCommand` and `MusicCommandType` from Agent B's
+`src/musicpower/music/models.py`. Agent C must not redefine or duplicate them.
+
 Creates:
 - `src/musicpower/music/audio.py`
 - `tests/test_music_audio.py`
@@ -124,8 +130,11 @@ Does not import native FluidSynth at module import time.
 
 ## Agent I-F — Foundation Integration
 
-Merges accepted A+B+C into:
+Starts from accepted Agent C HEAD, which already contains accepted Agent B,
+then merges accepted Agent A into:
 - `agent-i/music-v0.4-foundation`
+
+No separate Agent B merge is needed because B is an ancestor of C.
 
 Resolves only package/export or mechanical conflicts. Runs integrated unit/regression tests.
 
@@ -607,7 +616,7 @@ Then report/review package.
 
 # Task C: FluidSynth Audio Backend
 
-**Branch:** `agent-c/music-v0.4-fluidsynth` from `V0_4_BASELINE_SHA`
+**Branch:** `agent-c/music-v0.4-fluidsynth` from accepted Agent B HEAD, only after B is independently ACCEPTED
 
 **Files:**
 - Create: `src/musicpower/music/audio.py`
@@ -617,6 +626,7 @@ Then report/review package.
 - Create report.
 
 **Interfaces:**
+- Consumes accepted `MusicCommand` and `MusicCommandType` from Agent B's `src/musicpower/music/models.py`; do not redefine or duplicate these contracts.
 - Produces `AudioEngine`, `FluidSynthAudioEngine`, `AudioBackendError`, and `execute_music_commands`.
 
 ## C1. Dependency
@@ -816,11 +826,23 @@ Then report/review package.
 
 ---
 
-# Task I-F: Foundation Integration A+B+C
+# Task I-F: Foundation Integration A+C
 
 **Branch:** `agent-i/music-v0.4-foundation`
 
-Start from accepted Agent B HEAD, merge accepted A and C with `--no-ff`.
+Start from accepted Agent C HEAD, which already contains accepted Agent B.
+Merge only accepted Agent A with `--no-ff`; no separate B merge is needed.
+
+Expected ancestry:
+
+```text
+V0_4_BASELINE_SHA
+├── Agent A ────────────────────┐
+└── Agent B                     │
+      └── Agent C               │
+            ↓                  ↓
+          Agent I-F ← merge accepted A
+```
 
 Expected overlaps:
 - none in product algorithms;
@@ -828,7 +850,10 @@ Expected overlaps:
 
 ## I-F1. Verify branch SHAs/ancestry/scope
 
-All A/B/C must descend directly from `V0_4_BASELINE_SHA`.
+Agent A and Agent B branch independently from `V0_4_BASELINE_SHA`.
+Verify accepted Agent B is an ancestor of accepted Agent C, and C branches
+from the exact accepted B HEAD. Foundation starts from accepted C and merges
+accepted A; B is included through C's lineage, not a second merge.
 
 Unexpected overlapping product path is a blocker.
 
@@ -1201,15 +1226,20 @@ Do not merge main before independent final code review and manual audio acceptan
 
 ```text
 v0.4 docs freeze
-      ↓
- ┌────┼────┐
- ↓    ↓    ↓
- A    B    C
-two   core audio
-hand
- ↓    ↓    ↓
- independent reviews
-      ↓
+       ↓
+ ┌───────────────┐
+ ↓               ↓
+ A               B
+two-hand       music core
+ ↓               ↓
+independent    independent B review
+A review         ↓
+ │               C
+ │             audio backend
+ │               ↓
+ │             independent C review
+ └───────┬───────┘
+         ↓
  Agent I-F foundation
       ↓
  independent foundation review
@@ -1231,7 +1261,10 @@ hand
  main
 ```
 
-A/B/C may run in parallel because their mutation scopes are disjoint.
+Agent A and Agent B may run in parallel because their mutation scopes are disjoint.
+Agent C waits for independently ACCEPTED B, branches from that accepted B HEAD,
+and consumes B's `MusicCommand` / `MusicCommandType` without duplicating them.
+Agent I-F starts from accepted C (including B) and merges accepted A only.
 
 One worktree = one mutation owner.
 
