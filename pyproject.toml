@@ -13,6 +13,7 @@ dependencies = [
     # Match MediaPipe's GUI cv2 provider and keep the required OpenCV 4.x API.
     "opencv-contrib-python>=4,<5",
     "pyFluidSynth==1.4.0",
+    "Pillow>=11,<13",
 ]
 
 [project.optional-dependencies]
