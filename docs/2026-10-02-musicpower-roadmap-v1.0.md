@@ -1,9 +1,9 @@
 # MusicPower — Roadmap to v1.0
 
-**Date:** 2026-10-04\
+**Date:** 2026-10-06\
 **Status:** Project roadmap  
-**Current accepted milestone:** Gesture Engine v0.2  
-**Accepted v0.2 main:** `f69faf9b1be39800bd6c0295c01cdadffa30ac2a`
+**Current accepted milestone:** Music Engine v0.4\
+**Accepted v0.4 code:** `c7713675c72733715b0712c8a49e416702888d00`
 
 ---
 
@@ -32,9 +32,9 @@ requires a documented contract change.
 | v0.1 | Vision Core | Reliable hand tracking, features, motion, capture and storage | **ACCEPTED** |
 | v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | **ACCEPTED** |
 | v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CODE COMPLETE / VALIDATION DEFERRED** |
-| v0.4 | Music Engine | Gesture-to-music state machine and audio output | **CURRENT** |
-| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **PLANNED** |
-| v1.0 | Coursework Release | Verified integrated coursework prototype | **TARGET** |
+| v0.4 | Music Engine | Gesture-to-music state machine and audio output | **ACCEPTED** |
+| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **NEXT** |
+| v1.0 | Coursework Release | Verified integrated coursework prototype | **PLANNED** |
 
 ---
 
@@ -216,7 +216,8 @@ Authoritative planning documents:
 **CODE COMPLETE / VALIDATION DEFERRED** — implementation remains on the separate
 `agent-i/gesture-ml-v0.3-integration` branch and is not merged into stable main.
 Real participant data collection, coursework model training and final S02
-metrics remain deferred. v0.3 is **not accepted** and is not a dependency of v0.4.
+metrics remain deferred. v0.3 is **not accepted** and is not a dependency or
+acceptance blocker for v0.4, v0.5 or the v1.0 Coursework Release.
 
 ---
 
@@ -240,7 +241,7 @@ Raw hand landmarks / frozen v0.2 GestureUpdate
                 Sound
 ```
 
-## Planned capabilities
+## Accepted capabilities
 
 The approved v0.4 scope is monophonic `AIR_INSTRUMENT`:
 
@@ -276,7 +277,9 @@ becomes a meaningful end-to-end metric.
 
 ## Status
 
-**CURRENT** — approved design and implementation plan; implementation has not started.
+**ACCEPTED** — automated code gate passed, H1 native audio passed and H2
+real-camera/manual acceptance passed 18/18. See the
+[v0.4 acceptance report](agent-reports/music-engine-v0.4-acceptance.md).
 
 ---
 
@@ -290,7 +293,7 @@ personal profiles and a broad research platform are not required.
 
 ## Status
 
-**PLANNED**
+**NEXT** — final UI / Demo is the next planned milestone; implementation has not started.
 
 ---
 
@@ -307,8 +310,6 @@ Vision Core
     +
 Static Gesture Recognition
     +
-Trainable Recognition
-    +
 Music Engine
     +
 Final UI / Demo
@@ -317,7 +318,7 @@ Final UI / Demo
 ## v1.0 acceptance requires
 
 - every required coursework subsystem has an accepted contract;
-- complete deterministic and ML test suites are green;
+- complete test suites for the required accepted coursework subsystems are green;
 - clean installation / packaging is verified;
 - no unresolved Critical/Important independent-review findings;
 - manual end-to-end musical acceptance passes;
@@ -325,11 +326,13 @@ Final UI / Demo
 - program/test documentation reflects the actual implementation;
 - known limitations are documented.
 
-Possible future work is not a prerequisite for this release.
+Deferred v0.3 empirical ML validation and possible future work are not
+prerequisites for this release. Trainable recognition remains an optional
+experimental extension.
 
 ## Status
 
-**TARGET**
+**PLANNED**
 
 ---
 
@@ -349,7 +352,8 @@ v1.0 Coursework Release
 
 Gesture ML v0.3 is a separate code-complete experimental branch from the v0.2
 foundation. Its real-data validation is deferred and is not a prerequisite for
-Music Engine v0.4. No v0.3 implementation merge is required for the music path.
+Music Engine v0.4, Final UI / Demo v0.5 or the v1.0 Coursework Release.
+No v0.3 implementation merge is required for the coursework path.
 
 The sequence keeps coursework results measurable:
 
@@ -407,20 +411,20 @@ Future milestones must not silently rewrite accepted earlier behavior.
 
 # 12. Current project state
 
-As of 2026-10-04:
+As of 2026-10-06:
 
 ```text
 v0.1 Vision Core        ACCEPTED
 v0.2 Gesture Engine     ACCEPTED
 v0.3 Gesture ML         CODE COMPLETE / VALIDATION DEFERRED
-v0.4 Music Engine       CURRENT
-v0.5 Final UI / Demo    PLANNED
-v1.0 Coursework Release TARGET
+v0.4 Music Engine       ACCEPTED
+v0.5 Final UI / Demo    NEXT
+v1.0 Coursework Release PLANNED
 ```
 
-The current planning milestone is:
+The next planned milestone is:
 
-**MusicPower Music Engine v0.4**
+**MusicPower Final UI / Demo v0.5**. Work has not started.
 
 ---
 

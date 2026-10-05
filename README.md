@@ -7,8 +7,9 @@ MusicPower is a coursework prototype for hand-controlled music.
 | v0.1 Vision Core | ACCEPTED |
 | v0.2 Gesture Engine | ACCEPTED |
 | v0.3 Gesture ML | CODE COMPLETE / VALIDATION DEFERRED; separate branch |
-| v0.4 Music Engine | CODE COMPLETE / HARDWARE/AUDIO ACCEPTANCE PENDING |
-| v0.5 Final UI / Demo | PLANNED |
+| v0.4 Music Engine | ACCEPTED |
+| v0.5 Final UI / Demo | NEXT |
+| v1.0 Coursework Release | PLANNED |
 
 Music Engine uses the accepted deterministic v0.2 gesture backend.
 Gesture ML v0.3 is not required for the music runtime and is not merged here.
@@ -148,7 +149,7 @@ smoothing uses a 0.12 s time constant.
 | Cello | CONTINUOUS |
 
 The initial profile is Piano/SCALE. Audible results depend on the supplied
-SoundFont and require separate audio acceptance.
+SoundFont; acceptance used GeneralUser GS 2.0.3.
 
 ## Music HUD and exit
 
@@ -217,7 +218,7 @@ Output includes totals, accuracy, UNKNOWN results, per-class results and a
 4×5 confusion matrix. Corrupt records fail explicitly; an empty directory
 returns a zero report.
 
-## Tests and acceptance boundary
+## Tests and acceptance
 
 ```powershell
 python -m pytest -q
@@ -229,18 +230,20 @@ Deterministic tests use synthetic observations and fake camera/audio IO.
 They require no real webcam, `.task`, `.sf2`, native FluidSynth or audio device.
 Storage round-trip tests require a hard-link-capable test filesystem.
 
-The automated v0.4 code gate does **not** prove:
+**Music Engine v0.4 is ACCEPTED.** Acceptance evidence:
 
-- real two-hand webcam behavior;
-- native FluidSynth availability;
-- the chosen SoundFont's compatibility;
-- audible audio output;
-- real end-to-end latency.
+- Automated current and clean full suites: **1599 passed** each.
+- Clean verification Python: **3.11.16**.
+- Native audio setup: **FluidSynth 2.6.1 x64**, **pyFluidSynth 1.4.0**,
+  **GeneralUser GS 2.0.3** SoundFont.
+- H1 native audio: **PASS**.
+- H2 real-camera/manual acceptance: **18/18 PASS**.
 
-These are separate Windows hardware acceptance steps.
-**Full manual music acceptance is NOT RUN.**
-Use the [v0.4 manual acceptance protocol](docs/2026-10-04-musicpower-music-engine-v0.4-design.md#49-manual-windows-acceptance)
-after independent code review and explicit native/audio setup.
+Hardware results are user-confirmed. See the
+[acceptance report](docs/agent-reports/music-engine-v0.4-acceptance.md) and
+[manual protocol](docs/2026-10-04-musicpower-music-engine-v0.4-design.md#49-manual-windows-acceptance).
+Automated tests alone do not establish hardware behavior or measured latency;
+H1/H2 validate the tested Windows setup. No latency measurement is claimed.
 
 ## Limitations and future work
 
