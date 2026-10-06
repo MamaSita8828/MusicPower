@@ -8,6 +8,13 @@ from packaging.specifiers import SpecifierSet
 from packaging.utils import canonicalize_name
 
 
+def test_project_declares_exact_pyside6_as_direct_dependency() -> None:
+    root = Path(__file__).resolve().parents[1]
+    with (root / "pyproject.toml").open("rb") as source:
+        dependencies = tomllib.load(source)["project"]["dependencies"]
+    assert "PySide6==6.11.2" in dependencies
+
+
 def test_project_declares_one_gui_opencv_4_provider() -> None:
     root = Path(__file__).resolve().parents[1]
     with (root / "pyproject.toml").open("rb") as source:
