@@ -113,8 +113,11 @@ class MusicControllerConfig:
     expression_fade_s: float = 0.35
     one_hand_expression: int = 100
     note_velocity: int = 100
+    initial_instrument: InstrumentId = InstrumentId.PIANO
 
     def __post_init__(self) -> None:
+        if not isinstance(self.initial_instrument, InstrumentId):
+            raise ValueError("initial_instrument must be InstrumentId")
         if not isinstance(self.hand_mode, HandMode) or not isinstance(self.hand_roles, HandRoles):
             raise ValueError("hand_mode and hand_roles must use the public enums")
         if _finite_real(self.smoothing_tau_s, "smoothing_tau_s") <= 0:

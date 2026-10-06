@@ -351,3 +351,63 @@ print('pure core OK')
     result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "pure core OK"
+
+
+@pytest.mark.parametrize("instrument, pitch_mode, program", [
+    (InstrumentId.PIANO, PitchMode.SCALE, 0),
+    (InstrumentId.VIOLIN, PitchMode.CONTINUOUS, 40),
+    (InstrumentId.ACOUSTIC_GUITAR, PitchMode.SCALE, 25),
+    (InstrumentId.FLUTE, PitchMode.CONTINUOUS, 73),
+    (InstrumentId.CELLO, PitchMode.CONTINUOUS, 42),
+])
+@pytest.mark.parametrize("hand_mode, expression", [
+    (HandMode.TWO_HAND, 0), (HandMode.ONE_HAND, 100),
+])
+def test_initial_instrument_state_and_bootstrap(instrument, pitch_mode, program,
+                                              hand_mode, expression):
+    controller = AirInstrumentController(MusicControllerConfig(
+        initial_instrument=instrument, hand_mode=hand_mode,
+    ))
+    result = controller.bootstrap()
+    assert result.state.instrument is instrument
+    assert result.state.pitch_mode is pitch_mode
+    assert result.state.hand_mode is hand_mode
+    assert result.state.expression_value == expression
+    assert result.state.is_playing is False
+    assert result.state.active_note is None
+    assert result.state.display_note is None
+    assert result.state.cents_offset is None
+    assert not result.state.play_hand_detected
+    assert not result.state.expression_hand_detected
+    assert commands(result) == (
+        ("PROGRAM_CHANGE", program, None),
+        ("PITCH_BEND", 8192, None),
+        ("EXPRESSION", expression, None),
+    )
+    assert controller.bootstrap() == result
+
+
+@pytest.mark.parametrize("initial, next_instrument, next_mode, next_program", [
+    (InstrumentId.PIANO, InstrumentId.VIOLIN, PitchMode.CONTINUOUS, 40),
+    (InstrumentId.VIOLIN, InstrumentId.ACOUSTIC_GUITAR, PitchMode.SCALE, 25),
+    (InstrumentId.ACOUSTIC_GUITAR, InstrumentId.FLUTE, PitchMode.CONTINUOUS, 73),
+    (InstrumentId.FLUTE, InstrumentId.CELLO, PitchMode.CONTINUOUS, 42),
+    (InstrumentId.CELLO, InstrumentId.PIANO, PitchMode.SCALE, 0),
+])
+@pytest.mark.parametrize("event", [GestureEventType.ENTER, GestureEventType.CHANGE])
+def test_initial_instrument_victory_advances_from_selected_profile(
+        initial, next_instrument, next_mode, next_program, event):
+    controller = AirInstrumentController(MusicControllerConfig(initial_instrument=initial))
+    controller.bootstrap()
+    switched = update(controller, 0, GestureLabel.VICTORY, event)
+    assert switched.state.instrument is next_instrument
+    assert switched.state.pitch_mode is next_mode
+    assert not switched.state.is_playing and switched.state.active_note is None
+    assert commands(switched) == (
+        ("PITCH_BEND", 8192, None),
+        ("PROGRAM_CHANGE", next_program, None),
+    )
+    held = update(controller, 0.1, GestureLabel.VICTORY)
+    assert held.state.instrument is next_instrument
+    assert held.state.pitch_mode is next_mode
+    assert commands(held) == ()

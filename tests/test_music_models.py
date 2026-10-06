@@ -145,3 +145,43 @@ def test_public_state_update_and_routed_hands_are_frozen():
                               (profile, "midi_program", 1)]:
         with pytest.raises(FrozenInstanceError):
             setattr(obj, field, value)
+
+
+def test_initial_instrument_defaults_to_piano():
+    assert MusicControllerConfig().initial_instrument is InstrumentId.PIANO
+
+
+@pytest.mark.parametrize("instrument", tuple(InstrumentId))
+def test_initial_instrument_preserves_public_enum(instrument):
+    config = MusicControllerConfig(initial_instrument=instrument)
+    assert config.initial_instrument is instrument
+
+
+@pytest.mark.parametrize("invalid", [
+    "VIOLIN", "PIANO", "", None, True, False, 0, 1.0,
+    PitchMode.SCALE, HandMode.TWO_HAND, [], {},
+])
+def test_initial_instrument_rejects_non_instrument_id(invalid):
+    with pytest.raises(ValueError):
+        MusicControllerConfig(initial_instrument=invalid)
+
+
+def test_initial_instrument_keeps_legacy_positional_construction():
+    config = MusicControllerConfig(
+        HandMode.ONE_HAND, HandRoles.SWAPPED, 0.2, 0.0, 1.0,
+        0.0, 0.0, 0.1, 127, 1,
+    )
+    assert config.initial_instrument is InstrumentId.PIANO
+    assert config.hand_mode is HandMode.ONE_HAND
+    assert config.hand_roles is HandRoles.SWAPPED
+    assert config.smoothing_tau_s == 0.2
+    assert (config.vertical_top, config.vertical_bottom) == (0.0, 1.0)
+    assert config.scale_hysteresis_fraction == 0.0
+    assert (config.expression_hold_s, config.expression_fade_s) == (0.0, 0.1)
+    assert (config.one_hand_expression, config.note_velocity) == (127, 1)
+
+
+def test_initial_instrument_is_frozen():
+    config = MusicControllerConfig(initial_instrument=InstrumentId.VIOLIN)
+    with pytest.raises(FrozenInstanceError):
+        config.initial_instrument = InstrumentId.CELLO

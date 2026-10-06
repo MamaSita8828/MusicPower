@@ -20,8 +20,11 @@ from .pitch import (
 class AirInstrumentController:
     def __init__(self, config: MusicControllerConfig = MusicControllerConfig()) -> None:
         self._config = config
-        self._profile_index = 0
-        initial = INSTRUMENT_PROFILES[0]
+        self._profile_index = next(
+            index for index, profile in enumerate(INSTRUMENT_PROFILES)
+            if profile.id is config.initial_instrument
+        )
+        initial = INSTRUMENT_PROFILES[self._profile_index]
         expression = config.one_hand_expression if config.hand_mode is HandMode.ONE_HAND else 0
         self._state = MusicState(
             config.hand_mode, config.hand_roles, initial.id, initial.default_pitch_mode,
@@ -40,7 +43,8 @@ class AirInstrumentController:
         if self._closed or self._last_timestamp_s is not None:
             raise RuntimeError("bootstrap must precede updates and shutdown")
         return self._result([
-            MusicCommand(MusicCommandType.PROGRAM_CHANGE, INSTRUMENT_PROFILES[0].midi_program),
+            MusicCommand(MusicCommandType.PROGRAM_CHANGE,
+                         INSTRUMENT_PROFILES[self._profile_index].midi_program),
             MusicCommand(MusicCommandType.PITCH_BEND, PITCH_BEND_CENTER),
             MusicCommand(MusicCommandType.EXPRESSION, self._state.expression_value),
         ])
