@@ -2,7 +2,7 @@
 
 Версия протокола R3 от 6 октября. Минимум: **один реальный участник P01, две новые camera sessions S01/S02, 300 принятых образцов**. Если это разработчик — pilot / developer validation. Протокол подготовлен, но collection/training/evaluation ещё не выполнены.
 
-Команды рассчитаны на Windows PowerShell и проверенную ветку v0.3. Выполнять разделы последовательно в одном окне PowerShell. Команды создания/сбора ниже предназначены для завтрашнего оператора; R3 их не запускал. Main HEAD `d5a269fbb0b0b329072cb988a8e245a84a19efd9` не содержит ML pipeline. Исполняемый worktree: `C:\Users\isari\Cursor\MusicPower-worktrees\gesture-ml-i`, branch `agent-i/gesture-ml-v0.3-integration`, HEAD `fc7545fd18968dd8b3a18f6c6e63562c44fb6803`. Не переключать ветки и не интегрировать для этого опыта.
+Команды рассчитаны на Windows PowerShell и проверенную ветку v0.3. Выполнять разделы последовательно в одном окне PowerShell. Команды создания/сбора ниже предназначены для завтрашнего оператора; R3 их не запускал. Trusted reconciliation baseline main — `98d3e1bcf002b6bc12af1b911bc4cd6090d161a9`: он содержит опубликованный reconciliation authority, но не содержит experimental Gesture ML implementation. Документация main может продвигаться после baseline при неизменных product/test/config paths; фактический current main SHA сохраняется в metadata эксперимента. Исполняемый worktree: `C:\Users\isari\Cursor\MusicPower-worktrees\gesture-ml-i`, branch `agent-i/gesture-ml-v0.3-integration`, HEAD `fc7545fd18968dd8b3a18f6c6e63562c44fb6803`. v0.3 исполняется из отдельного worktree через PYTHONPATH; Git integration для эксперимента не требуется. Не переключать ветки и не интегрировать для этого опыта.
 
 ## 1 Выбор объёма до съёмки
 
@@ -27,12 +27,35 @@ $mpPython = 'C:\Users\isari\Cursor\MusicPower\.venv\Scripts\python.exe'
 $mpModel = 'C:\Users\isari\Cursor\MusicPower\models\hand_landmarker.task'
 $mpParticipants = @('P01')
 $mpRun = 'C:\Users\isari\MusicPower-private\2026-10-07-v03-pilot'
-$mpAuthority = 'C:\Users\isari\.codex\reports\musicpower-r3-2026-10-06-01a11242\evidence\preflight.json'
+$mpAuthority = Join-Path $mpMain `
+  'docs\reconciliation\2026-10-06-r3-v03-authority.json'
 $mpData = Join-Path $mpRun 'dataset'
 $mpLogs = Join-Path $mpRun 'logs'
 $mpArtifact = Join-Path $mpRun 'gesture_mlp.joblib'
 
-if ((git --no-optional-locks -C $mpMain rev-parse HEAD).Trim() -ne 'd5a269fbb0b0b329072cb988a8e245a84a19efd9') { throw 'Main drift: reconcile first' }
+$mpTrustedMainBaseline = '98d3e1bcf002b6bc12af1b911bc4cd6090d161a9'
+git --no-optional-locks -C $mpMain merge-base --is-ancestor `
+  $mpTrustedMainBaseline HEAD
+if ($LASTEXITCODE -ne 0) { throw 'Trusted reconciliation baseline is not an ancestor of current main' }
+$mpProductDrift = @(
+  git --no-optional-locks -C $mpMain diff --name-only `
+    "${mpTrustedMainBaseline}..HEAD" -- src tests pyproject.toml .gitignore
+)
+if ($LASTEXITCODE -ne 0) { throw 'Cannot verify protected product/test/config paths' }
+if ($mpProductDrift.Count -ne 0) { throw "Product/test/config drift since trusted baseline: $($mpProductDrift -join ', ')" }
+$mpMainPublicationPaths = @(
+  git --no-optional-locks -C $mpMain diff --name-only "${mpTrustedMainBaseline}..HEAD"
+)
+if ($LASTEXITCODE -ne 0) { throw 'Cannot verify main documentation lineage' }
+$mpDisallowedMainPaths = @($mpMainPublicationPaths | Where-Object {
+  $_ -notlike 'docs/reconciliation/*' -and
+  $_ -ne 'docs/agent-reports/musicpower-cr-r3-01.md' -and
+  $_ -notlike 'docs/agent-reports/musicpower-reconciliation-*.md' -and
+  $_ -ne 'docs/2026-10-06-musicpower-reconciliation-design.md'
+})
+if ($mpDisallowedMainPaths.Count -ne 0) { throw "Non-reconciliation drift since trusted baseline: $($mpDisallowedMainPaths -join ', ')" }
+$mpCurrentMain = (git --no-optional-locks -C $mpMain rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0) { throw 'Cannot record current main SHA' }
 if ((git --no-optional-locks -C $mpWorktree rev-parse HEAD).Trim() -ne 'fc7545fd18968dd8b3a18f6c6e63562c44fb6803') { throw 'v0.3 HEAD drift' }
 if ((git --no-optional-locks -C $mpWorktree branch --show-current).Trim() -ne 'agent-i/gesture-ml-v0.3-integration') { throw 'Wrong branch' }
 $mpSnapshot = Get-Content -LiteralPath $mpAuthority -Raw | ConvertFrom-Json
@@ -50,6 +73,7 @@ if ((Get-FileHash -LiteralPath $mpModel -Algorithm SHA256).Hash.ToLowerInvariant
 if (Test-Path -LiteralPath $mpRun) { throw 'Existing run root: preserve it; do not append or overwrite' }
 New-Item -ItemType Directory -Path $mpData -Force | Out-Null
 New-Item -ItemType Directory -Path $mpLogs -Force | Out-Null
+$mpCurrentMain | Set-Content -LiteralPath (Join-Path $mpLogs 'current-main-sha.txt') -Encoding UTF8
 $mpParticipants -join ',' | Set-Content -LiteralPath (Join-Path $mpRun 'planned-participants.txt') -Encoding UTF8
 $env:PYTHONPATH = Join-Path $mpWorktree 'src'
 $env:PYTHONDONTWRITEBYTECODE = '1'
@@ -79,7 +103,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Environment preflight failed; no collection' }
 & $mpPython -B -m musicpower.compare_gesture_recognizers --help
 ```
 
-Новый untracked файл в `src`/package/конфигурации также требует остановки; четыре уже имеющихся review txt сохранены. Не исправлять environment через install/upgrade в ходе измерения. Нет network/DB/audio/runtime startup на этапе preflight. Все будущие данные/логи/model помещаются вне репозитория в новый root на C:; не смешивать с `main/data/gesture_ml` и старыми попытками.
+Main preflight допускает после trusted baseline только `docs/reconciliation/`, reconciliation acceptance/publication reports и reconciliation design; README не используется как experimental source authority. Product/runtime/test/config drift требует остановки. Для v0.3 branch, HEAD и frozen file hashes остаются exact, без ослабления. Новый untracked файл в `src`/package/конфигурации также требует остановки; четыре уже имеющихся review txt сохранены. Не исправлять environment через install/upgrade в ходе измерения. Нет network/DB/audio/runtime startup на этапе preflight. Все будущие данные/логи/model помещаются вне репозитория в новый root на C:; не смешивать с `main/data/gesture_ml` и старыми попытками.
 
 ## 3 Порядок и смысл 23 блоков
 
