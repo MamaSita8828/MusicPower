@@ -535,7 +535,7 @@ def test_pillow_is_direct_and_foundation_dependencies_are_preserved():
     with (root / "pyproject.toml").open("rb") as stream:
         dependencies = tomllib.load(stream)["project"]["dependencies"]
     assert dependencies == ["mediapipe==0.10.35", "numpy", "opencv-contrib-python>=4,<5",
-                            "pyFluidSynth==1.4.0", "Pillow>=11,<13"]
+                            "pyFluidSynth==1.4.0", "Pillow>=11,<13", "PySide6==6.11.2"]
 
 
 def test_runtime_and_hud_imports_have_no_resource_or_write_side_effects():
