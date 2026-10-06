@@ -1,4 +1,4 @@
-# MusicPower Music Engine v0.4
+# MusicPower Final UI / Demo v0.5
 
 MusicPower is a coursework prototype for hand-controlled music.
 
@@ -8,7 +8,7 @@ MusicPower is a coursework prototype for hand-controlled music.
 | v0.2 Gesture Engine | ACCEPTED |
 | v0.3 Gesture ML | CODE COMPLETE / VALIDATION DEFERRED; separate branch |
 | v0.4 Music Engine | ACCEPTED |
-| v0.5 Final UI / Demo | NEXT |
+| v0.5 Final UI / Demo | CODE COMPLETE / MANUAL GUI ACCEPTANCE PENDING |
 | v1.0 Coursework Release | PLANNED |
 
 Music Engine uses the accepted deterministic v0.2 gesture backend.
@@ -45,7 +45,7 @@ python -m pip install -e ".[dev]"
 If activation is unavailable, use `.\.venv\Scripts\python.exe`
 in place of `python`.
 Python dependencies include `mediapipe==0.10.35`,
-`opencv-contrib-python>=4,<5`, `pyFluidSynth==1.4.0`
+`opencv-contrib-python>=4,<5`, `PySide6==6.11.2`, `pyFluidSynth==1.4.0`
 and `Pillow>=11,<13`.
 Keep exactly one OpenCV provider installed: `opencv-contrib-python`.
 
@@ -53,8 +53,9 @@ Keep exactly one OpenCV provider installed: `opencv-contrib-python`.
 
 Obtain the official Hand Landmarker model bundle using the
 [MediaPipe Hand Landmarker documentation](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)
-and place it at `models/hand_landmarker.task`, or supply its path with
-`--model`. The model is external and untracked.
+and place it at `models/hand_landmarker.task`. The GUI uses this path;
+the legacy CLI also accepts a custom path with `--model`.
+The model is external and untracked.
 
 The Python package `pyFluidSynth==1.4.0` is a binding; it does not provide
 the native synthesizer. Native FluidSynth 2.x must be available to the Python
@@ -62,16 +63,56 @@ library loader on Windows. No native FluidSynth binary is bundled or installed
 automatically by MusicPower.
 
 Provide a General MIDI-compatible `.sf2` SoundFont at
-`soundfonts/default.sf2`, or supply its path with `--soundfont`.
+`soundfonts/default.sf2`, choose an existing `.sf2` with the GUI's
+**Обзор...** button, or supply its path to the legacy CLI with `--soundfont`.
 No SoundFont is bundled or downloaded automatically. `soundfonts/*.sf2`
 files remain gitignored and are excluded from review packages.
 
-The music runtime validates the external file paths and Russian system fonts,
-then starts audio and the tracker before opening the camera. Missing files,
-unavailable native audio and startup failures print a clear `MusicPower error`
-and return a nonzero exit code.
+The shared music session validates external file paths, then starts audio
+and the tracker before opening the camera. The GUI reports session errors
+in a dialog after cleanup and returns to READY for a new Start.
+The legacy CLI also preflights its Russian HUD system fonts; controlled
+fatal errors print `MusicPower error` and return a nonzero exit code.
 
-## Music runtime
+## Desktop GUI
+
+With the environment activated, launch from the project root:
+
+```powershell
+python -m musicpower.gui_app
+```
+
+One Russian PySide6 window contains an embedded camera preview, a settings
+sidebar and seven status cards: instrument, pitch mode, note, volume,
+playing/silent state, Play Hand and Expression Hand.
+
+Choose camera index **0–99**, SoundFont, **TWO_HAND / ONE_HAND**,
+**NORMAL / SWAPPED**, and one of five initial instruments: Piano, Violin,
+Acoustic Guitar, Flute or Cello. Defaults are camera 0, TWO_HAND, NORMAL
+and Piano. Each instrument starts in its existing profile's default pitch mode.
+
+**Старт** creates a new session. Camera/audio stay inactive before Start.
+Settings are locked through STARTING, RUNNING and STOPPING; **Стоп** is
+available while RUNNING. After cleanup, READY restores the placeholder,
+clears the previous runtime cards and unlocks settings. Start → Stop → Start
+uses a fresh worker, thread and musical session.
+
+QSettings (`MusicPower` / `MusicPower`) persists camera index, hand mode,
+hand roles, initial instrument, SoundFont path and window geometry.
+Live instrument changes, note, pitch mode, expression and playing/hand state
+are not persisted. **Q**, **Esc** and the window **×** request safe shutdown.
+
+The default window is **1440×900**, minimum **1100×700**, with a resizable
+Light / Soft Modern layout. Qt renders Russian text using system fonts.
+The GUI presents the shared `MusicSession`; music decisions remain in the
+accepted core.
+
+**v0.5 is CODE COMPLETE / MANUAL GUI ACCEPTANCE PENDING.**
+Offscreen tests and synthetic GUI smokes establish the code gate.
+Real GUI camera/audio behavior and the separate H3 acceptance matrix
+have **not been run** for this release candidate.
+
+## Legacy music runtime
 
 With the environment activated:
 
@@ -148,10 +189,12 @@ smoothing uses a 0.12 s time constant.
 | Flute | CONTINUOUS |
 | Cello | CONTINUOUS |
 
-The initial profile is Piano/SCALE. Audible results depend on the supplied
-SoundFont; acceptance used GeneralUser GS 2.0.3.
+Piano/SCALE remains the default and the legacy CLI's initial profile.
+The GUI can select another initial profile before Start; VICTORY then cycles
+from that selection. Audible results depend on the supplied SoundFont;
+v0.4 acceptance used GeneralUser GS 2.0.3.
 
-## Music HUD and exit
+## Legacy music HUD and exit
 
 The Russian HUD shows hand mode, instrument, pitch mode, note, expression,
 Play/Expression detection and playing/silent state. It uses Windows Segoe UI,
@@ -221,6 +264,7 @@ returns a zero report.
 ## Tests and acceptance
 
 ```powershell
+$env:QT_QPA_PLATFORM = "offscreen"
 python -m pytest -q
 python -m pip check
 python -m compileall src tests
@@ -229,6 +273,8 @@ python -m compileall src tests
 Deterministic tests use synthetic observations and fake camera/audio IO.
 They require no real webcam, `.task`, `.sf2`, native FluidSynth or audio device.
 Storage round-trip tests require a hard-link-capable test filesystem.
+Use `QT_QPA_PLATFORM=offscreen` for automated Qt tests; launch the real desktop
+GUI in a separate shell without that test setting.
 
 **Music Engine v0.4 is ACCEPTED.** Acceptance evidence:
 
