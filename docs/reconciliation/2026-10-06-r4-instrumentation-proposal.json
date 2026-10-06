@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "agent": "Agent R4",
+  "status": "PROPOSED_NOT_IMPLEMENTED",
+  "decision": "READY_FOR_COORDINATOR_MEASUREMENT_SCOPE_REVIEW",
+  "authority": {
+    "repository": "C:\\Users\\isari\\Cursor\\MusicPower",
+    "branch": "main",
+    "expected_head": "d5a269fbb0b0b329072cb988a8e245a84a19efd9",
+    "accepted_code_head": "f9dda581739a59601e73f75337d64dbaf3a9a36b",
+    "fresh_preflight_required_before_implementation": true
+  },
+  "current_mutations": {
+    "product": 0,
+    "tests": 0,
+    "repository_docs": 0,
+    "original_docx": 0,
+    "git": 0
+  },
+  "preferred_future_paths": [
+    {
+      "path": "scripts/measure_runtime.py",
+      "operation": "ADD",
+      "scope": "Single measurement launcher/module: wrappers, GUI adapters, bounded telemetry, Windows counters, cohort reconciliation, JSON/CSV export outside repo."
+    },
+    {
+      "path": "tests/test_runtime_measurement.py",
+      "operation": "ADD",
+      "scope": "Focused deterministic measurement-contract tests with fake clocks/camera/audio; no hardware dependency."
+    },
+    {
+      "path": "src/musicpower/vision/tracker.py",
+      "operation": "OPTIONAL_NARROW_EDIT_FOR_FULL_TIMING_COVERAGE",
+      "scope": "Backward-compatible keyword-only measurement_probe on LatestFrameCamera, disabled by default; two acquired/published event sites only. No timing-policy/queue/copy/cleanup changes."
+    }
+  ],
+  "script_only_subset": {
+    "paths": [
+      "scripts/measure_runtime.py",
+      "tests/test_runtime_measurement.py"
+    ],
+    "available": [
+      "consumed_to_dispatch",
+      "per_stage_processing",
+      "CPU_RSS",
+      "startup_stop",
+      "sequence_gaps",
+      "sampled_publication_counts"
+    ],
+    "unavailable": [
+      "exact_acquired_to_dispatch_perf",
+      "exact_published_to_dispatch_perf",
+      "exact_per_publication_time_cohorts"
+    ],
+    "publication_samples": "Bracket private camera _sequence under existing _slot_lock without pixel copy; label counter snapshots."
+  },
+  "interfaces": [
+    {
+      "name": "CameraMeasurementProbe",
+      "proposed_signature": "probe(event: CameraStageEvent) -> None",
+      "event_fields": [
+        "session_id",
+        "event",
+        "sequence_candidate",
+        "event_perf_ns"
+      ],
+      "clock": "time.perf_counter_ns",
+      "events": [
+        "ACQUIRED",
+        "PUBLISHED"
+      ],
+      "requirements": "Read-return marker before CameraFrame copy; publication marker after slot assignment under lock; deliver outside lock. Lightweight, bounded, no pixels/IO or observable product behavior changes. Collector errors recorded and contained."
+    },
+    {
+      "name": "RuntimeMeasurementContext",
+      "proposed_signature": "with measurement_context(config, sink): ...",
+      "requirements": "Process-local temporary delegates around musicpower.music.session symbols; restore every symbol on all exits. No global time/cv2 monkeypatch or replacing runtime decisions."
+    },
+    {
+      "name": "MeasuredSession",
+      "proposed_signature": "start() -> MusicState; process_latest() -> MusicSessionUpdate | None; stop() -> None",
+      "requirements": "Delegate to real MusicSession; track accepted sequences before processing, success after return, bootstrap/shutdown phases; preserve returns/exceptions/order."
+    },
+    {
+      "name": "MeasuredGUIAdapters",
+      "proposed_signature": "MainWindow(worker_factory=...); MusicSessionWorker(config, session_factory=...)",
+      "requirements": "Use existing injection points. Subclass/observe lifecycle handlers/slots only in launcher. Keep existing QThread ownership, 10ms QTimer and queued connections. Temporary QSettings INI."
+    },
+    {
+      "name": "ResourceSampler",
+      "proposed_signature": "sample(perf_ns: int) -> ResourceSample",
+      "requirements": "Default time.process_time_ns plus ctypes GetProcessMemoryInfo. External alternative GetProcessTimes. Baseline sample is not 0%."
+    },
+    {
+      "name": "summarize",
+      "proposed_signature": "summarize(events, window, metadata) -> MeasurementRun",
+      "requirements": "Join by session/sequence/command ordinal. Account for carry-in, trailing unread, failed/in-flight, telemetry overflow, actual intervals and clock domains."
+    }
+  ],
+  "delegated_stage_boundaries": [
+    "LatestFrameCamera.get_latest entry/return",
+    "TwoHandTracker.process_bgr entry/return/error",
+    "recognize_gesture and unknown_prediction return",
+    "GestureStabilizer.update entry/return",
+    "AirInstrumentController.update entry/return",
+    "execute_music_commands entry/return/error",
+    "AudioEngine protocol methods entry/return/error",
+    "MusicSession.process_latest return",
+    "MusicSession.start/stop and GUI/worker lifecycle observers"
+  ],
+  "clock_policy": {
+    "new_events": "PERF_COUNTER",
+    "api": "time.perf_counter_ns",
+    "original_observation": "MONOTONIC seconds retained unchanged",
+    "verified_current_monotonic_resolution_s": 0.015625,
+    "verified_current_perf_resolution_s": 1e-07,
+    "cross_domain_subtraction": "FORBIDDEN",
+    "camera_probe_requirement": "Needed for fine acquired/published-to-dispatch durations; exposure still excluded."
+  },
+  "future_cli_example": "python -B scripts/measure_runtime.py --backend gui --output-dir <outside-repo> --warmup-seconds 30 --measure-seconds 180 --sample-seconds 1 --camera 0 --hand-mode two --hand-roles normal --instrument PIANO --model models/hand_landmarker.task --soundfont soundfonts/default.sf2",
+  "cli_is_proposed_and_does_not_exist_yet": true,
+  "dependency_policy": {
+    "default_new_dependencies": [],
+    "psutil_currently_declared": false,
+    "psutil_currently_installed": false,
+    "optional_psutil": "Pinned temporary measurement dependency only; coordinator decision required, no install now.",
+    "gpu": "NOT_REQUIRED"
+  },
+  "raw_outputs": [
+    "resource_samples.csv",
+    "camera_events.csv",
+    "frame_samples.csv",
+    "command_samples.csv",
+    "lifecycle_samples.csv",
+    "gesture_events.csv",
+    "measurement.json",
+    "output-manifest.sha256"
+  ],
+  "focused_validation": [
+    "Distinct perf/monotonic fake clocks: no cross-domain subtraction, original observation timestamps unchanged.",
+    "None polls and duplicate/old sequence frames never inflate FPS; attempted frames distinct from successful frames.",
+    "Latest-slot sequence gaps with carry-in, first window, post-window consumption, unread tail and close reconciliation.",
+    "Acquired but unpublished stop boundary and out-of-append-order publication/consume events join correctly.",
+    "InvalidLandmarks fallback, processing failure after sequence advance, empty command batch, command failure ordinal.",
+    "Bootstrap/shutdown excluded from frame latency; exact commands, return identities and exception identity preserved.",
+    "Known/UNKNOWN dwell candidate interruptions; per-event causal attribution and state-only transitions.",
+    "Bounded-buffer overflow/errors invalidate affected results rather than undercount frames.",
+    "Actual resource intervals, one-core vs machine CPU, zero/unknown denominator, RSS units and baseline handling.",
+    "GUI injection preserves worker affinity/QTimer/queued Stop and cleanup; temporary QSettings only.",
+    "Schema/CSV consistency, finite values, nearest-rank quantiles, zero samples null, metadata/source hashes.",
+    "Instrumented vs uninstrumented synthetic workload yields identical command/sequence/cleanup behavior; report instrumentation overhead separately."
+  ],
+  "protected_paths_and_actions": [
+    "No gesture/model/controller/music-policy/audio/GUI source edits beyond specifically approved camera hook scope.",
+    "No production dependency/version changes, settings overwrite, sample collection or model/SoundFont modification.",
+    "No clock substitution, dwell/smoothing/timer tuning, FIFO/drain behavior or GPU engine additions.",
+    "No hardware session, network publication, commit/push/PR/merge or worktree management without a new authorized task."
+  ],
+  "stop_conditions": [
+    "Authority drift",
+    "Need wider production edit scope",
+    "Need native/device changes or uncontrolled resource access",
+    "Measurement changes decisions/cleanup or cannot isolate overhead",
+    "Collector overflow makes intended exact metric invalid"
+  ],
+  "next_action": "Coordinator reviews and approves exact measurement implementation scope; plan readiness alone is not authorization to implement or run hardware."
+}

@@ -1,0 +1,2248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MusicPower performance and internal latency measurement run",
+  "description": "Future measurement contract, not measured results. Old targets are annotations only. See accompanying plans for formulas and semantic invariants.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "run_kind": {
+      "enum": [
+        "PLAN_ONLY",
+        "REAL_RUNTIME",
+        "SYNTHETIC_HARNESS"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "worktree": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "python": {
+          "type": "string"
+        },
+        "os": {
+          "type": "string"
+        },
+        "packages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "clocks": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "monotonic": {
+              "$ref": "#/$defs/clock"
+            },
+            "perf_counter": {
+              "$ref": "#/$defs/clock"
+            },
+            "process_time": {
+              "$ref": "#/$defs/clock"
+            }
+          },
+          "required": [
+            "monotonic",
+            "perf_counter",
+            "process_time"
+          ]
+        },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "machine_logical_cpu_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "affinity_description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "power_plan": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "model",
+            "machine_logical_cpu_count",
+            "affinity_description",
+            "power_plan"
+          ]
+        },
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "backend": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "width": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "height": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "reported_fps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "publication_count_source": {
+              "enum": [
+                "EXACT_PROBE",
+                "COUNTER_SNAPSHOT",
+                "NONE"
+              ]
+            }
+          },
+          "required": [
+            "index",
+            "model",
+            "backend",
+            "width",
+            "height",
+            "reported_fps",
+            "publication_count_source"
+          ]
+        },
+        "audio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "type": "string"
+            },
+            "native_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "driver": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "device": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sample_rate_hz": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "buffer_frames": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "backend",
+            "native_version",
+            "driver",
+            "device",
+            "sample_rate_hz",
+            "buffer_frames"
+          ]
+        },
+        "assets": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "model_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "soundfont_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "model_sha256",
+            "soundfont_sha256"
+          ]
+        },
+        "mode": {
+          "const": "AIR_INSTRUMENT"
+        },
+        "hand_mode": {
+          "enum": [
+            "TWO_HAND",
+            "ONE_HAND"
+          ]
+        },
+        "hand_roles": {
+          "enum": [
+            "NORMAL",
+            "SWAPPED"
+          ]
+        },
+        "initial_instrument": {
+          "enum": [
+            "PIANO",
+            "VIOLIN",
+            "ACOUSTIC_GUITAR",
+            "FLUTE",
+            "CELLO"
+          ]
+        },
+        "initial_pitch_mode": {
+          "enum": [
+            "SCALE",
+            "CONTINUOUS"
+          ]
+        },
+        "launch_kind": {
+          "enum": [
+            "PROCESS_COLD",
+            "WARM_RESTART",
+            "UNSPECIFIED"
+          ]
+        },
+        "warmup_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "planned_duration_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "actual_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "resource_interval_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "started_at_iso8601": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement_start_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "measurement_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "reconciliation_cutoff_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "instrumentation_scope": {
+          "enum": [
+            "NONE",
+            "WRAPPERS_ONLY",
+            "WRAPPERS_AND_CAMERA_PROBES"
+          ]
+        },
+        "os_cache_state": {
+          "enum": [
+            "UNCONTROLLED",
+            "DOCUMENTED_EXTERNAL_CONDITION"
+          ]
+        }
+      },
+      "required": [
+        "run_id",
+        "commit",
+        "branch",
+        "worktree",
+        "manifest_sha256",
+        "python",
+        "os",
+        "packages",
+        "clocks",
+        "cpu",
+        "camera",
+        "audio",
+        "assets",
+        "mode",
+        "hand_mode",
+        "hand_roles",
+        "initial_instrument",
+        "initial_pitch_mode",
+        "launch_kind",
+        "warmup_s",
+        "planned_duration_s",
+        "actual_duration_s",
+        "resource_interval_s",
+        "started_at_iso8601",
+        "measurement_start_perf_ns",
+        "measurement_end_perf_ns",
+        "reconciliation_cutoff_perf_ns",
+        "instrumentation_scope",
+        "os_cache_state"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "camera_publications": {
+              "$ref": "#/$defs/metric"
+            },
+            "processing_successes": {
+              "$ref": "#/$defs/metric"
+            },
+            "frame_completion_interval": {
+              "$ref": "#/$defs/metric"
+            },
+            "successful_frames": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "attempted_frames": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "none_polls": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "aggregate_processing_fps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "aggregate_camera_fps": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            }
+          },
+          "required": [
+            "camera_publications",
+            "processing_successes",
+            "frame_completion_interval",
+            "successful_frames",
+            "attempted_frames",
+            "none_polls",
+            "aggregate_processing_fps",
+            "aggregate_camera_fps"
+          ]
+        },
+        "cpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "one_core_percent": {
+              "$ref": "#/$defs/metric"
+            },
+            "machine_percent": {
+              "$ref": "#/$defs/metric"
+            },
+            "normalization": {
+              "const": "machine_percent = one_core_percent / machine_logical_cpu_count"
+            }
+          },
+          "required": [
+            "one_core_percent",
+            "machine_percent",
+            "normalization"
+          ]
+        },
+        "ram": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rss_working_set": {
+              "$ref": "#/$defs/metric"
+            },
+            "os_lifetime_peak_bytes": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "display_units": {
+              "const": "MB = bytes/1000000; MiB = bytes/1048576"
+            }
+          },
+          "required": [
+            "rss_working_set",
+            "os_lifetime_peak_bytes",
+            "display_units"
+          ]
+        },
+        "startup_stop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "process_launch_to_gui_ready": {
+              "$ref": "#/$defs/metric"
+            },
+            "click_to_worker_entry": {
+              "$ref": "#/$defs/metric"
+            },
+            "click_to_session_started_observer": {
+              "$ref": "#/$defs/metric"
+            },
+            "click_to_gui_running": {
+              "$ref": "#/$defs/metric"
+            },
+            "session_start": {
+              "$ref": "#/$defs/metric"
+            },
+            "start_to_first_processed_frame": {
+              "$ref": "#/$defs/metric"
+            },
+            "start_to_first_processed_play_frame": {
+              "$ref": "#/$defs/metric"
+            },
+            "start_to_first_stable_gesture": {
+              "$ref": "#/$defs/metric"
+            },
+            "queued_stop_delay": {
+              "$ref": "#/$defs/metric"
+            },
+            "session_stop": {
+              "$ref": "#/$defs/metric"
+            },
+            "stop_to_gui_ready": {
+              "$ref": "#/$defs/metric"
+            }
+          },
+          "required": [
+            "process_launch_to_gui_ready",
+            "click_to_worker_entry",
+            "click_to_session_started_observer",
+            "click_to_gui_running",
+            "session_start",
+            "start_to_first_processed_frame",
+            "start_to_first_processed_play_frame",
+            "start_to_first_stable_gesture",
+            "queued_stop_delay",
+            "session_stop",
+            "stop_to_gui_ready"
+          ]
+        },
+        "internal_latency": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clock_domain": {
+              "const": "PERF_COUNTER"
+            },
+            "unit": {
+              "const": "ms"
+            },
+            "command_bearing_frames_only": {
+              "const": true
+            },
+            "stages": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "acquisition_to_publication": {
+                  "$ref": "#/$defs/metric"
+                },
+                "publication_to_consumption": {
+                  "$ref": "#/$defs/metric"
+                },
+                "get_latest_copy_and_lock": {
+                  "$ref": "#/$defs/metric"
+                },
+                "tracking": {
+                  "$ref": "#/$defs/metric"
+                },
+                "post_tracking_to_gesture": {
+                  "$ref": "#/$defs/metric"
+                },
+                "stabilizer": {
+                  "$ref": "#/$defs/metric"
+                },
+                "controller": {
+                  "$ref": "#/$defs/metric"
+                },
+                "dispatch_batch": {
+                  "$ref": "#/$defs/metric"
+                },
+                "consumed_to_dispatch": {
+                  "$ref": "#/$defs/metric"
+                },
+                "acquired_to_dispatch": {
+                  "$ref": "#/$defs/metric"
+                },
+                "published_to_dispatch": {
+                  "$ref": "#/$defs/metric"
+                },
+                "post_dispatch_copy": {
+                  "$ref": "#/$defs/metric"
+                }
+              },
+              "required": [
+                "acquisition_to_publication",
+                "publication_to_consumption",
+                "get_latest_copy_and_lock",
+                "tracking",
+                "post_tracking_to_gesture",
+                "stabilizer",
+                "controller",
+                "dispatch_batch",
+                "consumed_to_dispatch",
+                "acquired_to_dispatch",
+                "published_to_dispatch",
+                "post_dispatch_copy"
+              ]
+            },
+            "legacy_coarse_monotonic_frame_age": {
+              "$ref": "#/$defs/metric"
+            },
+            "decision_response_cohorts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/responseCohort"
+              }
+            }
+          },
+          "required": [
+            "clock_domain",
+            "unit",
+            "command_bearing_frames_only",
+            "stages",
+            "legacy_coarse_monotonic_frame_age",
+            "decision_response_cohorts"
+          ]
+        },
+        "frame_accounting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "MEASURED",
+                "NOT_MEASURED",
+                "UNAVAILABLE",
+                "PARTIAL",
+                "INVALID",
+                "NOT_REQUIRED"
+              ]
+            },
+            "publications_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "consumed_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "successful_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "failed_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "in_flight_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "skipped_overwritten_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "unread_at_cutoff_in_window_cohort": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "carry_in_consumed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "post_window_cohort_consumed": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "unread_at_stop": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "slot_replacements_since_start": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "interior_sequence_gaps": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "finalized_skip_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "publication_not_consumed_fraction_at_cutoff": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "publications_in_window_cohort",
+            "consumed_in_window_cohort",
+            "successful_in_window_cohort",
+            "failed_in_window_cohort",
+            "in_flight_in_window_cohort",
+            "skipped_overwritten_in_window_cohort",
+            "unread_at_cutoff_in_window_cohort",
+            "carry_in_consumed",
+            "post_window_cohort_consumed",
+            "unread_at_stop",
+            "slot_replacements_since_start",
+            "interior_sequence_gaps",
+            "finalized_skip_fraction",
+            "publication_not_consumed_fraction_at_cutoff",
+            "notes"
+          ]
+        },
+        "gpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "NOT_REQUIRED",
+                "OPTIONAL_DIAGNOSTIC",
+                "MEASURED"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "notes"
+          ]
+        },
+        "physical_end_to_end": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "REQUIRES_EXTERNAL_MEASUREMENT",
+                "MEASURED_EXTERNAL",
+                "INVALID_EXTERNAL"
+              ]
+            },
+            "method": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "synchronization_uncertainty_ms": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "results_reference": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "status",
+            "method",
+            "synchronization_uncertainty_ms",
+            "results_reference",
+            "notes"
+          ]
+        }
+      },
+      "required": [
+        "fps",
+        "cpu",
+        "ram",
+        "startup_stop",
+        "internal_latency",
+        "frame_accounting",
+        "gpu",
+        "physical_end_to_end"
+      ]
+    },
+    "old_project_targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "enum": [
+              "processing_fps",
+              "cpu_percent",
+              "ram_mb",
+              "physical_latency_ms"
+            ]
+          },
+          "classification": {
+            "const": "OLD_PROJECT_TARGET"
+          },
+          "comparison": {
+            "type": "string"
+          },
+          "policy": {
+            "enum": [
+              "HISTORICAL_COMPARISON_ONLY",
+              "DESCRIPTIVE_ONLY",
+              "EXTERNAL_MEASUREMENT_REQUIRED"
+            ]
+          },
+          "measured_result": {
+            "const": false
+          }
+        },
+        "required": [
+          "metric",
+          "classification",
+          "comparison",
+          "policy",
+          "measured_result"
+        ]
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "run_status": {
+          "enum": [
+            "NOT_RUN",
+            "COMPLETE",
+            "PARTIAL",
+            "FAILED",
+            "INVALID"
+          ]
+        },
+        "collector_overflow_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "collector_error_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_samples": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cleanup_status": {
+          "enum": [
+            "NOT_RUN",
+            "VERIFIED",
+            "ERROR",
+            "UNVERIFIED"
+          ]
+        },
+        "source_integrity": {
+          "enum": [
+            "VERIFIED",
+            "DRIFT",
+            "UNVERIFIED"
+          ]
+        },
+        "quantile_method": {
+          "const": "nearest_rank: sorted[ceil(q*n)-1], n=0 -> null"
+        },
+        "statistical_scope": {
+          "const": "descriptive pilot; no population or UX inference"
+        }
+      },
+      "required": [
+        "run_status",
+        "collector_overflow_count",
+        "collector_error_count",
+        "excluded_samples",
+        "deviations",
+        "cleanup_status",
+        "source_integrity",
+        "quantile_method",
+        "statistical_scope"
+      ]
+    },
+    "raw": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "const": "UTF-8_CSV"
+        },
+        "sidecars": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sidecar"
+          }
+        },
+        "encoding_rules": {
+          "const": "one header; blank cell=null; booleans=true/false; integer ns; observation seconds separate"
+        }
+      },
+      "required": [
+        "format",
+        "sidecars",
+        "encoding_rules"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_kind",
+    "metadata",
+    "summary",
+    "old_project_targets",
+    "quality",
+    "raw"
+  ],
+  "$defs": {
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "median": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p05": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "p95": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "n",
+        "mean",
+        "median",
+        "p05",
+        "p95",
+        "min",
+        "max"
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "MEASURED",
+            "NOT_MEASURED",
+            "UNAVAILABLE",
+            "PARTIAL",
+            "INVALID",
+            "NOT_REQUIRED"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "fps",
+            "percent",
+            "bytes",
+            "ms",
+            "count",
+            "fraction"
+          ]
+        },
+        "distribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "missing_or_censored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "unit",
+        "distribution",
+        "missing_or_censored",
+        "notes"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "MEASURED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "distribution": {
+                "properties": {
+                  "n": {
+                    "minimum": 1
+                  },
+                  "mean": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "median": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "p05": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "p95": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "min": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "NOT_MEASURED",
+                  "UNAVAILABLE",
+                  "NOT_REQUIRED"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "distribution": {
+                "properties": {
+                  "n": {
+                    "const": 0
+                  },
+                  "mean": {
+                    "type": "null"
+                  },
+                  "median": {
+                    "type": "null"
+                  },
+                  "p05": {
+                    "type": "null"
+                  },
+                  "p95": {
+                    "type": "null"
+                  },
+                  "min": {
+                    "type": "null"
+                  },
+                  "max": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "implementation": {
+          "type": "string"
+        },
+        "resolution_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "monotonic": {
+          "type": "boolean"
+        },
+        "adjustable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "implementation",
+        "resolution_s",
+        "monotonic",
+        "adjustable"
+      ]
+    },
+    "resourceSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "STARTUP",
+            "WARMUP",
+            "MEASURED",
+            "POST_WINDOW",
+            "SHUTDOWN"
+          ]
+        },
+        "sample_perf_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previous_sample_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_process_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cpu_one_core_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cpu_machine_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "rss_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "os_peak_working_set_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "publications_cumulative": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "attempted_cumulative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "successful_cumulative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "none_polls_cumulative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quality": {
+          "enum": [
+            "BASELINE",
+            "VALID",
+            "MISSING",
+            "DELAYED",
+            "ERROR"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "phase",
+        "sample_perf_ns",
+        "previous_sample_perf_ns",
+        "cpu_process_ns",
+        "cpu_one_core_percent",
+        "cpu_machine_percent",
+        "rss_bytes",
+        "os_peak_working_set_bytes",
+        "publications_cumulative",
+        "attempted_cumulative",
+        "successful_cumulative",
+        "none_polls_cumulative",
+        "quality"
+      ]
+    },
+    "cameraEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "STARTUP",
+            "WARMUP",
+            "MEASURED",
+            "POST_WINDOW",
+            "SHUTDOWN"
+          ]
+        },
+        "sequence_candidate": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "event": {
+          "enum": [
+            "ACQUIRED",
+            "PUBLISHED",
+            "ACQUIRED_NOT_PUBLISHED",
+            "READ_FAILED"
+          ]
+        },
+        "event_perf_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_observation_monotonic_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "clock_domain": {
+          "const": "PERF_COUNTER"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "FAILED",
+            "CENSORED"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "phase",
+        "sequence_candidate",
+        "event",
+        "event_perf_ns",
+        "frame_observation_monotonic_s",
+        "clock_domain",
+        "status"
+      ]
+    },
+    "frameSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "STARTUP",
+            "WARMUP",
+            "MEASURED",
+            "POST_WINDOW",
+            "SHUTDOWN"
+          ]
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_observation_monotonic_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "t_consume_entry_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_frame_acquired_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_frame_published_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_frame_consumed_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_tracking_begin_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_tracking_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_rules_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_stabilizer_begin_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_gesture_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_controller_begin_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_commands_generated_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_dispatch_begin_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_dispatch_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_process_return_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_preview_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "t_frame_gui_received_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "play_present": {
+          "type": "boolean"
+        },
+        "expression_present": {
+          "type": "boolean"
+        },
+        "command_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "instrument": {
+          "type": "string"
+        },
+        "pitch_mode": {
+          "enum": [
+            "SCALE",
+            "CONTINUOUS"
+          ]
+        },
+        "workload_segment": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "INVALID_LANDMARKS_FALLBACK",
+            "IN_FLIGHT",
+            "CENSORED"
+          ]
+        },
+        "error_stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "phase",
+        "sequence",
+        "frame_observation_monotonic_s",
+        "t_consume_entry_perf_ns",
+        "t_frame_acquired_perf_ns",
+        "t_frame_published_perf_ns",
+        "t_frame_consumed_perf_ns",
+        "t_tracking_begin_perf_ns",
+        "t_tracking_end_perf_ns",
+        "t_rules_end_perf_ns",
+        "t_stabilizer_begin_perf_ns",
+        "t_gesture_end_perf_ns",
+        "t_controller_begin_perf_ns",
+        "t_commands_generated_perf_ns",
+        "t_dispatch_begin_perf_ns",
+        "t_dispatch_end_perf_ns",
+        "t_process_return_perf_ns",
+        "t_preview_end_perf_ns",
+        "t_frame_gui_received_perf_ns",
+        "play_present",
+        "expression_present",
+        "command_count",
+        "instrument",
+        "pitch_mode",
+        "workload_segment",
+        "outcome",
+        "error_stage"
+      ]
+    },
+    "commandSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "STARTUP",
+            "WARMUP",
+            "MEASURED",
+            "POST_WINDOW",
+            "SHUTDOWN"
+          ]
+        },
+        "sequence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "batch_phase": {
+          "enum": [
+            "FRAME",
+            "BOOTSTRAP",
+            "SHUTDOWN"
+          ]
+        },
+        "ordinal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "command_type": {
+          "enum": [
+            "PROGRAM_CHANGE",
+            "NOTE_ON",
+            "NOTE_OFF",
+            "PITCH_BEND",
+            "EXPRESSION",
+            "ALL_NOTES_OFF"
+          ]
+        },
+        "t_command_begin_perf_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t_command_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "SUCCESS",
+            "FAILED",
+            "CENSORED"
+          ]
+        },
+        "cause_episode_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "phase",
+        "sequence",
+        "batch_phase",
+        "ordinal",
+        "command_type",
+        "t_command_begin_perf_ns",
+        "t_command_end_perf_ns",
+        "status",
+        "cause_episode_id",
+        "error"
+      ]
+    },
+    "lifecycleSample": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "event": {
+          "enum": [
+            "PROCESS_SPAWN",
+            "GUI_READY",
+            "START_HANDLER_ACCEPTED",
+            "WORKER_START_ENTRY",
+            "SESSION_START_ENTRY",
+            "SESSION_START_RETURN",
+            "SESSION_STARTED_DIRECT_OBSERVER",
+            "GUI_RUNNING",
+            "FIRST_PROCESSED_FRAME",
+            "FIRST_PROCESSED_PLAY_FRAME",
+            "FIRST_STABLE_GESTURE",
+            "STOP_HANDLER_ACCEPTED",
+            "STOP_REQUEST_OBSERVER",
+            "SESSION_STOP_ENTRY",
+            "SESSION_STOP_RETURN",
+            "WORKER_STOPPED_OBSERVER",
+            "WORKER_FINISHED_OBSERVER",
+            "THREAD_FINISHED",
+            "GUI_READY_AFTER_STOP",
+            "PROCESS_EXIT",
+            "ERROR"
+          ]
+        },
+        "event_perf_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "ERROR",
+            "CENSORED"
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "event",
+        "event_perf_ns",
+        "status",
+        "error"
+      ]
+    },
+    "gestureEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "STARTUP",
+            "WARMUP",
+            "MEASURED",
+            "POST_WINDOW",
+            "SHUTDOWN"
+          ]
+        },
+        "episode_id": {
+          "type": "string"
+        },
+        "candidate_label": {
+          "type": "string"
+        },
+        "first_observed_sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_observation_monotonic_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "first_acquired_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "first_consumed_perf_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_sequence": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "event_observation_monotonic_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "event_generated_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "matched_command_ordinal": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "matched_command_end_perf_ns": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "MATCHED_COMMAND",
+            "STATE_CHANGE_ONLY",
+            "INTERRUPTED",
+            "NO_EVENT",
+            "CENSORED",
+            "UNATTRIBUTED"
+          ]
+        }
+      },
+      "required": [
+        "session_id",
+        "phase",
+        "episode_id",
+        "candidate_label",
+        "first_observed_sequence",
+        "first_observation_monotonic_s",
+        "first_acquired_perf_ns",
+        "first_consumed_perf_ns",
+        "event_sequence",
+        "event_observation_monotonic_s",
+        "event_generated_perf_ns",
+        "matched_command_ordinal",
+        "matched_command_end_perf_ns",
+        "status"
+      ]
+    },
+    "sidecar": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "schema_ref": {
+          "enum": [
+            "#/$defs/resourceSample",
+            "#/$defs/cameraEvent",
+            "#/$defs/frameSample",
+            "#/$defs/commandSample",
+            "#/$defs/lifecycleSample",
+            "#/$defs/gestureEvent"
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "rows",
+        "schema_ref"
+      ]
+    },
+    "responseCohort": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "onset": {
+          "enum": [
+            "FIRST_ELIGIBLE_ACQUIRED",
+            "FIRST_ELIGIBLE_CONSUMED"
+          ]
+        },
+        "endpoint": {
+          "enum": [
+            "MATCHED_COMMAND_RETURN",
+            "STATE_GENERATED"
+          ]
+        },
+        "metric": {
+          "$ref": "#/$defs/metric"
+        },
+        "interrupted_episodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmatched_episodes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "label",
+        "onset",
+        "endpoint",
+        "metric",
+        "interrupted_episodes",
+        "unmatched_episodes"
+      ]
+    }
+  },
+  "x-semantic-invariants": [
+    "Never subtract PERF_COUNTER timestamps from original MONOTONIC observation timestamps.",
+    "PLAN_ONLY has no MEASURED metric and no actual runtime duration/counts.",
+    "Nonempty MEASURED distributions contain only finite values, n >= 1, ordered quantiles and exact units.",
+    "Count window completions for throughput; join publication-window cohorts by sequence for skips.",
+    "publications = consumed + skipped_overwritten + unread_at_cutoff for the same publication cohort.",
+    "consumed = successful + failed + in_flight for the same publication cohort.",
+    "Ratios are null for zero denominator, otherwise within [0,1].",
+    "Physical results require an external method and measured synchronization uncertainty.",
+    "Bootstrap/shutdown/empty command batches do not enter frame-command latency distributions.",
+    "Collector overflow or errors invalidate exact frame accounting and affected distributions.",
+    "No performance PASS is inferred automatically from old_project_targets."
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_kind": {
+            "const": "PLAN_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quality": {
+            "properties": {
+              "run_status": {
+                "const": "NOT_RUN"
+              }
+            }
+          },
+          "summary": {
+            "properties": {
+              "fps": {
+                "properties": {
+                  "camera_publications": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "processing_successes": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "frame_completion_interval": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "successful_frames": {
+                    "type": "null"
+                  },
+                  "attempted_frames": {
+                    "type": "null"
+                  },
+                  "none_polls": {
+                    "type": "null"
+                  },
+                  "aggregate_processing_fps": {
+                    "type": "null"
+                  },
+                  "aggregate_camera_fps": {
+                    "type": "null"
+                  }
+                }
+              },
+              "cpu": {
+                "properties": {
+                  "one_core_percent": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "machine_percent": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  }
+                }
+              },
+              "ram": {
+                "properties": {
+                  "rss_working_set": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "os_lifetime_peak_bytes": {
+                    "type": "null"
+                  }
+                }
+              },
+              "startup_stop": {
+                "properties": {
+                  "process_launch_to_gui_ready": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "click_to_worker_entry": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "click_to_session_started_observer": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "click_to_gui_running": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "session_start": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "start_to_first_processed_frame": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "start_to_first_processed_play_frame": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "start_to_first_stable_gesture": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "queued_stop_delay": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "session_stop": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "stop_to_gui_ready": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  }
+                }
+              },
+              "internal_latency": {
+                "properties": {
+                  "stages": {
+                    "properties": {
+                      "acquisition_to_publication": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "publication_to_consumption": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "get_latest_copy_and_lock": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "tracking": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "post_tracking_to_gesture": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "stabilizer": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "controller": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "dispatch_batch": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "consumed_to_dispatch": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "acquired_to_dispatch": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "published_to_dispatch": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      },
+                      "post_dispatch_copy": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_MEASURED"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "legacy_coarse_monotonic_frame_age": {
+                    "properties": {
+                      "status": {
+                        "const": "NOT_MEASURED"
+                      }
+                    }
+                  },
+                  "decision_response_cohorts": {
+                    "maxItems": 0
+                  }
+                }
+              },
+              "frame_accounting": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_MEASURED"
+                  }
+                }
+              },
+              "gpu": {
+                "properties": {
+                  "status": {
+                    "const": "NOT_REQUIRED"
+                  }
+                }
+              },
+              "physical_end_to_end": {
+                "properties": {
+                  "status": {
+                    "const": "REQUIRES_EXTERNAL_MEASUREMENT"
+                  },
+                  "method": {
+                    "type": "null"
+                  },
+                  "synchronization_uncertainty_ms": {
+                    "type": "null"
+                  },
+                  "results_reference": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          },
+          "raw": {
+            "properties": {
+              "sidecars": {
+                "maxItems": 0
+              }
+            }
+          },
+          "metadata": {
+            "properties": {
+              "actual_duration_s": {
+                "type": "null"
+              },
+              "measurement_start_perf_ns": {
+                "type": "null"
+              },
+              "measurement_end_perf_ns": {
+                "type": "null"
+              },
+              "reconciliation_cutoff_perf_ns": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
