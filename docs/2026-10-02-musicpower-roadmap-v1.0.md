@@ -337,6 +337,15 @@ Deferred v0.3 empirical ML validation and possible future work are not
 prerequisites for this release. Trainable recognition remains an optional
 experimental extension.
 
+## Preparation status
+
+- Reconciliation: **ACCEPTED**; see the
+  [authority record](agent-reports/musicpower-reconciliation-acceptance.md).
+- v0.3 empirical pilot: **PENDING**; it remains a separate experimental branch
+  and is not a v1.0 acceptance blocker.
+- Performance/latency instrumentation: **PLANNED**.
+- Coursework document rewrite: **PENDING EMPIRICAL RESULTS**.
+
 ## Status
 
 **NEXT**
