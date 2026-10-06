@@ -19,6 +19,7 @@ from musicpower.music.audio import execute_music_commands as real_execute
 from musicpower.music.controller import AirInstrumentController as RealController
 from musicpower.music.hand_control import HandRoleRouter as RealRouter
 from musicpower.music.models import HandMode, HandRoles, MusicCommand, MusicCommandType, MusicControllerConfig
+from musicpower.music import session
 from musicpower.vision.features import extract_features as real_extract
 from musicpower.vision.models import CameraFrame, InvalidLandmarksError
 from musicpower.vision.motion import MotionEstimator as RealMotion
@@ -231,18 +232,18 @@ def runtime(monkeypatch, tmp_path, frames=None, observations=None, *, keys=None,
     def show(title, image):
         operation("window.show", title)
 
-    monkeypatch.setattr(app, "FluidSynthAudioEngine", Audio)
-    monkeypatch.setattr(app, "TwoHandTracker", Tracker)
-    monkeypatch.setattr(app, "LatestFrameCamera", Camera)
-    monkeypatch.setattr(app, "HandRoleRouter", Router)
-    monkeypatch.setattr(app, "MotionEstimator", Motion)
-    monkeypatch.setattr(app, "GestureStabilizer", Stabilizer)
-    monkeypatch.setattr(app, "AirInstrumentController", Controller)
+    monkeypatch.setattr(session, "FluidSynthAudioEngine", Audio)
+    monkeypatch.setattr(session, "TwoHandTracker", Tracker)
+    monkeypatch.setattr(session, "LatestFrameCamera", Camera)
+    monkeypatch.setattr(session, "HandRoleRouter", Router)
+    monkeypatch.setattr(session, "MotionEstimator", Motion)
+    monkeypatch.setattr(session, "GestureStabilizer", Stabilizer)
+    monkeypatch.setattr(session, "AirInstrumentController", Controller)
     monkeypatch.setattr(app, "load_music_fonts", load_fonts)
-    monkeypatch.setattr(app, "extract_features", extract)
-    monkeypatch.setattr(app, "recognize_gesture", recognize)
-    monkeypatch.setattr(app, "unknown_prediction", unknown)
-    monkeypatch.setattr(app, "execute_music_commands", execute)
+    monkeypatch.setattr(session, "extract_features", extract)
+    monkeypatch.setattr(session, "recognize_gesture", recognize)
+    monkeypatch.setattr(session, "unknown_prediction", unknown)
+    monkeypatch.setattr(session, "execute_music_commands", execute)
     monkeypatch.setattr(app, "render_music_frame", render)
     monkeypatch.setattr(app.cv2, "imshow", show)
     monkeypatch.setattr(app.cv2, "waitKey", lambda delay: next(keys))

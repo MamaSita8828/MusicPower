@@ -10,17 +10,9 @@ import time
 
 import cv2
 
-from .gesture import GestureStabilizer, recognize_gesture, unknown_prediction
-from .music.audio import FluidSynthAudioEngine, execute_music_commands
-from .music.controller import AirInstrumentController
-from .music.hand_control import HandRoleRouter
 from .music.hud import load_music_fonts, render_music_frame
-from .music.models import HandMode, HandRoles, MusicControllerConfig
-from .vision.features import extract_features
-from .vision.models import InvalidLandmarksError
-from .vision.motion import MotionEstimator
-from .vision.tracker import LatestFrameCamera
-from .vision.two_hand_tracker import TwoHandTracker
+from .music.models import HandMode, HandRoles
+from .music.session import MusicSession, MusicSessionConfig
 
 
 _WINDOW_TITLE = "MusicPower Air Instrument v0.4"
@@ -50,7 +42,7 @@ def _require_file(path: Path, name: str, suffix: str, option: str) -> None:
         )
 
 
-def _cleanup(controller, audio, tracker, camera, primary: BaseException | None) -> None:
+def _cleanup(session: MusicSession | None, primary: BaseException | None) -> None:
     errors = []
 
     def attempt(name, operation):
@@ -62,13 +54,8 @@ def _cleanup(controller, audio, tracker, camera, primary: BaseException | None) 
             errors.append((name, cause))
             return None
 
-    if controller is not None:
-        update = attempt("controller.shutdown", controller.shutdown)
-        if update is not None:
-            attempt("shutdown MIDI commands", lambda: execute_music_commands(audio, update.commands))
-    for name, resource in (("audio.close", audio), ("tracker.close", tracker), ("camera.close", camera)):
-        if resource is not None:
-            attempt(name, resource.close)
+    if session is not None:
+        attempt("session.stop", session.stop)
     attempt("cv2.destroyAllWindows", cv2.destroyAllWindows)
     if errors:
         messages = [f"Cleanup {name} failed: {cause}" for name, cause in errors]
@@ -80,60 +67,25 @@ def _cleanup(controller, audio, tracker, camera, primary: BaseException | None) 
 
 
 def _run(args: argparse.Namespace) -> int:
-    audio = tracker = camera = controller = None
+    session = None
     primary = None
     try:
         _require_file(args.model, "Hand Landmarker model", ".task", "--model")
         _require_file(args.soundfont, "General MIDI SoundFont", ".sf2", "--soundfont")
         fonts = load_music_fonts()
-        try:
-            audio = FluidSynthAudioEngine()
-            audio.start(args.soundfont)
-        except Exception as cause:
-            raise _ApplicationError(f"Cannot start FluidSynth with {args.soundfont}: {cause}") from cause
-        try:
-            tracker = TwoHandTracker(args.model)
-        except Exception as cause:
-            raise _ApplicationError(f"Cannot load Hand Landmarker model {args.model}: {cause}") from cause
-
-        config = MusicControllerConfig(
+        session = MusicSession(MusicSessionConfig(
+            model_path=args.model,
+            soundfont_path=args.soundfont,
+            camera_index=args.camera,
             hand_mode=HandMode.TWO_HAND if args.hand_mode == "two" else HandMode.ONE_HAND,
             hand_roles=HandRoles.NORMAL if args.hand_roles == "normal" else HandRoles.SWAPPED,
-        )
-        router = HandRoleRouter()
-        motion_estimator = MotionEstimator()
-        gesture_stabilizer = GestureStabilizer()
-        controller = AirInstrumentController(config)
-        bootstrap = controller.bootstrap()
-        execute_music_commands(audio, bootstrap.commands)
-        try:
-            camera = LatestFrameCamera(args.camera)
-            camera.start()
-        except Exception as cause:
-            raise _ApplicationError(f"Cannot start camera {args.camera}: {cause}") from cause
+        ))
+        session.start()
 
-        last_sequence = -1
         while True:
-            frame = camera.get_latest(after_sequence=last_sequence)
-            if frame is not None and frame.sequence > last_sequence:
-                last_sequence = frame.sequence
-                try:
-                    hands = tracker.process_bgr(frame.bgr, frame.timestamp_s)
-                except InvalidLandmarksError:
-                    hands = ()
-                routed = router.route(hands, config.hand_mode, config.hand_roles)
-                if routed.play is None:
-                    motion_estimator.reset()
-                    prediction = unknown_prediction()
-                else:
-                    motion = motion_estimator.update(routed.play)
-                    features = extract_features(routed.play, motion)
-                    prediction = recognize_gesture(features)
-                gesture_update = gesture_stabilizer.update(prediction, frame.timestamp_s)
-                music_update = controller.update(timestamp_s=frame.timestamp_s, hands=routed,
-                                                 gesture=gesture_update)
-                execute_music_commands(audio, music_update.commands)
-                rendered = render_music_frame(frame.bgr, routed, music_update.state, fonts)
+            update = session.process_latest()
+            if update is not None:
+                rendered = render_music_frame(update.frame_bgr, update.routed_hands, update.state, fonts)
                 cv2.imshow(_WINDOW_TITLE, rendered)
             else:
                 time.sleep(0.01)
@@ -144,7 +96,7 @@ def _run(args: argparse.Namespace) -> int:
         primary = cause
         raise
     finally:
-        _cleanup(controller, audio, tracker, camera, primary)
+        _cleanup(session, primary)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
