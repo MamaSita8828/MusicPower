@@ -33,7 +33,7 @@ requires a documented contract change.
 | v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | **ACCEPTED** |
 | v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CODE COMPLETE / VALIDATION DEFERRED** |
 | v0.4 | Music Engine | Gesture-to-music state machine and audio output | **ACCEPTED** |
-| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **NEXT** |
+| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **CURRENT** |
 | v1.0 | Coursework Release | Verified integrated coursework prototype | **PLANNED** |
 
 ---
@@ -293,7 +293,12 @@ personal profiles and a broad research platform are not required.
 
 ## Status
 
-**NEXT** — final UI / Demo is the next planned milestone; implementation has not started.
+**CURRENT** — approved design and implementation plan are frozen; implementation has not started.
+
+Planning documents:
+
+- [v0.5 design](2026-10-06-musicpower-final-ui-v0.5-design.md).
+- [v0.5 implementation plan](2026-10-06-musicpower-final-ui-v0.5-implementation.md).
 
 ---
 
@@ -418,13 +423,13 @@ v0.1 Vision Core        ACCEPTED
 v0.2 Gesture Engine     ACCEPTED
 v0.3 Gesture ML         CODE COMPLETE / VALIDATION DEFERRED
 v0.4 Music Engine       ACCEPTED
-v0.5 Final UI / Demo    NEXT
+v0.5 Final UI / Demo    CURRENT
 v1.0 Coursework Release PLANNED
 ```
 
-The next planned milestone is:
+The current planning milestone is:
 
-**MusicPower Final UI / Demo v0.5**. Work has not started.
+**MusicPower Final UI / Demo v0.5**. Implementation has not started.
 
 ---
 
