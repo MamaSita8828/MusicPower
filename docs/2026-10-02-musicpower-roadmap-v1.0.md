@@ -2,8 +2,8 @@
 
 **Date:** 2026-10-06\
 **Status:** Project roadmap  
-**Current accepted milestone:** Music Engine v0.4\
-**Accepted v0.4 code:** `c7713675c72733715b0712c8a49e416702888d00`
+**Current accepted milestone:** Final UI / Demo v0.5\
+**Accepted v0.5 code:** `f9dda581739a59601e73f75337d64dbaf3a9a36b`
 
 ---
 
@@ -33,8 +33,8 @@ requires a documented contract change.
 | v0.2 | Gesture Engine | Deterministic recognition of four static gestures + UNKNOWN | **ACCEPTED** |
 | v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CODE COMPLETE / VALIDATION DEFERRED** |
 | v0.4 | Music Engine | Gesture-to-music state machine and audio output | **ACCEPTED** |
-| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **CURRENT** |
-| v1.0 | Coursework Release | Verified integrated coursework prototype | **PLANNED** |
+| v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **ACCEPTED** |
+| v1.0 | Coursework Release | Verified integrated coursework prototype | **NEXT** |
 
 ---
 
@@ -293,7 +293,9 @@ personal profiles and a broad research platform are not required.
 
 ## Status
 
-**CURRENT** — approved design and implementation plan are frozen; implementation has not started.
+**ACCEPTED** — current and clean automated suites passed 1964 tests each;
+user-confirmed H3 real GUI acceptance passed 22/22. See the
+[v0.5 acceptance report](agent-reports/final-ui-v0.5-acceptance.md).
 
 Planning documents:
 
@@ -337,7 +339,7 @@ experimental extension.
 
 ## Status
 
-**PLANNED**
+**NEXT**
 
 ---
 
@@ -423,13 +425,13 @@ v0.1 Vision Core        ACCEPTED
 v0.2 Gesture Engine     ACCEPTED
 v0.3 Gesture ML         CODE COMPLETE / VALIDATION DEFERRED
 v0.4 Music Engine       ACCEPTED
-v0.5 Final UI / Demo    CURRENT
-v1.0 Coursework Release PLANNED
+v0.5 Final UI / Demo    ACCEPTED
+v1.0 Coursework Release NEXT
 ```
 
-The current planning milestone is:
+The next milestone is:
 
-**MusicPower Final UI / Demo v0.5**. Implementation has not started.
+**MusicPower v1.0 Coursework Release**. Release work has not started.
 
 ---
 

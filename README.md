@@ -8,8 +8,8 @@ MusicPower is a coursework prototype for hand-controlled music.
 | v0.2 Gesture Engine | ACCEPTED |
 | v0.3 Gesture ML | CODE COMPLETE / VALIDATION DEFERRED; separate branch |
 | v0.4 Music Engine | ACCEPTED |
-| v0.5 Final UI / Demo | CODE COMPLETE / MANUAL GUI ACCEPTANCE PENDING |
-| v1.0 Coursework Release | PLANNED |
+| v0.5 Final UI / Demo | ACCEPTED |
+| v1.0 Coursework Release | NEXT |
 
 Music Engine uses the accepted deterministic v0.2 gesture backend.
 Gesture ML v0.3 is not required for the music runtime and is not merged here.
@@ -107,10 +107,12 @@ Light / Soft Modern layout. Qt renders Russian text using system fonts.
 The GUI presents the shared `MusicSession`; music decisions remain in the
 accepted core.
 
-**v0.5 is CODE COMPLETE / MANUAL GUI ACCEPTANCE PENDING.**
-Offscreen tests and synthetic GUI smokes establish the code gate.
-Real GUI camera/audio behavior and the separate H3 acceptance matrix
-have **not been run** for this release candidate.
+**Final UI / Demo v0.5 is ACCEPTED.** Current and clean automated suites
+passed **1964 tests** with Python **3.11.16**, PySide6 **6.11.2** and Qt **6.11.2**.
+User-confirmed H3 real GUI acceptance passed **22/22**: embedded camera and
+FluidSynth audio, TWO_HAND / ONE_HAND, NORMAL / SWAPPED, initial instrument,
+QSettings persistence, Start → Stop → Start, safe X/Q/Esc shutdown and error
+recovery. See the [v0.5 acceptance report](docs/agent-reports/final-ui-v0.5-acceptance.md).
 
 ## Legacy music runtime
 
