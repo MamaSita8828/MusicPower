@@ -1,4 +1,4 @@
-# MusicPower Final UI / Demo v0.5
+# MusicPower v1.0 Coursework Release
 
 MusicPower is a coursework prototype for hand-controlled music.
 
@@ -9,10 +9,16 @@ MusicPower is a coursework prototype for hand-controlled music.
 | v0.3 Gesture ML | CODE COMPLETE / VALIDATION DEFERRED; separate branch |
 | v0.4 Music Engine | ACCEPTED |
 | v0.5 Final UI / Demo | ACCEPTED |
-| v1.0 Coursework Release | NEXT |
+| v1.0 Coursework Release | READY; published release is identified by tag `v1.0` |
 
 Music Engine uses the accepted deterministic v0.2 gesture backend.
 Gesture ML v0.3 is not required for the music runtime and is not merged here.
+
+Accepted features: MediaPipe hand tracking; TWO_HAND / ONE_HAND and
+NORMAL / SWAPPED roles; OPEN_PALM, FIST, VICTORY and INDEX_UP; SCALE /
+CONTINUOUS pitch modes; Play Y → pitch C3–C6; Expression Y → MIDI CC11;
+five instruments with real FluidSynth audio; a PySide6 GUI with
+Start/Stop/restart and error cleanup; runtime measurement tooling.
 
 ## Scope
 
@@ -26,22 +32,27 @@ JSON/NPZ sample capture remain available.
 
 ## Requirements and setup
 
-- Windows and Python 3.11; the verification runtime is CPython 3.11.16.
+- Windows and Python 3.11.x; the verification runtime is CPython 3.11.16.
 - RGB webcam for real operation.
 - External MediaPipe Hand Landmarker `.task` model.
 - For music: native FluidSynth 2.x and an external General MIDI `.sf2` SoundFont.
 - A hard-link-capable local filesystem for legacy sample storage; the verified
   Windows development target is NTFS.
 
-Create and activate a normal Python 3.11 environment from the project root
-in PowerShell:
+From PowerShell, use a Python 3.11 environment. For a fresh checkout, create
+it once with `py -3.11 -m venv .venv` after changing to the repository root.
+The supported Windows GUI launch workflow is:
 
 ```powershell
-py -3.11 -m venv .venv
+cd C:\Users\isari\Cursor\MusicPower
 .\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
+python -m pip install -e .
+python -m musicpower.gui_app
 ```
 
+Editable installation makes the `src/` package importable from the repository
+root. For tests, install the development extra with
+`python -m pip install -e ".[dev]"`.
 If activation is unavailable, use `.\.venv\Scripts\python.exe`
 in place of `python`.
 Python dependencies include `mediapipe==0.10.35`,
@@ -68,6 +79,11 @@ Provide a General MIDI-compatible `.sf2` SoundFont at
 No SoundFont is bundled or downloaded automatically. `soundfonts/*.sf2`
 files remain gitignored and are excluded from review packages.
 
+The default runtime assets are `models/hand_landmarker.task` and
+`soundfonts/default.sf2`. On Windows, the native FluidSynth DLL and its
+dependent DLLs must be discoverable by the Python library loader; installing
+the Python binding alone is insufficient.
+
 The shared music session validates external file paths, then starts audio
 and the tracker before opening the camera. The GUI reports session errors
 in a dialog after cleanup and returns to READY for a new Start.
@@ -81,6 +97,21 @@ With the environment activated, launch from the project root:
 ```powershell
 python -m musicpower.gui_app
 ```
+
+For development without installing MusicPower itself, keep the required Python
+dependencies installed in the activated environment and explicitly add `src`:
+
+```powershell
+cd C:\Users\isari\Cursor\MusicPower
+.\.venv\Scripts\Activate.ps1
+$env:PYTHONPATH = "$PWD\src"
+python -m musicpower.gui_app
+```
+
+Release validation checked editable installation, version metadata and GUI
+imports for both workflows. The PYTHONPATH import was also checked with
+editable `.pth` processing disabled. It did not open a camera/audio session.
+Actual GUI operation is covered by the user-confirmed hardware smoke below.
 
 One Russian PySide6 window contains an embedded camera preview, a settings
 sidebar and seven status cards: instrument, pitch mode, note, volume,
@@ -269,7 +300,7 @@ returns a zero report.
 $env:QT_QPA_PLATFORM = "offscreen"
 python -m pytest -q
 python -m pip check
-python -m compileall src tests
+python -m compileall src tests scripts
 ```
 
 Deterministic tests use synthetic observations and fake camera/audio IO.
@@ -293,13 +324,45 @@ Hardware results are user-confirmed. See the
 Automated tests alone do not establish hardware behavior or measured latency;
 H1/H2 validate the tested Windows setup. No latency measurement is claimed.
 
+## Coursework v1.0
+
+Package version: **1.0.0**. Release regression: **2009 passed** with
+CPython **3.11.16**; `pip check` and `compileall src tests scripts` passed.
+
+Final manual Windows hardware smoke on **2026-10-07**: **12/12 PASS**, confirmed
+by the user. It covers GUI/READY, Start, camera and hand overlays, the four
+gestures, Play pitch and Expression CC11, Stop/cleanup, Start → Stop → Start
+and safe close. No source change was required.
+
+Accepted runtime measurement tooling is available through
+`python scripts/measure_runtime.py --help`. A real performance run remains
+pending; software dispatch timing does not measure physical hand-to-speaker
+latency.
+
+The accepted coursework documents are tracked and unchanged:
+
+- [НИР](docs/coursework/НИР_MusicPower_v1.0.docx): 14 pages.
+- [System description](docs/coursework/Описание_системы_MusicPower_v1.0.docx): 6 pages.
+- [Experiment methodology](docs/coursework/Методология_эксперимента_MusicPower_v1.0.docx): 17 pages.
+
+Their accepted render counts are recorded in the
+[coursework documents report](docs/agent-reports/musicpower-coursework-docs-final.md).
+Release validation and limitations are recorded in the
+[v1.0 release report](docs/agent-reports/musicpower-v1.0-release.md).
+
 ## Limitations and future work
 
 - Static gestures, one Play Hand and one optional Expression Hand.
 - Relative image landmarks; no metric 3D interpretation.
 - Monophonic AIR_INSTRUMENT only.
 - Native FluidSynth and a compatible external SoundFont are required for sound.
-- v0.3 ML validation remains deferred on its separate branch.
+- Experimental v0.3 remains CODE COMPLETE / VALIDATION DEFERRED on its separate
+  branch. Real-data validation is PENDING; it is not a dependency of the
+  coursework v1.0 runtime and its code is not included in this release.
+- Real performance measurements and physical hand-to-speaker latency are
+  NOT_MEASURED; optional follow-up, not coursework prototype v1.0 blockers.
+- No dynamic gestures, personalization/EWC, BiLSTM, MobileNet gesture classifier,
+  tempo, reverb, pan, plugin API or JSON remapping are implemented.
 - DRUM_PAD, LOOPER, personalization and continual learning/EWC are optional
   future work, not required coursework blockers.
 - No claim of measured latency, accuracy, robustness or instrument fidelity.

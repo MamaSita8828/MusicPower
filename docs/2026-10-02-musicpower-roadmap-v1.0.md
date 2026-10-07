@@ -1,8 +1,8 @@
 # MusicPower — Roadmap to v1.0
 
-**Date:** 2026-10-06\
+**Date:** 2026-10-07\
 **Status:** Project roadmap  
-**Current accepted milestone:** Final UI / Demo v0.5\
+**Current milestone:** v1.0 Coursework Release READY\
 **Accepted v0.5 code:** `f9dda581739a59601e73f75337d64dbaf3a9a36b`
 
 ---
@@ -34,7 +34,7 @@ requires a documented contract change.
 | v0.3 | Gesture ML | Coursework-sized static classifier compared with frozen v0.2 rules | **CODE COMPLETE / VALIDATION DEFERRED** |
 | v0.4 | Music Engine | Gesture-to-music state machine and audio output | **ACCEPTED** |
 | v0.5 | Final UI / Demo | Coursework-facing interface, polish and demonstration | **ACCEPTED** |
-| v1.0 | Coursework Release | Verified integrated coursework prototype | **NEXT** |
+| v1.0 | Coursework Release | Verified integrated coursework prototype | **READY; release identified by tag v1.0** |
 
 ---
 
@@ -341,14 +341,17 @@ experimental extension.
 
 - Reconciliation: **ACCEPTED**; see the
   [authority record](agent-reports/musicpower-reconciliation-acceptance.md).
-- v0.3 empirical pilot: **PENDING**; it remains a separate experimental branch
-  and is not a v1.0 acceptance blocker.
-- Performance/latency instrumentation: **PLANNED**.
-- Coursework document rewrite: **PENDING EMPIRICAL RESULTS**.
+- v0.3 empirical validation: **DEFERRED / OPTIONAL FOLLOW-UP**; it remains a
+  separate experimental branch and is not a v1.0 acceptance blocker.
+- Runtime measurement tooling M1: **ACCEPTED**.
+- Performance real measurement: **OPTIONAL FOLLOW-UP / NOT_MEASURED**.
+- Physical hand-to-speaker latency: **NOT_MEASURED**; requires external synchronization.
+- Coursework documents: **ACCEPTED**, tracked, with 14 / 6 / 17 pages.
+- Final manual hardware smoke on 2026-10-07: **12/12 PASS**, user-confirmed.
 
 ## Status
 
-**NEXT**
+**READY**; published coursework v1.0 is identified by the annotated tag `v1.0`.
 
 ---
 
@@ -427,7 +430,7 @@ Future milestones must not silently rewrite accepted earlier behavior.
 
 # 12. Current project state
 
-As of 2026-10-06:
+As of 2026-10-07:
 
 ```text
 v0.1 Vision Core        ACCEPTED
@@ -435,12 +438,13 @@ v0.2 Gesture Engine     ACCEPTED
 v0.3 Gesture ML         CODE COMPLETE / VALIDATION DEFERRED
 v0.4 Music Engine       ACCEPTED
 v0.5 Final UI / Demo    ACCEPTED
-v1.0 Coursework Release NEXT
+v1.0 Coursework Release READY
 ```
 
-The next milestone is:
-
-**MusicPower v1.0 Coursework Release**. Release work has not started.
+**MusicPower v1.0 Coursework Release** is ready for the final publication gates.
+The [release report](agent-reports/musicpower-v1.0-release.md) records validation;
+tag `v1.0` identifies the published release commit. Deferred empirical work
+remains optional follow-up, with no completed measurement claimed.
 
 ---
 
