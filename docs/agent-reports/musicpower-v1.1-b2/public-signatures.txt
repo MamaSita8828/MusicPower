@@ -1,0 +1,10 @@
+GestureActionMapper(profile: musicpower.config.models.ProfileConfig) -> None
+GestureActionMapper.update(self, gesture: musicpower.gesture.models.GestureUpdate, *, timestamp_s: float | None = None) -> musicpower.music.actions.MappedGestureUpdate
+GestureActionMapper.reset(self) -> None
+MappedGestureUpdate(timestamp_s: float, actions: tuple[musicpower.config.models.PlayAirAction | musicpower.config.models.PlayNoteAction | musicpower.config.models.StopAllAction | musicpower.config.models.NextInstrumentAction | musicpower.config.models.TogglePitchModeAction | musicpower.config.models.SetInstrumentAction | musicpower.config.models.SetTempoAction | musicpower.config.models.NoneAction | musicpower.config.models.SetExpressionAction | musicpower.config.models.SetPanAction | musicpower.config.models.SetReverbSendAction, ...], playing_gate: bool, gate_opened: bool, gate_released: bool, transition: musicpower.gesture.models.GestureEvent | None, safety_stop: bool) -> None
+validate_air_profile(profile: musicpower.config.models.ProfileConfig) -> musicpower.config.models.ProfileConfig
+air_controller_config(profile: musicpower.config.models.ProfileConfig) -> musicpower.music.models.MusicControllerConfig
+AirInstrumentController(config: 'MusicControllerConfig | None' = None, *, profile: 'ProfileConfig | None' = None) -> 'None'
+AirInstrumentController.update(self, *, timestamp_s: 'float', hands: 'RoutedHands', gesture: 'GestureUpdate') -> 'MusicControllerUpdate'
+AirInstrumentController.bootstrap(self) -> 'MusicControllerUpdate'
+AirInstrumentController.shutdown(self) -> 'MusicControllerUpdate'

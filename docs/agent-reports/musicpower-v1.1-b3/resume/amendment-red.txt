@@ -1,0 +1,35 @@
+F.FFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_______ test_amendment_pad_uses_explicit_validator_and_actual_b1_action _______
+tests\test_gesture_pad.py:44: in test_amendment_pad_uses_explicit_validator_and_actual_b1_action
+    mapper = GestureActionMapper(p, capability_validator=amendment_pad_validator)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+____________ test_amendment_unsupported_actions_rejected[SET_PAN] _____________
+tests\test_gesture_pad.py:60: in test_amendment_unsupported_actions_rejected
+    GestureActionMapper(p, capability_validator=amendment_pad_validator)
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+________ test_amendment_unsupported_actions_rejected[SET_REVERB_SEND] _________
+tests\test_gesture_pad.py:60: in test_amendment_unsupported_actions_rejected
+    GestureActionMapper(p, capability_validator=amendment_pad_validator)
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+_________ test_amendment_unsupported_actions_rejected[SET_EXPRESSION] _________
+tests\test_gesture_pad.py:60: in test_amendment_unsupported_actions_rejected
+    GestureActionMapper(p, capability_validator=amendment_pad_validator)
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+__ test_amendment_lax_callback_cannot_bypass_structural_semantic_validation ___
+tests\test_gesture_pad.py:67: in test_amendment_lax_callback_cannot_bypass_structural_semantic_validation
+    GestureActionMapper(p, capability_validator=lambda p: p)
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+_______ test_amendment_callback_cannot_replace_profile_or_be_positional _______
+tests\test_gesture_pad.py:75: in test_amendment_callback_cannot_replace_profile_or_be_positional
+    GestureActionMapper(p, capability_validator=lambda p: default_air_profile())
+E   TypeError: GestureActionMapper.__init__() got an unexpected keyword argument 'capability_validator'
+=========================== short test summary info ===========================
+FAILED tests/test_gesture_pad.py::test_amendment_pad_uses_explicit_validator_and_actual_b1_action
+FAILED tests/test_gesture_pad.py::test_amendment_unsupported_actions_rejected[SET_PAN]
+FAILED tests/test_gesture_pad.py::test_amendment_unsupported_actions_rejected[SET_REVERB_SEND]
+FAILED tests/test_gesture_pad.py::test_amendment_unsupported_actions_rejected[SET_EXPRESSION]
+FAILED tests/test_gesture_pad.py::test_amendment_lax_callback_cannot_bypass_structural_semantic_validation
+FAILED tests/test_gesture_pad.py::test_amendment_callback_cannot_replace_profile_or_be_positional
+6 failed, 1 passed in 0.31s

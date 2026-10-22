@@ -1,0 +1,33 @@
+{
+  "RESULT": "PASS",
+  "base_sha": "27e576db735df75f1ad7451704e0784cb7192562",
+  "branch": "codex/musicpower-v1.1-b1",
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "B1_manifest_sha256_unchanged": "2a9e226376f5e31d8889e2d70f5dbdefd76d08d5b89c9c5dad7632b84267fe30",
+  "excludes_itself": true,
+  "sha256": {
+    "src/musicpower/music/actions.py": "1b7dd8f51746af31bfd531b2a6fd4ace3e727b7d5781b8782e6585f14b076021",
+    "src/musicpower/music/controller.py": "e55817b2d61520f7fc697c5c9c42a3728844ae72602075d6bb7ee0ac18ecd2b3",
+    "tests/test_action_mapping.py": "15f1a65737f627a0b89966453bb4db7ae93a2b78714c658407cc003cae3af924",
+    "tests/test_music_controller.py": "b45ca2de97413e9631cda9c8caf5732cf607273a9738ac39468585eaa84f4bad",
+    "docs/agent-reports/musicpower-v1.1-b2/baseline-regression.txt": "3ad1ee63e2d718d6e08ac9de075b8a398070df799fdcd4885de47da5adf71d39",
+    "docs/agent-reports/musicpower-v1.1-b2/capture-traces.py": "e9385784bc08c28df13835d599c17cc86bd7a406132964201a4043d340e02850",
+    "docs/agent-reports/musicpower-v1.1-b2/focused-collection.txt": "b158b21c06edd4845876b1351e9ed67dcecd4926a108c05db9c2694afe7a604b",
+    "docs/agent-reports/musicpower-v1.1-b2/focused-first.txt": "2d8256418b0a513d5f85d1b2eea28a408529178cbe0b867c16b21d0ef885bd3b",
+    "docs/agent-reports/musicpower-v1.1-b2/focused-green.txt": "8019ff3e0b29ac70a34c9f3726015aa49235d25c989cd1a1b68216977f11f8ac",
+    "docs/agent-reports/musicpower-v1.1-b2/full-regression.txt": "16623514f78ccb31d499566e312ed2ea3d4370d8129c9d19a65383ed8341e374",
+    "docs/agent-reports/musicpower-v1.1-b2/HANDOFF.md": "363ae46616805fc1e5a10ce287f16e04124aba0961c0bb1fd4e1bd9808573960",
+    "docs/agent-reports/musicpower-v1.1-b2/independent-review.txt": "af3b339cc11033844dc95e380eb3ac64866f9e49be35d1014bc7a12c49214f64",
+    "docs/agent-reports/musicpower-v1.1-b2/legacy-command-traces.json": "57d7bc32150360419ba0deb6018506f1c7e3256255a9f805c801bea7316ead78",
+    "docs/agent-reports/musicpower-v1.1-b2/mapper-red.txt": "c0b2e9d3568577fa40eef3a262718e2eb84e98f5d086a246e0138d5c30684fd4",
+    "docs/agent-reports/musicpower-v1.1-b2/PLAN.md": "65f2ec7859c7b72d1fbe293ecab23abea2e8709a7c9ce64bb3d38c2feca982fa",
+    "docs/agent-reports/musicpower-v1.1-b2/postflight.json": "3f9c46f472267d109058254faf651df8e057a0d99b4c13d8287b10afdfac31a0",
+    "docs/agent-reports/musicpower-v1.1-b2/preflight.json": "fe7a6279aa398f3cc7f0bb0b64b12ba0d78edbc891959171f8cc95ea0c37cfe9",
+    "docs/agent-reports/musicpower-v1.1-b2/public-signatures.txt": "a0497513c0cf66bcfbab31dc4dc136cae1c398fdb3853c998df082d5cc6a3832",
+    "docs/agent-reports/musicpower-v1.1-b2/source-freeze-review.json": "a9ff288fb0c028bd4c0a1f216e9119475222cd7d1476abedf84b1378d21bd649",
+    "docs/agent-reports/musicpower-v1.1-b2/syntax-import-checks.txt": "6d5a0a5c7c80d0df9710c9a32e6c13fc64fdb7461066ef5a28ca25087260ecfd",
+    "docs/agent-reports/musicpower-v1.1-b2/tests-red.txt": "a96de738663ad7973d23c92d34489653cd4fef6de2991ae1dc67c6eedd8dde39",
+    "docs/agent-reports/musicpower-v1.1-b2/trace-comparison.txt": "48b10bde470b745111a98ed80e65d49fc10c1f414d9edc2a74ef5615933ac65e",
+    "docs/agent-reports/musicpower-v1.1-b2/tracked-source-diff.patch": "89a78660ad150a78e856a6f667858830a98081bd982690acb2f39ead7e68a0cb"
+  }
+}

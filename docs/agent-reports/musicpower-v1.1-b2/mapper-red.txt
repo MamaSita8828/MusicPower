@@ -1,0 +1,976 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                   [100%]
+================================== FAILURES ===================================
+_ test_default_mapping_exactly_once_per_stabilized_event[OPEN_PALM-PLAY_AIR] __
+tests\test_action_mapping.py:47: in test_default_mapping_exactly_once_per_stabilized_event
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+____ test_default_mapping_exactly_once_per_stabilized_event[FIST-STOP_ALL] ____
+tests\test_action_mapping.py:47: in test_default_mapping_exactly_once_per_stabilized_event
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_default_mapping_exactly_once_per_stabilized_event[VICTORY-NEXT_INSTRUMENT] _
+tests\test_action_mapping.py:47: in test_default_mapping_exactly_once_per_stabilized_event
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_default_mapping_exactly_once_per_stabilized_event[INDEX_UP-TOGGLE_PITCH_MODE] _
+tests\test_action_mapping.py:47: in test_default_mapping_exactly_once_per_stabilized_event
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-OPEN_PALM] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-FIST] __
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-VICTORY] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-INDEX_UP] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-OPEN_PALM] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-FIST] __
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-VICTORY] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-INDEX_UP] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-OPEN_PALM] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-FIST] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-VICTORY] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-INDEX_UP] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-OPEN_PALM] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-FIST] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-VICTORY] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-INDEX_UP] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-OPEN_PALM] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-FIST] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-VICTORY] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-INDEX_UP] _
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_all_known_gestures_can_bind_each_supported_air_action[NONE-OPEN_PALM] __
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+____ test_all_known_gestures_can_bind_each_supported_air_action[NONE-FIST] ____
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_all_known_gestures_can_bind_each_supported_air_action[NONE-VICTORY] ___
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_all_known_gestures_can_bind_each_supported_air_action[NONE-INDEX_UP] __
+tests\test_action_mapping.py:67: in test_all_known_gestures_can_bind_each_supported_air_action
+    mapper = actions_module().GestureActionMapper(air_profile((gesture, action)))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+________________ test_enter_change_hold_exit_report_gate_edges ________________
+tests\test_action_mapping.py:76: in test_enter_change_hold_exit_report_gate_edges
+    mapper = actions_module().GestureActionMapper(air_profile(
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+______________ test_play_to_another_play_binding_keeps_gate_open ______________
+tests\test_action_mapping.py:93: in test_play_to_another_play_binding_keeps_gate_open
+    mapper = actions_module().GestureActionMapper(air_profile(
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_unassigned_gesture_closes_gate_without_inventing_an_action _______
+tests\test_action_mapping.py:103: in test_unassigned_gesture_closes_gate_without_inventing_an_action
+    mapper = actions_module().GestureActionMapper(air_profile(("FIST", {"type": "PLAY_AIR"})))
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_raw_unknown_does_not_bypass_stabilization_but_stable_unknown_is_safe __
+tests\test_action_mapping.py:110: in test_raw_unknown_does_not_bypass_stabilization_but_stable_unknown_is_safe
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+____________ test_unknown_event_never_maps_a_normal_action[ENTER] _____________
+tests\test_action_mapping.py:121: in test_unknown_event_never_maps_a_normal_action
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+____________ test_unknown_event_never_maps_a_normal_action[CHANGE] ____________
+tests\test_action_mapping.py:121: in test_unknown_event_never_maps_a_normal_action
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_____________ test_unknown_event_never_maps_a_normal_action[EXIT] _____________
+tests\test_action_mapping.py:121: in test_unknown_event_never_maps_a_normal_action
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_____ test_duplicate_event_delivery_does_not_retrigger_instrument_action ______
+tests\test_action_mapping.py:127: in test_duplicate_event_delivery_does_not_retrigger_instrument_action
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______________ test_stale_event_cannot_reopen_gate_after_stop ________________
+tests\test_action_mapping.py:136: in test_stale_event_cannot_reopen_gate_after_stop
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_____________ test_mapper_clock_validation_is_transactional[True] _____________
+tests\test_action_mapping.py:148: in test_mapper_clock_validation_is_transactional
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+______________ test_mapper_clock_validation_is_transactional[-1] ______________
+tests\test_action_mapping.py:148: in test_mapper_clock_validation_is_transactional
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_____________ test_mapper_clock_validation_is_transactional[nan] ______________
+tests\test_action_mapping.py:148: in test_mapper_clock_validation_is_transactional
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_____________ test_mapper_clock_validation_is_transactional[inf] ______________
+tests\test_action_mapping.py:148: in test_mapper_clock_validation_is_transactional
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+______________ test_mapper_clock_validation_is_transactional[1] _______________
+tests\test_action_mapping.py:148: in test_mapper_clock_validation_is_transactional
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_mapper_invalid_transition_payload_rejected_before_mutation _______
+tests\test_action_mapping.py:157: in test_mapper_invalid_transition_payload_rejected_before_mutation
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+___ test_mapper_reset_starts_an_independent_stream_and_output_is_immutable ____
+tests\test_action_mapping.py:168: in test_mapper_reset_starts_an_independent_stream_and_output_is_immutable
+    mapper = actions_module().GestureActionMapper(default_air_profile())
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__________ test_b2_air_gate_rejects_contract_only_controls[action0] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__________ test_b2_air_gate_rejects_contract_only_controls[action1] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__________ test_b2_air_gate_rejects_contract_only_controls[action2] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_b2_gate_does_not_activate_unapplied_settings[tempo-value0] _______
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_b2_gate_does_not_activate_unapplied_settings[audio-value1] _______
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_b2_gate_does_not_activate_unapplied_settings[midi_capabilities-value2] _
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value3] ___
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value4] ___
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_new_capability_gate_preserves_frozen_b1_runtime_rejection ________
+tests\test_action_mapping.py:207: in test_new_capability_gate_preserves_frozen_b1_runtime_rejection
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+______ test_air_settings_adapter_has_no_profile_or_binding_side_effects _______
+tests\test_action_mapping.py:222: in test_air_settings_adapter_has_no_profile_or_binding_side_effects
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+=========================== short test summary info ===========================
+FAILED tests/test_action_mapping.py::test_default_mapping_exactly_once_per_stabilized_event[OPEN_PALM-PLAY_AIR]
+FAILED tests/test_action_mapping.py::test_default_mapping_exactly_once_per_stabilized_event[FIST-STOP_ALL]
+FAILED tests/test_action_mapping.py::test_default_mapping_exactly_once_per_stabilized_event[VICTORY-NEXT_INSTRUMENT]
+FAILED tests/test_action_mapping.py::test_default_mapping_exactly_once_per_stabilized_event[INDEX_UP-TOGGLE_PITCH_MODE]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[PLAY_AIR-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[STOP_ALL-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NEXT_INSTRUMENT-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[TOGGLE_PITCH_MODE-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[SET_INSTRUMENT-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NONE-OPEN_PALM]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NONE-FIST]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NONE-VICTORY]
+FAILED tests/test_action_mapping.py::test_all_known_gestures_can_bind_each_supported_air_action[NONE-INDEX_UP]
+FAILED tests/test_action_mapping.py::test_enter_change_hold_exit_report_gate_edges
+FAILED tests/test_action_mapping.py::test_play_to_another_play_binding_keeps_gate_open
+FAILED tests/test_action_mapping.py::test_unassigned_gesture_closes_gate_without_inventing_an_action
+FAILED tests/test_action_mapping.py::test_raw_unknown_does_not_bypass_stabilization_but_stable_unknown_is_safe
+FAILED tests/test_action_mapping.py::test_unknown_event_never_maps_a_normal_action[ENTER]
+FAILED tests/test_action_mapping.py::test_unknown_event_never_maps_a_normal_action[CHANGE]
+FAILED tests/test_action_mapping.py::test_unknown_event_never_maps_a_normal_action[EXIT]
+FAILED tests/test_action_mapping.py::test_duplicate_event_delivery_does_not_retrigger_instrument_action
+FAILED tests/test_action_mapping.py::test_stale_event_cannot_reopen_gate_after_stop
+FAILED tests/test_action_mapping.py::test_mapper_clock_validation_is_transactional[True]
+FAILED tests/test_action_mapping.py::test_mapper_clock_validation_is_transactional[-1]
+FAILED tests/test_action_mapping.py::test_mapper_clock_validation_is_transactional[nan]
+FAILED tests/test_action_mapping.py::test_mapper_clock_validation_is_transactional[inf]
+FAILED tests/test_action_mapping.py::test_mapper_clock_validation_is_transactional[1]
+FAILED tests/test_action_mapping.py::test_mapper_invalid_transition_payload_rejected_before_mutation
+FAILED tests/test_action_mapping.py::test_mapper_reset_starts_an_independent_stream_and_output_is_immutable
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action0]
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action1]
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action2]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[tempo-value0]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[audio-value1]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[midi_capabilities-value2]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value3]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value4]
+FAILED tests/test_action_mapping.py::test_new_capability_gate_preserves_frozen_b1_runtime_rejection
+FAILED tests/test_action_mapping.py::test_air_settings_adapter_has_no_profile_or_binding_side_effects
+54 failed in 0.80s

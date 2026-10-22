@@ -1,0 +1,12 @@
+........................................................................ [ 57%]
+........................F............................                    [100%]
+================================== FAILURES ===================================
+___________________ test_repeat_contract_and_gate_conflict ____________________
+tests\test_profile_contracts.py:249: in test_repeat_contract_and_gate_conflict
+    with pytest.raises(c.ProfileValidationError, match="repeat.*GATE"):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'repeat.*GATE'
+E     Actual message: '$.bindings[0].action.repeat.enabled: expected False'
+=========================== short test summary info ===========================
+FAILED tests/test_profile_contracts.py::test_repeat_contract_and_gate_conflict
+1 failed, 124 passed in 0.69s

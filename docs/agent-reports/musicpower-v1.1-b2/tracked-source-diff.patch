@@ -1,0 +1,418 @@
+diff --git a/src/musicpower/music/controller.py b/src/musicpower/music/controller.py
+index a1b103a..4e02923 100644
+--- a/src/musicpower/music/controller.py
++++ b/src/musicpower/music/controller.py
+@@ -1,9 +1,15 @@
+ """Observation-driven monophonic decisions, independent of audio execution."""
+ 
++from __future__ import annotations
++
+ from dataclasses import replace
+ import math
++from typing import TYPE_CHECKING
++
++from musicpower.gesture.models import GestureUpdate
+ 
+-from musicpower.gesture.models import GestureEventType, GestureLabel, GestureUpdate
++if TYPE_CHECKING:
++    from musicpower.config import ProfileConfig
+ 
+ from .hand_control import TimeSmoother, global_palm_y, vertical_position
+ from .models import (
+@@ -18,7 +24,19 @@ from .pitch import (
+ 
+ 
+ class AirInstrumentController:
+-    def __init__(self, config: MusicControllerConfig = MusicControllerConfig()) -> None:
++    def __init__(self, config: MusicControllerConfig | None = None, *,
++                 profile: ProfileConfig | None = None) -> None:
++        # Lazy imports keep config -> music.models -> music.__init__ acyclic.
++        from musicpower.config import ActionType, default_air_profile
++        from .actions import GestureActionMapper, air_controller_config
++
++        if profile is not None and config is not None:
++            raise ValueError("choose config or profile, not both")
++        mapper = GestureActionMapper(default_air_profile() if profile is None else profile)
++        config = air_controller_config(profile) if profile is not None else (
++            MusicControllerConfig() if config is None else config)
++        self._mapper = mapper
++        self._action_type = ActionType
+         self._config = config
+         self._profile_index = next(
+             index for index, profile in enumerate(INSTRUMENT_PROFILES)
+@@ -58,6 +76,7 @@ class AirInstrumentController:
+         if self._closed:
+             raise RuntimeError("controller has been shut down")
+ 
++        mapped = self._mapper.update(gesture, timestamp_s=timestamp)
+         commands: list[MusicCommand] = []
+         self._state = replace(
+             self._state, play_hand_detected=hands.play is not None,
+@@ -65,29 +84,34 @@ class AirInstrumentController:
+                                       and hands.expression is not None),
+         )
+         start = False
+-        event = gesture.event
+-        if event is not None:
+-            if event.type is GestureEventType.EXIT:
++        action_type = self._action_type
++        action_stops = any(action.type not in (action_type.PLAY_AIR, action_type.NONE)
++                           for action in mapped.actions)
++        if mapped.safety_stop or (mapped.gate_released and not action_stops):
++            self._stop(commands)
++        for action in mapped.actions:
++            if action.type is action_type.PLAY_AIR:
++                start = not self._state.is_playing
++            elif action.type is action_type.STOP_ALL:
+                 self._stop(commands)
+-            elif event.type in (GestureEventType.ENTER, GestureEventType.CHANGE):
+-                if event.current is GestureLabel.OPEN_PALM:
+-                    start = not self._state.is_playing
+-                elif event.current is GestureLabel.FIST:
+-                    self._stop(commands)
+-                elif event.current is GestureLabel.VICTORY:
+-                    self._stop(commands)
++            elif action.type in (action_type.NEXT_INSTRUMENT, action_type.SET_INSTRUMENT):
++                self._stop(commands)
++                if action.type is action_type.NEXT_INSTRUMENT:
+                     self._profile_index = (self._profile_index + 1) % len(INSTRUMENT_PROFILES)
+-                    profile = INSTRUMENT_PROFILES[self._profile_index]
+-                    self._state = replace(self._state, instrument=profile.id,
+-                                          pitch_mode=profile.default_pitch_mode)
+-                    commands.append(MusicCommand(MusicCommandType.PROGRAM_CHANGE, profile.midi_program))
+-                elif event.current is GestureLabel.INDEX_UP:
+-                    self._stop(commands)
+-                    mode = (PitchMode.CONTINUOUS if self._state.pitch_mode is PitchMode.SCALE
+-                            else PitchMode.SCALE)
+-                    self._state = replace(self._state, pitch_mode=mode)
+-
+-        if (hands.play is not None and gesture.stable_label is GestureLabel.OPEN_PALM
++                else:
++                    self._profile_index = next(i for i, instrument in enumerate(INSTRUMENT_PROFILES)
++                                               if instrument.id is action.instrument)
++                instrument = INSTRUMENT_PROFILES[self._profile_index]
++                self._state = replace(self._state, instrument=instrument.id,
++                                      pitch_mode=instrument.default_pitch_mode)
++                commands.append(MusicCommand(MusicCommandType.PROGRAM_CHANGE, instrument.midi_program))
++            elif action.type is action_type.TOGGLE_PITCH_MODE:
++                self._stop(commands)
++                mode = (PitchMode.CONTINUOUS if self._state.pitch_mode is PitchMode.SCALE
++                        else PitchMode.SCALE)
++                self._state = replace(self._state, pitch_mode=mode)
++
++        if (hands.play is not None and mapped.playing_gate
+                 and (start or self._state.is_playing)):
+             position = vertical_position(global_palm_y(hands.play),
+                                          self._config.vertical_top, self._config.vertical_bottom)
+@@ -165,6 +189,7 @@ class AirInstrumentController:
+         commands.extend((MusicCommand(MusicCommandType.ALL_NOTES_OFF),
+                          MusicCommand(MusicCommandType.PITCH_BEND, PITCH_BEND_CENTER)))
+         self._clear_pitch()
++        self._mapper.reset()
+         self._closed = True
+         return self._result(commands)
+ 
+diff --git a/tests/test_music_controller.py b/tests/test_music_controller.py
+index fc32a72..b73e19e 100644
+--- a/tests/test_music_controller.py
++++ b/tests/test_music_controller.py
+@@ -411,3 +411,299 @@ def test_initial_instrument_victory_advances_from_selected_profile(
+     assert held.state.instrument is next_instrument
+     assert held.state.pitch_mode is next_mode
+     assert commands(held) == ()
++
++
++# B2 additions below. Existing release assertions above are unchanged.
++
++def b2_profile(*bindings):
++    from musicpower.config import default_air_profile, profile_to_dict, validate_profile
++    d = profile_to_dict(default_air_profile())
++    d["bindings"] = [{"id": f"binding-{label}", "gesture": label, "action": action}
++                     for label, action in bindings]
++    return validate_profile(d)
++
++
++@pytest.mark.parametrize("play", [GestureLabel.OPEN_PALM, GestureLabel.FIST,
++                                 GestureLabel.VICTORY, GestureLabel.INDEX_UP])
++def test_b2_custom_play_gate_tracks_pitch_and_releases_on_none(play):
++    stop = next(label for label in (GestureLabel.OPEN_PALM, GestureLabel.FIST) if label is not play)
++    controller = AirInstrumentController(profile=b2_profile(
++        (play.value, {"type": "PLAY_AIR"}), (stop.value, {"type": "NONE"}),
++    ))
++    assert commands(update(controller, 0, play, GestureEventType.ENTER, play_y=0.9)) == (
++        ("NOTE_ON", 48, 100),)
++    assert commands(update(controller, 1, play, play_y=0.1)) == (
++        ("NOTE_OFF", 48, None), ("NOTE_ON", 84, 100))
++    assert commands(update(controller, 2, play, play_y=0.1)) == ()
++    ended = update(controller, 3, stop, GestureEventType.CHANGE, previous=play)
++    assert commands(ended) == (("NOTE_OFF", 84, None), ("PITCH_BEND", 8192, None))
++    assert not ended.state.is_playing and ended.state.active_note is None
++    assert commands(update(controller, 4, stop)) == ()
++
++
++@pytest.mark.parametrize("stop", ["OPEN_PALM", "FIST", "VICTORY", "INDEX_UP"])
++def test_b2_custom_stop_binding_has_no_accidental_instrument_switch(stop):
++    play = "FIST" if stop != "FIST" else "VICTORY"
++    controller = AirInstrumentController(profile=b2_profile(
++        (play, {"type": "PLAY_AIR"}), (stop, {"type": "STOP_ALL"}),
++    ))
++    update(controller, 0, GestureLabel(play), GestureEventType.ENTER)
++    result = update(controller, 1, GestureLabel(stop), GestureEventType.CHANGE,
++                    previous=GestureLabel(play))
++    assert commands(result) == (("NOTE_OFF", 67, None), ("PITCH_BEND", 8192, None))
++    assert result.state.instrument is InstrumentId.PIANO
++    assert result.state.pitch_mode is PitchMode.SCALE
++
++
++def test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity():
++    controller = AirInstrumentController(profile=b2_profile(
++        ("FIST", {"type": "PLAY_AIR"}),
++        ("OPEN_PALM", {"type": "SET_INSTRUMENT", "instrument": "CELLO"}),
++        ("INDEX_UP", {"type": "NEXT_INSTRUMENT"}),
++        ("VICTORY", {"type": "TOGGLE_PITCH_MODE"}),
++    ))
++    update(controller, 0, GestureLabel.FIST, GestureEventType.ENTER)
++    selected = update(controller, 1, GestureLabel.OPEN_PALM, GestureEventType.CHANGE)
++    assert commands(selected) == (("NOTE_OFF", 67, None), ("PITCH_BEND", 8192, None),
++                                  ("PROGRAM_CHANGE", 42, None))
++    assert selected.state.instrument is InstrumentId.CELLO
++    assert selected.state.pitch_mode is PitchMode.CONTINUOUS
++    assert commands(update(controller, 2)) == ()
++    cycled = update(controller, 3, GestureLabel.INDEX_UP, GestureEventType.CHANGE)
++    assert commands(cycled) == (("PITCH_BEND", 8192, None), ("PROGRAM_CHANGE", 0, None))
++    toggled = update(controller, 4, GestureLabel.VICTORY, GestureEventType.CHANGE)
++    assert commands(toggled) == (("PITCH_BEND", 8192, None),)
++    assert toggled.state.pitch_mode is PitchMode.CONTINUOUS
++    started = update(controller, 5, GestureLabel.FIST, GestureEventType.CHANGE)
++    assert commands(started) == (("PITCH_BEND", 8192, None), ("NOTE_ON", 66, 100))
++    assert commands(update(controller, 6, GestureLabel.FIST, play_y=0.1)) == (
++        ("PITCH_BEND", 16381, None),)  # Existing tau=0.12 smoothing is still active.
++
++
++def test_b2_play_to_play_is_continuous_and_unassigned_change_terminates():
++    controller = AirInstrumentController(profile=b2_profile(
++        ("FIST", {"type": "PLAY_AIR"}), ("VICTORY", {"type": "PLAY_AIR"}),
++    ))
++    update(controller, 0, GestureLabel.FIST, GestureEventType.ENTER)
++    assert commands(update(controller, 1, GestureLabel.VICTORY, GestureEventType.CHANGE,
++                           previous=GestureLabel.FIST)) == ()
++    stopped = update(controller, 2, GestureLabel.INDEX_UP, GestureEventType.CHANGE,
++                     previous=GestureLabel.VICTORY)
++    assert commands(stopped) == (("NOTE_OFF", 67, None), ("PITCH_BEND", 8192, None))
++
++
++def test_b2_none_does_not_play_or_switch_when_no_gate_is_active():
++    controller = AirInstrumentController(profile=b2_profile(("OPEN_PALM", {"type": "NONE"})))
++    result = update(controller, 0, event=GestureEventType.ENTER)
++    assert commands(result) == () and not result.state.is_playing
++    assert result.state.instrument is InstrumentId.PIANO
++
++
++def test_b2_custom_play_missing_hand_does_not_start_later_on_hold():
++    controller = AirInstrumentController(profile=b2_profile(("FIST", {"type": "PLAY_AIR"})))
++    assert commands(update(controller, 0, GestureLabel.FIST, GestureEventType.ENTER,
++                           play_y=None)) == ()
++    assert commands(update(controller, 1, GestureLabel.FIST)) == ()
++    update(controller, 2, GestureLabel.UNKNOWN, GestureEventType.EXIT)
++    assert commands(update(controller, 3, GestureLabel.FIST, GestureEventType.ENTER)) == (
++        ("NOTE_ON", 67, 100),)
++
++
++def test_b2_custom_play_loss_and_return_preserve_stabilized_release_semantics():
++    controller = AirInstrumentController(profile=b2_profile(("FIST", {"type": "PLAY_AIR"})))
++    stabilizer = GestureStabilizer()
++    seen = []
++    for timestamp, label, present in [
++        (0, GestureLabel.FIST, True), (0.12, GestureLabel.FIST, True),
++        (0.2, GestureLabel.UNKNOWN, False), (0.3, GestureLabel.FIST, True),
++        (0.4, GestureLabel.UNKNOWN, False), (0.59, GestureLabel.UNKNOWN, False),
++        (0.7, GestureLabel.FIST, True), (0.83, GestureLabel.FIST, True),
++    ]:
++        g = stabilizer.update(prediction(label), timestamp)
++        seen.append(controller.update(timestamp_s=timestamp,
++            hands=RoutedHands(hand(0.5) if present else None, None), gesture=g))
++    assert [r.state.active_note for r in seen] == [None, 67, 67, 67, 67, None, None, 67]
++    assert commands(seen[2]) == commands(seen[3]) == commands(seen[4]) == ()
++    assert commands(seen[5]) == (("NOTE_OFF", 67, None), ("PITCH_BEND", 8192, None))
++
++
++@pytest.mark.parametrize("hand_mode", [HandMode.ONE_HAND, HandMode.TWO_HAND])
++@pytest.mark.parametrize("roles", ["NORMAL", "SWAPPED"])
++def test_b2_profile_roles_and_expression_keep_existing_hand_router(hand_mode, roles):
++    from dataclasses import replace
++    from musicpower.config import HandRoles, HandSettings
++    from musicpower.music.hand_control import HandRoleRouter
++    p = b2_profile(("FIST", {"type": "PLAY_AIR"}))
++    p = replace(p, hands=HandSettings(hand_mode, HandRoles(roles)))
++    controller = AirInstrumentController(profile=p)
++    routed = HandRoleRouter().route((hand(0.1, "Right"), hand(0.9, "Left")),
++                                    hand_mode, HandRoles(roles))
++    result = controller.update(timestamp_s=0, hands=routed,
++                               gesture=gesture(0, GestureLabel.FIST, GestureEventType.ENTER))
++    assert result.state.active_note == (84 if roles == "NORMAL" else 48)
++    assert result.state.hand_roles.value == roles
++    assert result.state.expression_value == (100 if hand_mode is HandMode.ONE_HAND
++                                              else 0 if roles == "NORMAL" else 127)
++
++
++def test_b2_repeated_bootstrap_and_terminal_cleanup_keep_old_lifecycle():
++    p = b2_profile(("FIST", {"type": "PLAY_AIR"}))
++    controller = AirInstrumentController(profile=p)
++    assert controller.bootstrap() == controller.bootstrap()
++    update(controller, 0, GestureLabel.FIST, GestureEventType.ENTER)
++    with pytest.raises(RuntimeError):
++        controller.bootstrap()
++    stopped = controller.shutdown()
++    assert commands(stopped) == (("NOTE_OFF", 67, None), ("ALL_NOTES_OFF", None, None),
++                                  ("PITCH_BEND", 8192, None))
++    assert commands(controller.shutdown()) == ()
++    with pytest.raises(RuntimeError):
++        update(controller, 1, GestureLabel.FIST)
++    assert not AirInstrumentController(profile=p).bootstrap().state.is_playing
++
++
++def test_b2_invalid_profile_or_conflicting_config_rejected_before_runtime():
++    from musicpower.config import ProfileValidationError, default_air_profile, profile_to_dict
++    with pytest.raises(ProfileValidationError):
++        AirInstrumentController(profile=profile_to_dict(default_air_profile()))
++    with pytest.raises(ValueError, match="config.*profile"):
++        AirInstrumentController(MusicControllerConfig(), profile=default_air_profile())
++    with pytest.raises(ProfileValidationError, match="unsupported"):
++        AirInstrumentController(profile=b2_profile(("FIST", {"type": "SET_PAN", "value": 64})))
++
++
++def b2_release_controller_class():
++    """Compile trusted immutable release source, never user/profile-supplied code."""
++    from pathlib import Path
++    source = subprocess.check_output([
++        "git", "-C", str(Path(__file__).resolve().parents[1]), "show",
++        "27e576db735df75f1ad7451704e0784cb7192562:src/musicpower/music/controller.py",
++    ], text=True, encoding="utf-8")
++    namespace = {"__name__": "musicpower.music._b2_verified_release", "__package__": "musicpower.music"}
++    exec(compile(source, "v1.0/controller.py", "exec"), namespace)
++    return namespace["AirInstrumentController"]
++
++
++@pytest.mark.parametrize("initial", list(InstrumentId))
++@pytest.mark.parametrize("mode", [HandMode.ONE_HAND, HandMode.TWO_HAND])
++@pytest.mark.parametrize("roles", ["NORMAL", "SWAPPED"])
++def test_b2_exact_command_and_state_trace_matches_verified_v10(initial, mode, roles):
++    from musicpower.config import HandRoles, default_air_profile, profile_to_dict, validate_profile
++    from musicpower.music.hand_control import HandRoleRouter
++    d = profile_to_dict(default_air_profile())
++    d["hands"] = {"mode": mode.value, "roles": roles}
++    d["air_instrument"].update(initial_instrument=initial.value)
++    del d["air_instrument"]["pitch_mode"]
++    p = validate_profile(d)
++    cfg = MusicControllerConfig(hand_mode=mode, hand_roles=HandRoles(roles), initial_instrument=initial)
++    old = b2_release_controller_class()(cfg)
++    new = AirInstrumentController(profile=p)
++    assert old.bootstrap() == new.bootstrap()
++    stabilizer, router = GestureStabilizer(), HandRoleRouter()
++    sequence = [
++        (0, "OPEN_PALM", 0.9, 0.1), (0, "OPEN_PALM", 0.9, 0.1),
++        (0.12, "OPEN_PALM", 0.9, 0.1), (1, "OPEN_PALM", 0.1, 0.9),
++        (1.1, "VICTORY", 0.5, 0.5), (1.15, "OPEN_PALM", 0.5, 0.5),
++        (1.2, "UNKNOWN", None, None), (1.3, "OPEN_PALM", 0.5, 0.5),
++        (2, "INDEX_UP", 0.5, 0.5), (2.13, "INDEX_UP", 0.5, 0.5),
++        (3, "OPEN_PALM", 0.5, 0.5), (3.13, "OPEN_PALM", 0.5, 0.5),
++        (4, "OPEN_PALM", 0.1, None), (4.18, "OPEN_PALM", 0.1, None),
++        (4.53, "OPEN_PALM", 0.1, None),
++        (5, "FIST", 0.5, 0.5), (5.13, "FIST", 0.5, 0.5),
++        (6, "VICTORY", 0.5, 0.5), (6.13, "VICTORY", 0.5, 0.5),
++        (7, "OPEN_PALM", 0.5, 0.5), (7.13, "OPEN_PALM", 0.5, 0.5),
++        (8, "UNKNOWN", None, None), (8.19, "UNKNOWN", None, None),
++        (9, "OPEN_PALM", 0.5, 0.5), (9.13, "OPEN_PALM", 0.5, 0.5),
++    ]
++    for timestamp, label, y_right, y_left in sequence:
++        hands = tuple(h for h in (
++            hand(y_right, "Right") if y_right is not None else None,
++            hand(y_left, "Left") if y_left is not None else None,
++        ) if h is not None)
++        routed = router.route(hands, mode, HandRoles(roles))
++        raw_label = GestureLabel(label) if routed.play is not None else GestureLabel.UNKNOWN
++        g = stabilizer.update(prediction(raw_label), timestamp)
++        assert old.update(timestamp_s=timestamp, hands=routed, gesture=g) == new.update(
++            timestamp_s=timestamp, hands=routed, gesture=g), (timestamp, label, initial, mode, roles)
++    assert old.shutdown() == new.shutdown()
++    assert old.shutdown() == new.shutdown()
++
++
++def test_b2_rapid_custom_transitions_never_leave_a_stale_or_overlapping_note():
++    controller = AirInstrumentController(profile=b2_profile(
++        ("FIST", {"type": "PLAY_AIR"}), ("VICTORY", {"type": "NONE"}),
++        ("INDEX_UP", {"type": "SET_INSTRUMENT", "instrument": "VIOLIN"}),
++        ("OPEN_PALM", {"type": "STOP_ALL"}),
++    ))
++    stabilizer = GestureStabilizer(GestureStabilizerConfig(activation_dwell_s=0, release_dwell_s=0))
++    active = set()
++    for i, label in enumerate((
++        GestureLabel.FIST, GestureLabel.FIST, GestureLabel.VICTORY,
++        GestureLabel.FIST, GestureLabel.INDEX_UP, GestureLabel.FIST,
++        GestureLabel.UNKNOWN, GestureLabel.FIST, GestureLabel.OPEN_PALM,
++    ) * 12):
++        timestamp = (i // 2) * 0.01  # Equal-time different observations are legal.
++        result = controller.update(timestamp_s=timestamp,
++            hands=RoutedHands(hand(0.1 if i % 2 else 0.9), None),
++            gesture=stabilizer.update(prediction(label), timestamp))
++        for cmd in result.commands:
++            if cmd.type is MusicCommandType.NOTE_ON:
++                assert not active
++                active.add(cmd.value)
++            elif cmd.type is MusicCommandType.NOTE_OFF:
++                assert cmd.value in active
++                active.remove(cmd.value)
++        assert active == ({result.state.active_note} if result.state.is_playing else set())
++        if label in (GestureLabel.VICTORY, GestureLabel.UNKNOWN, GestureLabel.OPEN_PALM):
++            assert not active
++    assert not controller.shutdown().state.is_playing
++
++
++def test_b2_duplicate_event_does_not_repeat_next_or_retrigger_continuous_note():
++    controller = AirInstrumentController(profile=b2_profile(
++        ("FIST", {"type": "PLAY_AIR"}), ("OPEN_PALM", {"type": "NEXT_INSTRUMENT"}),
++    ))
++    obs = gesture(0, GestureLabel.OPEN_PALM, GestureEventType.ENTER)
++    first = controller.update(timestamp_s=0, hands=RoutedHands(hand(0.5), None), gesture=obs)
++    again = controller.update(timestamp_s=1, hands=RoutedHands(hand(0.5), None), gesture=obs)
++    assert first.state.instrument is again.state.instrument is InstrumentId.VIOLIN
++    assert commands(again) == ()
++    play_obs = gesture(2, GestureLabel.FIST, GestureEventType.CHANGE, GestureLabel.OPEN_PALM)
++    started = controller.update(timestamp_s=2, hands=RoutedHands(hand(0.5), None), gesture=play_obs)
++    assert commands(started) == (("PITCH_BEND", 8192, None), ("NOTE_ON", 66, 100))
++    held = controller.update(timestamp_s=3, hands=RoutedHands(hand(0.5), None), gesture=play_obs)
++    assert commands(held) == () and held.state.active_note == 66
++
++
++def test_b2_selecting_current_instrument_stops_note_and_restores_instrument_pitch_default():
++    controller = AirInstrumentController(profile=b2_profile(
++        ("FIST", {"type": "PLAY_AIR"}),
++        ("OPEN_PALM", {"type": "SET_INSTRUMENT", "instrument": "PIANO"}),
++        ("VICTORY", {"type": "TOGGLE_PITCH_MODE"}),
++    ))
++    update(controller, 0, GestureLabel.VICTORY, GestureEventType.ENTER)
++    update(controller, 1, GestureLabel.FIST, GestureEventType.CHANGE)
++    result = update(controller, 2, GestureLabel.OPEN_PALM, GestureEventType.CHANGE)
++    assert commands(result) == (("NOTE_OFF", 66, None), ("PITCH_BEND", 8192, None),
++                                ("PROGRAM_CHANGE", 0, None))
++    assert result.state.pitch_mode is PitchMode.SCALE and not result.state.is_playing
++
++
++def test_b2_import_both_orders_without_native_runtime_imports():
++    for first, second in (("musicpower.config", "musicpower.music.controller"),
++                          ("musicpower.music.actions", "musicpower.config")):
++        script = f'''
++import importlib, importlib.abc, sys
++class BlockRuntime(importlib.abc.MetaPathFinder):
++    def find_spec(self, fullname, path=None, target=None):
++        if fullname.split('.')[0] in {{'cv2', 'mediapipe', 'fluidsynth', 'PIL', 'PySide6'}}:
++            raise AssertionError('Runtime dependency imported: ' + fullname)
++sys.meta_path.insert(0, BlockRuntime())
++importlib.import_module({first!r})
++importlib.import_module({second!r})
++from musicpower.config import default_air_profile
++from musicpower.music.controller import AirInstrumentController
++assert not AirInstrumentController(profile=default_air_profile()).bootstrap().state.is_playing
++'''
++        result = subprocess.run([sys.executable, "-B", "-c", script], capture_output=True, text=True)
++        assert result.returncode == 0, result.stderr

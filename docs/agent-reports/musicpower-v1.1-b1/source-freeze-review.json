@@ -1,0 +1,7 @@
+{
+  "src/musicpower/config/__init__.py": "f5b4edaa0dfc00ae4e1a2ce364f229a59f317c835d95a8930bddfff8dc663ccd",
+  "src/musicpower/config/models.py": "4957f462838593e1987c7177bca9541a3b35b9447be36a8dd0d186340e1aeadd",
+  "src/musicpower/config/validation.py": "53e03e262b33c847af42c78c598ecffaa6baf967c2dc8873d2fc01bc6527919a",
+  "src/musicpower/config/profile.schema.json": "0c089940cf55a14d3744339f111d596ef3d218f1862d629f133cb2b2940f43ad",
+  "tests/test_profile_contracts.py": "2bcf15616aaf768e74debf8f9ae8856bb0bc55ef554315915f4becbf2fde5c56"
+}

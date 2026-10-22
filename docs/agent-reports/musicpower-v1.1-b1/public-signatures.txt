@@ -1,0 +1,31 @@
+# Public signatures frozen for B1 (Python 3.11)
+
+AirInstrumentSettings(initial_instrument: 'InstrumentId' = <InstrumentId.PIANO: 'PIANO'>, pitch_mode: 'PitchMode' = <PitchMode.SCALE: 'SCALE'>, mapping: "Literal['LEGACY_C_MAJOR_48_84']" = 'LEGACY_C_MAJOR_48_84', smoothing_tau_s: 'float' = 0.12, vertical_top: 'float' = 0.15, vertical_bottom: 'float' = 0.85, scale_hysteresis_fraction: 'float' = 0.15, expression_hold_s: 'float' = 0.18, expression_fade_s: 'float' = 0.35, one_hand_expression: 'int' = 100, note_velocity: 'int' = 100, stabilization: 'GestureStabilizerConfig' = <factory>) -> None
+AudioConfig(soundfont_path: 'str' = 'soundfonts/default.sf2', channel: 'int' = 0, bank: 'int' = 0, base_volume: 'int' = 100, expression_cc: 'int' = 11, pitch_bend_range: 'int' = 18) -> None
+Duration(unit: 'DurationUnit', value: 'int | float | None' = None) -> None
+GestureBinding(id: 'str', gesture: 'GestureLabel', action: 'GestureAction') -> None
+HandPositionControl(hand: 'ControlHand', axis: 'PositionAxis', input_min: 'float' = 0.0, input_max: 'float' = 1.0, inverted: 'bool' = False) -> None
+HandSettings(mode: 'HandMode' = <HandMode.TWO_HAND: 'TWO_HAND'>, roles: 'HandRoles' = <HandRoles.NORMAL: 'NORMAL'>) -> None
+NextInstrumentAction() -> None
+NoneAction() -> None
+PlayAirAction() -> None
+PlayNoteAction(note: 'int', instrument: 'InstrumentId', duration: 'Duration', velocity: 'int' = 100, expression: 'int' = 100, expression_source: 'ExpressionSource' = <ExpressionSource.FIXED: 'FIXED'>, pan: 'int | None' = None, reverb_send: 'int | None' = None, repeat: 'RepeatConfig' = <factory>) -> None
+ProfileConfig(metadata: 'ProfileMetadata', mode: 'ProfileMode', bindings: 'tuple[GestureBinding, ...]', schema_version: 'int' = 1, hands: 'HandSettings' = <factory>, air_instrument: 'AirInstrumentSettings' = <factory>, tempo: 'TempoConfig' = <factory>, audio: 'AudioConfig' = <factory>, midi_capabilities: 'tuple[MidiCapability, ...]' = (<MidiCapability.NOTE_ON: 'NOTE_ON'>, <MidiCapability.NOTE_OFF: 'NOTE_OFF'>, <MidiCapability.PROGRAM_CHANGE: 'PROGRAM_CHANGE'>, <MidiCapability.PITCH_BEND: 'PITCH_BEND'>, <MidiCapability.EXPRESSION_CC11: 'EXPRESSION_CC11'>, <MidiCapability.ALL_NOTES_OFF: 'ALL_NOTES_OFF'>)) -> None
+ProfileMetadata(id: 'str', name: 'str', description: 'str' = '') -> None
+RepeatConfig(enabled: 'bool' = False, interval: 'Duration | None' = None) -> None
+SetExpressionAction(value: 'int | None' = None, source: 'ExpressionSource' = <ExpressionSource.FIXED: 'FIXED'>, control: 'HandPositionControl | None' = None) -> None
+SetInstrumentAction(instrument: 'InstrumentId') -> None
+SetPanAction(value: 'int | None' = None, source: 'ExpressionSource' = <ExpressionSource.FIXED: 'FIXED'>, control: 'HandPositionControl | None' = None) -> None
+SetReverbSendAction(value: 'int | None' = None, source: 'ExpressionSource' = <ExpressionSource.FIXED: 'FIXED'>, control: 'HandPositionControl | None' = None) -> None
+SetTempoAction(bpm: 'float') -> None
+StopAllAction() -> None
+TempoConfig(enabled: 'bool' = False, bpm: 'float' = 120.0) -> None
+TogglePitchModeAction() -> None
+default_air_profile() -> 'ProfileConfig'
+load_profile_schema() -> 'dict'
+normalize_profile(document: 'dict') -> 'dict'
+parse_profile_json(text: 'str') -> 'm.ProfileConfig'
+profile_to_dict(profile: 'm.ProfileConfig') -> 'dict'
+validate_profile(document: 'dict') -> 'm.ProfileConfig'
+validate_runtime_profile(profile: 'm.ProfileConfig') -> 'm.ProfileConfig'
+validate_schema_document(document: 'dict') -> 'None'

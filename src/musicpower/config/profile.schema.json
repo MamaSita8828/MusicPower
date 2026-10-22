@@ -1,0 +1,864 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "AIR_INSTRUMENT",
+        "GESTURE_PAD"
+      ]
+    },
+    "hands": {
+      "$ref": "#/$defs/hands",
+      "default": {}
+    },
+    "air_instrument": {
+      "$ref": "#/$defs/air",
+      "default": {}
+    },
+    "tempo": {
+      "$ref": "#/$defs/tempo",
+      "default": {}
+    },
+    "audio": {
+      "$ref": "#/$defs/audio",
+      "default": {}
+    },
+    "midi_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "NOTE_ON",
+          "NOTE_OFF",
+          "PROGRAM_CHANGE",
+          "PITCH_BEND",
+          "EXPRESSION_CC11",
+          "ALL_NOTES_OFF",
+          "PAN_CC10",
+          "REVERB_CC91"
+        ]
+      },
+      "uniqueItems": true,
+      "maxItems": 8,
+      "default": [
+        "NOTE_ON",
+        "NOTE_OFF",
+        "PROGRAM_CHANGE",
+        "PITCH_BEND",
+        "EXPRESSION_CC11",
+        "ALL_NOTES_OFF"
+      ]
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/binding"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "metadata",
+    "mode",
+    "bindings"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:musicpower:profile:1",
+  "title": "MusicPower profile schema v1",
+  "description": "Structural validation only. Apply explicit normalization and semantic/runtime validation separately. Integer fields require integer JSON tokens in the Python contract. Defaults are annotations, not mutations.",
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000,
+          "default": ""
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "hands": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "ONE_HAND",
+            "TWO_HAND"
+          ],
+          "default": "TWO_HAND"
+        },
+        "roles": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "SWAPPED"
+          ],
+          "default": "NORMAL"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "stabilization": {
+      "type": "object",
+      "properties": {
+        "activation_dwell_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.12
+        },
+        "release_dwell_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.18
+        },
+        "min_known_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.5
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "air": {
+      "type": "object",
+      "properties": {
+        "initial_instrument": {
+          "type": "string",
+          "enum": [
+            "PIANO",
+            "VIOLIN",
+            "ACOUSTIC_GUITAR",
+            "FLUTE",
+            "CELLO"
+          ],
+          "default": "PIANO"
+        },
+        "pitch_mode": {
+          "type": "string",
+          "enum": [
+            "SCALE",
+            "CONTINUOUS"
+          ],
+          "default": "SCALE"
+        },
+        "mapping": {
+          "const": "LEGACY_C_MAJOR_48_84",
+          "default": "LEGACY_C_MAJOR_48_84",
+          "description": "Existing C major 48..84; continuous anchor 66, bend +/-18 semitones; instrument defaults/cycle use INSTRUMENT_PROFILES."
+        },
+        "smoothing_tau_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.12
+        },
+        "vertical_top": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.15
+        },
+        "vertical_bottom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.85
+        },
+        "scale_hysteresis_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.15
+        },
+        "expression_hold_s": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.18
+        },
+        "expression_fade_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.35
+        },
+        "one_hand_expression": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127,
+          "default": 100
+        },
+        "note_velocity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 127,
+          "default": 100
+        },
+        "stabilization": {
+          "$ref": "#/$defs/stabilization",
+          "default": {}
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "tempo": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "bpm": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 300,
+          "default": 120.0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "soundfont_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "\\S",
+          "default": "soundfonts/default.sf2"
+        },
+        "channel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "default": 0
+        },
+        "bank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16383,
+          "default": 0
+        },
+        "base_volume": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127,
+          "default": 100
+        },
+        "expression_cc": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 127,
+          "default": 11
+        },
+        "pitch_bend_range": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 72,
+          "default": 18
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "duration": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "const": "MS"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "unit",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "const": "BEATS"
+            },
+            "value": {
+              "type": "number",
+              "maximum": 64,
+              "exclusiveMinimum": 0
+            }
+          },
+          "required": [
+            "unit",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "const": "GATE"
+            }
+          },
+          "required": [
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "repeat": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "interval": {
+          "$ref": "#/$defs/duration"
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          },
+          "then": {
+            "required": [
+              "interval"
+            ],
+            "properties": {
+              "interval": {
+                "not": {
+                  "properties": {
+                    "unit": {
+                      "const": "GATE"
+                    }
+                  },
+                  "required": [
+                    "unit"
+                  ]
+                }
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "interval"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "control": {
+      "type": "object",
+      "properties": {
+        "hand": {
+          "type": "string",
+          "enum": [
+            "PLAY",
+            "EXPRESSION"
+          ]
+        },
+        "axis": {
+          "type": "string",
+          "enum": [
+            "X",
+            "Y"
+          ]
+        },
+        "input_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.0
+        },
+        "input_max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0
+        },
+        "inverted": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "hand",
+        "axis"
+      ],
+      "additionalProperties": false
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "PLAY_AIR"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "STOP_ALL"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "NEXT_INSTRUMENT"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "TOGGLE_PITCH_MODE"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "NONE"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "SET_INSTRUMENT"
+            },
+            "instrument": {
+              "type": "string",
+              "enum": [
+                "PIANO",
+                "VIOLIN",
+                "ACOUSTIC_GUITAR",
+                "FLUTE",
+                "CELLO"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "instrument"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "SET_TEMPO"
+            },
+            "bpm": {
+              "type": "number",
+              "minimum": 20,
+              "maximum": 300
+            }
+          },
+          "required": [
+            "type",
+            "bpm"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "PLAY_NOTE"
+            },
+            "note": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "instrument": {
+              "type": "string",
+              "enum": [
+                "PIANO",
+                "VIOLIN",
+                "ACOUSTIC_GUITAR",
+                "FLUTE",
+                "CELLO"
+              ]
+            },
+            "velocity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 127,
+              "default": 100
+            },
+            "expression": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127,
+              "default": 100
+            },
+            "expression_source": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "HAND"
+              ],
+              "default": "FIXED"
+            },
+            "duration": {
+              "$ref": "#/$defs/duration"
+            },
+            "pan": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "reverb_send": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "repeat": {
+              "$ref": "#/$defs/repeat",
+              "default": {
+                "enabled": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "note",
+            "instrument",
+            "duration"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "duration": {
+                    "properties": {
+                      "unit": {
+                        "const": "GATE"
+                      }
+                    },
+                    "required": [
+                      "unit"
+                    ]
+                  }
+                },
+                "required": [
+                  "duration"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "repeat": {
+                    "properties": {
+                      "enabled": {
+                        "const": false,
+                        "description": "repeat cannot be enabled with GATE"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "SET_EXPRESSION"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "HAND"
+              ],
+              "default": "FIXED"
+            },
+            "control": {
+              "$ref": "#/$defs/control"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "source": {
+                    "const": "HAND"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              },
+              "then": {
+                "required": [
+                  "control"
+                ],
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "required": [
+                    "control"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "SET_PAN"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "HAND"
+              ],
+              "default": "FIXED"
+            },
+            "control": {
+              "$ref": "#/$defs/control"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "source": {
+                    "const": "HAND"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              },
+              "then": {
+                "required": [
+                  "control"
+                ],
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "required": [
+                    "control"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "SET_REVERB_SEND"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 127
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "FIXED",
+                "HAND"
+              ],
+              "default": "FIXED"
+            },
+            "control": {
+              "$ref": "#/$defs/control"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "source": {
+                    "const": "HAND"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              },
+              "then": {
+                "required": [
+                  "control"
+                ],
+                "not": {
+                  "required": [
+                    "value"
+                  ]
+                }
+              },
+              "else": {
+                "required": [
+                  "value"
+                ],
+                "not": {
+                  "required": [
+                    "control"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        },
+        "gesture": {
+          "type": "string",
+          "enum": [
+            "OPEN_PALM",
+            "FIST",
+            "VICTORY",
+            "INDEX_UP"
+          ]
+        },
+        "action": {
+          "$ref": "#/$defs/action"
+        }
+      },
+      "required": [
+        "id",
+        "gesture",
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

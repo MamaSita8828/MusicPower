@@ -1,0 +1,19 @@
+{
+  "RESULT": "PASS",
+  "stage": "C1_GUI_AND_PROFILES",
+  "base_sha": "27e576db735df75f1ad7451704e0784cb7192562",
+  "branch": "codex/musicpower-v1.1-b1",
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "b1_manifest_sha256": "2a9e226376f5e31d8889e2d70f5dbdefd76d08d5b89c9c5dad7632b84267fe30",
+  "b2_manifest_sha256": "efb589966ffbb3109713bdef38d0b44e09a605f5b13e705b62827fbede34d0da",
+  "b3_manifest_sha256": "25fe25dbd1e573906ea19d8dd8fdfcf54e24ef54ea0131435fc605bc0bc46313",
+  "excludes_itself": true,
+  "sha256": {
+    "src/musicpower/gui/main_window.py": "c0a01601f522cad3abe5325376b47198e9b47c744cfac0149c006c6aeac583a3",
+    "src/musicpower/gui/profiles.py": "c4fa3cc0d52b08fbc8b5dc06ef827edf4724c1282604fabccf4d3fa54f9d2b86",
+    "tests/test_gui_profiles.py": "f2ae956f4002af7badef6bb12bc84d9134b46d7a43f3847053926ebf91fe16ca",
+    "docs/agent-reports/musicpower-v1.1-c1/full-regression.txt": "104e0a53c2cb9d24914f00fdd8ea53557aad7280f526d79121a39f1b9395729b",
+    "docs/agent-reports/musicpower-v1.1-c1/postflight.json": "538c1dfb41addbfd75558eee612a062f60a33b8f33eaef785e1f678ceffc68be",
+    "docs/agent-reports/musicpower-v1.1-c1/HANDOFF.md": "5b141dd48ec5e392bd0e0ec494aa657e517798812b3f3a7517dee9b3904bfdec"
+  }
+}

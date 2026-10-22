@@ -1,0 +1,371 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                          [100%]
+================================== FAILURES ===================================
+__________ test_b2_air_gate_rejects_contract_only_controls[action0] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__________ test_b2_air_gate_rejects_contract_only_controls[action1] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__________ test_b2_air_gate_rejects_contract_only_controls[action2] ___________
+tests\test_action_mapping.py:182: in test_b2_air_gate_rejects_contract_only_controls
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_b2_gate_does_not_activate_unapplied_settings[tempo-value0] _______
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_______ test_b2_gate_does_not_activate_unapplied_settings[audio-value1] _______
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+_ test_b2_gate_does_not_activate_unapplied_settings[midi_capabilities-value2] _
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value3] ___
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+__ test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value4] ___
+tests\test_action_mapping.py:195: in test_b2_gate_does_not_activate_unapplied_settings
+    module = actions_module()
+             ^^^^^^^^^^^^^^^^
+tests\test_action_mapping.py:20: in actions_module
+    return importlib.import_module("musicpower.music.actions")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.music.actions'
+____ test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[OPEN_PALM] ____
+tests\test_music_controller.py:430: in test_b2_custom_play_gate_tracks_pitch_and_releases_on_none
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+______ test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[FIST] _______
+tests\test_music_controller.py:430: in test_b2_custom_play_gate_tracks_pitch_and_releases_on_none
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_____ test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[VICTORY] _____
+tests\test_music_controller.py:430: in test_b2_custom_play_gate_tracks_pitch_and_releases_on_none
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+____ test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[INDEX_UP] _____
+tests\test_music_controller.py:430: in test_b2_custom_play_gate_tracks_pitch_and_releases_on_none
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_custom_stop_binding_has_no_accidental_instrument_switch[OPEN_PALM] __
+tests\test_music_controller.py:447: in test_b2_custom_stop_binding_has_no_accidental_instrument_switch
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+____ test_b2_custom_stop_binding_has_no_accidental_instrument_switch[FIST] ____
+tests\test_music_controller.py:447: in test_b2_custom_stop_binding_has_no_accidental_instrument_switch
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+__ test_b2_custom_stop_binding_has_no_accidental_instrument_switch[VICTORY] ___
+tests\test_music_controller.py:447: in test_b2_custom_stop_binding_has_no_accidental_instrument_switch
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+__ test_b2_custom_stop_binding_has_no_accidental_instrument_switch[INDEX_UP] __
+tests\test_music_controller.py:447: in test_b2_custom_stop_binding_has_no_accidental_instrument_switch
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+______ test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity ______
+tests\test_music_controller.py:459: in test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_____ test_b2_play_to_play_is_continuous_and_unassigned_change_terminates _____
+tests\test_music_controller.py:484: in test_b2_play_to_play_is_continuous_and_unassigned_change_terminates
+    controller = AirInstrumentController(profile=b2_profile(
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_________ test_b2_none_does_not_play_or_switch_when_no_gate_is_active _________
+tests\test_music_controller.py:496: in test_b2_none_does_not_play_or_switch_when_no_gate_is_active
+    controller = AirInstrumentController(profile=b2_profile(("OPEN_PALM", {"type": "NONE"})))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+________ test_b2_custom_play_missing_hand_does_not_start_later_on_hold ________
+tests\test_music_controller.py:503: in test_b2_custom_play_missing_hand_does_not_start_later_on_hold
+    controller = AirInstrumentController(profile=b2_profile(("FIST", {"type": "PLAY_AIR"})))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+__ test_b2_custom_play_loss_and_return_preserve_stabilized_release_semantics __
+tests\test_music_controller.py:513: in test_b2_custom_play_loss_and_return_preserve_stabilized_release_semantics
+    controller = AirInstrumentController(profile=b2_profile(("FIST", {"type": "PLAY_AIR"})))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_profile_roles_and_expression_keep_existing_hand_router[NORMAL-ONE_HAND] _
+tests\test_music_controller.py:538: in test_b2_profile_roles_and_expression_keep_existing_hand_router
+    controller = AirInstrumentController(profile=p)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_profile_roles_and_expression_keep_existing_hand_router[NORMAL-TWO_HAND] _
+tests\test_music_controller.py:538: in test_b2_profile_roles_and_expression_keep_existing_hand_router
+    controller = AirInstrumentController(profile=p)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_profile_roles_and_expression_keep_existing_hand_router[SWAPPED-ONE_HAND] _
+tests\test_music_controller.py:538: in test_b2_profile_roles_and_expression_keep_existing_hand_router
+    controller = AirInstrumentController(profile=p)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_profile_roles_and_expression_keep_existing_hand_router[SWAPPED-TWO_HAND] _
+tests\test_music_controller.py:538: in test_b2_profile_roles_and_expression_keep_existing_hand_router
+    controller = AirInstrumentController(profile=p)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_____ test_b2_repeated_bootstrap_and_terminal_cleanup_keep_old_lifecycle ______
+tests\test_music_controller.py:551: in test_b2_repeated_bootstrap_and_terminal_cleanup_keep_old_lifecycle
+    controller = AirInstrumentController(profile=p)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+____ test_b2_invalid_profile_or_conflicting_config_rejected_before_runtime ____
+tests\test_music_controller.py:568: in test_b2_invalid_profile_or_conflicting_config_rejected_before_runtime
+    AirInstrumentController(profile=profile_to_dict(default_air_profile()))
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-PIANO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-VIOLIN] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-ACOUSTIC_GUITAR] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-FLUTE] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-CELLO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-PIANO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-VIOLIN] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-ACOUSTIC_GUITAR] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-FLUTE] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-CELLO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-PIANO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-VIOLIN] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-ACOUSTIC_GUITAR] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-FLUTE] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-CELLO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-PIANO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-VIOLIN] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-ACOUSTIC_GUITAR] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-FLUTE] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+_ test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-CELLO] _
+tests\test_music_controller.py:600: in test_b2_exact_command_and_state_trace_matches_verified_v10
+    new = AirInstrumentController(profile=p)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: AirInstrumentController.__init__() got an unexpected keyword argument 'profile'
+=========================== short test summary info ===========================
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action0]
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action1]
+FAILED tests/test_action_mapping.py::test_b2_air_gate_rejects_contract_only_controls[action2]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[tempo-value0]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[audio-value1]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[midi_capabilities-value2]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value3]
+FAILED tests/test_action_mapping.py::test_b2_gate_does_not_activate_unapplied_settings[air_instrument-value4]
+FAILED tests/test_music_controller.py::test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[OPEN_PALM]
+FAILED tests/test_music_controller.py::test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[FIST]
+FAILED tests/test_music_controller.py::test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[VICTORY]
+FAILED tests/test_music_controller.py::test_b2_custom_play_gate_tracks_pitch_and_releases_on_none[INDEX_UP]
+FAILED tests/test_music_controller.py::test_b2_custom_stop_binding_has_no_accidental_instrument_switch[OPEN_PALM]
+FAILED tests/test_music_controller.py::test_b2_custom_stop_binding_has_no_accidental_instrument_switch[FIST]
+FAILED tests/test_music_controller.py::test_b2_custom_stop_binding_has_no_accidental_instrument_switch[VICTORY]
+FAILED tests/test_music_controller.py::test_b2_custom_stop_binding_has_no_accidental_instrument_switch[INDEX_UP]
+FAILED tests/test_music_controller.py::test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity
+FAILED tests/test_music_controller.py::test_b2_play_to_play_is_continuous_and_unassigned_change_terminates
+FAILED tests/test_music_controller.py::test_b2_none_does_not_play_or_switch_when_no_gate_is_active
+FAILED tests/test_music_controller.py::test_b2_custom_play_missing_hand_does_not_start_later_on_hold
+FAILED tests/test_music_controller.py::test_b2_custom_play_loss_and_return_preserve_stabilized_release_semantics
+FAILED tests/test_music_controller.py::test_b2_profile_roles_and_expression_keep_existing_hand_router[NORMAL-ONE_HAND]
+FAILED tests/test_music_controller.py::test_b2_profile_roles_and_expression_keep_existing_hand_router[NORMAL-TWO_HAND]
+FAILED tests/test_music_controller.py::test_b2_profile_roles_and_expression_keep_existing_hand_router[SWAPPED-ONE_HAND]
+FAILED tests/test_music_controller.py::test_b2_profile_roles_and_expression_keep_existing_hand_router[SWAPPED-TWO_HAND]
+FAILED tests/test_music_controller.py::test_b2_repeated_bootstrap_and_terminal_cleanup_keep_old_lifecycle
+FAILED tests/test_music_controller.py::test_b2_invalid_profile_or_conflicting_config_rejected_before_runtime
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-PIANO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-VIOLIN]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-ACOUSTIC_GUITAR]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-FLUTE]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-ONE_HAND-CELLO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-PIANO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-VIOLIN]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-ACOUSTIC_GUITAR]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-FLUTE]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[NORMAL-TWO_HAND-CELLO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-PIANO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-VIOLIN]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-ACOUSTIC_GUITAR]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-FLUTE]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-ONE_HAND-CELLO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-PIANO]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-VIOLIN]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-ACOUSTIC_GUITAR]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-FLUTE]
+FAILED tests/test_music_controller.py::test_b2_exact_command_and_state_trace_matches_verified_v10[SWAPPED-TWO_HAND-CELLO]
+47 failed, 95 deselected in 1.72s

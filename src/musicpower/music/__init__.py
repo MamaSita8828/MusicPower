@@ -22,4 +22,16 @@ __all__ = (
     "BEND_RANGE_SEMITONES", "C_MAJOR_NOTES", "HIGH_NOTE", "LOW_NOTE", "PITCH_BEND_CENTER",
     "continuous_target_pitch", "display_pitch", "midi_note_name", "pitch_bend_value",
     "scale_note", "scale_note_with_hysteresis",
+    "GesturePadController", "GesturePadState", "PadVoiceState", "NoteScheduler",
+    "validate_pad_profile", "PAD_CHANNEL_POOL", "AIR_INSTRUMENT_CHANNEL",
 )
+
+
+def __getattr__(name: str):
+    if name in (
+        "GesturePadController", "GesturePadState", "PadVoiceState", "NoteScheduler",
+        "validate_pad_profile", "PAD_CHANNEL_POOL", "AIR_INSTRUMENT_CHANNEL",
+    ):
+        from . import pad
+        return getattr(pad, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

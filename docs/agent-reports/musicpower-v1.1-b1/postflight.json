@@ -1,0 +1,144 @@
+{
+  "release_HEAD": {
+    "exit_code": 0,
+    "output": "27e576db735df75f1ad7451704e0784cb7192562",
+    "stderr": ""
+  },
+  "release_branch": {
+    "exit_code": 0,
+    "output": "main",
+    "stderr": ""
+  },
+  "release_tag_target": {
+    "exit_code": 0,
+    "output": "27e576db735df75f1ad7451704e0784cb7192562",
+    "stderr": ""
+  },
+  "release_tracked_status": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "release_staged": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "release_unmerged": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "release_tracked_byte_drift": [],
+  "release_untracked_byte_drift": [],
+  "release_untracked_set_drift": false,
+  "release_model_soundfont_drift": [],
+  "candidate_HEAD": {
+    "exit_code": 0,
+    "output": "27e576db735df75f1ad7451704e0784cb7192562",
+    "stderr": ""
+  },
+  "candidate_branch": {
+    "exit_code": 0,
+    "output": "codex/musicpower-v1.1-b1",
+    "stderr": ""
+  },
+  "candidate_original_tracked_byte_drift": [
+    "README.md",
+    "docs/2026-10-02-musicpower-roadmap-v1.0.md",
+    "docs/2026-10-03-musicpower-gesture-ml-v0.3-design.md",
+    "docs/2026-10-03-musicpower-gesture-ml-v0.3-implementation.md",
+    "docs/2026-10-04-musicpower-music-engine-v0.4-design.md",
+    "docs/2026-10-04-musicpower-music-engine-v0.4-implementation.md",
+    "docs/2026-10-06-musicpower-final-ui-v0.5-design.md",
+    "docs/2026-10-06-musicpower-final-ui-v0.5-implementation.md",
+    "docs/2026-10-06-musicpower-reconciliation-design.md",
+    "docs/agent-reports/agent-a-task1-correction1.md",
+    "docs/agent-reports/agent-a-vision-core-task1.md",
+    "docs/agent-reports/agent-g-git-bootstrap.md",
+    "docs/agent-reports/gesture-engine-v0.2-acceptance.md",
+    "docs/agent-reports/musicpower-cr-r3-01.md",
+    "docs/agent-reports/musicpower-reconciliation-acceptance.md",
+    "docs/agent-reports/musicpower-v1.0-release.md",
+    "docs/agent-reports/vision-core-v0.1-acceptance.md",
+    "docs/reconciliation/2026-10-06-r3-methodology.md",
+    "docs/reconciliation/2026-10-06-r3-tomorrow-v03-protocol.md",
+    "docs/reconciliation/2026-10-06-r4-latency-measurement-plan.md",
+    "docs/reconciliation/2026-10-06-r4-performance-latency.md",
+    "docs/reconciliation/2026-10-06-r4-performance-measurement-plan.md",
+    "pyproject.toml",
+    "src/musicpower/__init__.py",
+    "src/musicpower/vision/__init__.py",
+    "src/musicpower/vision/models.py",
+    "src/musicpower/vision/topology.py",
+    "tests/test_models.py"
+  ],
+  "candidate_tracked_status": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "candidate_staged": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "candidate_unmerged": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "candidate_commits_since_baseline": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "candidate_diff_check": {
+    "exit_code": 0,
+    "output": "",
+    "stderr": ""
+  },
+  "new_product_whitespace_errors": [],
+  "source_drift_since_review_freeze": [],
+  "unexpected_new_paths": [],
+  "candidate_status": {
+    "exit_code": 0,
+    "output": "?? docs/agent-reports/musicpower-v1.1-b1/HANDOFF.md\n?? docs/agent-reports/musicpower-v1.1-b1/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-tests.txt\n?? docs/agent-reports/musicpower-v1.1-b1/default-air.json\n?? docs/agent-reports/musicpower-v1.1-b1/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b1/future-controls-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/gesture-pad-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b1/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b1/tests-first-implementation.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-initial.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red.txt\n?? src/musicpower/config/__init__.py\n?? src/musicpower/config/models.py\n?? src/musicpower/config/profile.schema.json\n?? src/musicpower/config/validation.py\n?? tests/test_profile_contracts.py",
+    "stderr": ""
+  },
+  "RESULT": "PASS",
+  "failures": [],
+  "candidate_checkout_eol_only_differences": [
+    "README.md",
+    "docs/2026-10-02-musicpower-roadmap-v1.0.md",
+    "docs/2026-10-03-musicpower-gesture-ml-v0.3-design.md",
+    "docs/2026-10-03-musicpower-gesture-ml-v0.3-implementation.md",
+    "docs/2026-10-04-musicpower-music-engine-v0.4-design.md",
+    "docs/2026-10-04-musicpower-music-engine-v0.4-implementation.md",
+    "docs/2026-10-06-musicpower-final-ui-v0.5-design.md",
+    "docs/2026-10-06-musicpower-final-ui-v0.5-implementation.md",
+    "docs/2026-10-06-musicpower-reconciliation-design.md",
+    "docs/agent-reports/agent-a-task1-correction1.md",
+    "docs/agent-reports/agent-a-vision-core-task1.md",
+    "docs/agent-reports/agent-g-git-bootstrap.md",
+    "docs/agent-reports/gesture-engine-v0.2-acceptance.md",
+    "docs/agent-reports/musicpower-cr-r3-01.md",
+    "docs/agent-reports/musicpower-reconciliation-acceptance.md",
+    "docs/agent-reports/musicpower-v1.0-release.md",
+    "docs/agent-reports/vision-core-v0.1-acceptance.md",
+    "docs/reconciliation/2026-10-06-r3-methodology.md",
+    "docs/reconciliation/2026-10-06-r3-tomorrow-v03-protocol.md",
+    "docs/reconciliation/2026-10-06-r4-latency-measurement-plan.md",
+    "docs/reconciliation/2026-10-06-r4-performance-latency.md",
+    "docs/reconciliation/2026-10-06-r4-performance-measurement-plan.md",
+    "pyproject.toml",
+    "src/musicpower/__init__.py",
+    "src/musicpower/vision/__init__.py",
+    "src/musicpower/vision/models.py",
+    "src/musicpower/vision/topology.py",
+    "tests/test_models.py"
+  ],
+  "candidate_original_tracked_content_drift": [],
+  "checkout_eol_reason": "Managed Git checkout with existing core.autocrlf=true; no original tracked Git content changes; 28 LF/CRLF-only byte differences, explicitly retained.",
+  "candidate_status_final": "?? docs/agent-reports/musicpower-v1.1-b1/HANDOFF.md\n?? docs/agent-reports/musicpower-v1.1-b1/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-tests.txt\n?? docs/agent-reports/musicpower-v1.1-b1/default-air.json\n?? docs/agent-reports/musicpower-v1.1-b1/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b1/future-controls-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/gesture-pad-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/independent-review.txt\n?? docs/agent-reports/musicpower-v1.1-b1/postflight.json\n?? docs/agent-reports/musicpower-v1.1-b1/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b1/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b1/tests-first-implementation.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-initial.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red.txt\n?? src/musicpower/config/__init__.py\n?? src/musicpower/config/models.py\n?? src/musicpower/config/profile.schema.json\n?? src/musicpower/config/validation.py\n?? tests/test_profile_contracts.py\n"
+}

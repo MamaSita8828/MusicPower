@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "id": "legacy-air-v1",
+    "name": "MusicPower v1.0 Air Instrument",
+    "description": ""
+  },
+  "mode": "AIR_INSTRUMENT",
+  "bindings": [
+    {
+      "id": "play",
+      "gesture": "OPEN_PALM",
+      "action": {
+        "type": "PLAY_AIR"
+      }
+    },
+    {
+      "id": "stop",
+      "gesture": "FIST",
+      "action": {
+        "type": "STOP_ALL"
+      }
+    },
+    {
+      "id": "next",
+      "gesture": "VICTORY",
+      "action": {
+        "type": "NEXT_INSTRUMENT"
+      }
+    },
+    {
+      "id": "pitch",
+      "gesture": "INDEX_UP",
+      "action": {
+        "type": "TOGGLE_PITCH_MODE"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "hands": {
+    "mode": "TWO_HAND",
+    "roles": "NORMAL"
+  },
+  "air_instrument": {
+    "initial_instrument": "PIANO",
+    "pitch_mode": "SCALE",
+    "mapping": "LEGACY_C_MAJOR_48_84",
+    "smoothing_tau_s": 0.12,
+    "vertical_top": 0.15,
+    "vertical_bottom": 0.85,
+    "scale_hysteresis_fraction": 0.15,
+    "expression_hold_s": 0.18,
+    "expression_fade_s": 0.35,
+    "one_hand_expression": 100,
+    "note_velocity": 100,
+    "stabilization": {
+      "activation_dwell_s": 0.12,
+      "release_dwell_s": 0.18,
+      "min_known_score": 0.5
+    }
+  },
+  "tempo": {
+    "enabled": false,
+    "bpm": 120.0
+  },
+  "audio": {
+    "soundfont_path": "soundfonts/default.sf2",
+    "channel": 0,
+    "bank": 0,
+    "base_volume": 100,
+    "expression_cc": 11,
+    "pitch_bend_range": 18
+  },
+  "midi_capabilities": [
+    "NOTE_ON",
+    "NOTE_OFF",
+    "PROGRAM_CHANGE",
+    "PITCH_BEND",
+    "EXPRESSION_CC11",
+    "ALL_NOTES_OFF"
+  ]
+}

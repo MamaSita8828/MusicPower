@@ -85,10 +85,12 @@ class MusicCommand:
     type: MusicCommandType
     value: int | None = None
     velocity: int | None = None
+    channel: int = 0
 
     def __post_init__(self) -> None:
         if not isinstance(self.type, MusicCommandType):
             raise ValueError("type must be MusicCommandType")
+        _integer_in_range(self.channel, 0, 15, "channel")
         if self.type is MusicCommandType.ALL_NOTES_OFF:
             if self.value is not None or self.velocity is not None:
                 raise ValueError("ALL_NOTES_OFF must have no payload")

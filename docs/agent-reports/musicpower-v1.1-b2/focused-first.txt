@@ -1,0 +1,15 @@
+........................................................................ [ 25%]
+.......................................F................................ [ 50%]
+........................................................................ [ 75%]
+......................................................................   [100%]
+================================== FAILURES ===================================
+______ test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity ______
+tests\test_music_controller.py:479: in test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity
+    assert commands(update(controller, 6, GestureLabel.FIST, play_y=0.1)) == (
+E   AssertionError: assert (('PITCH_BEND', 16381, None),) == (('PITCH_BEND', 16383, None),)
+E     
+E     At index 0 diff: ('PITCH_BEND', 16381, None) != ('PITCH_BEND', 16383, None)
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_music_controller.py::test_b2_next_set_toggle_and_hold_use_actions_not_gesture_identity
+1 failed, 285 passed in 3.42s

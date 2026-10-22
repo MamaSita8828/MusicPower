@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from enum import Enum
 from numbers import Integral
 from pathlib import Path
+import time
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -19,6 +21,8 @@ from musicpower.vision.two_hand_tracker import TwoHandTracker
 from .audio import FluidSynthAudioEngine, execute_music_commands
 from .controller import AirInstrumentController
 from .hand_control import HandRoleRouter
+if TYPE_CHECKING:
+    from musicpower.config.models import ProfileConfig
 from .models import (
     HandMode, HandRoles, InstrumentId, MusicControllerConfig, MusicState, RoutedHands,
 )
@@ -36,6 +40,7 @@ class MusicSessionConfig:
     hand_mode: HandMode = HandMode.TWO_HAND
     hand_roles: HandRoles = HandRoles.NORMAL
     initial_instrument: InstrumentId = InstrumentId.PIANO
+    profile: ProfileConfig | None = None
 
     def __post_init__(self) -> None:
         if (isinstance(self.camera_index, bool) or not isinstance(self.camera_index, Integral)
@@ -45,6 +50,10 @@ class MusicSessionConfig:
                            ("initial_instrument", InstrumentId)):
             if not isinstance(getattr(self, name), enum):
                 raise ValueError(f"{name} must be {enum.__name__}")
+        if self.profile is not None:
+            from musicpower.config.models import ProfileConfig
+            if type(self.profile) is not ProfileConfig:
+                raise ValueError("profile must be ProfileConfig or None")
         object.__setattr__(self, "model_path", Path(self.model_path))
         object.__setattr__(self, "soundfont_path", Path(self.soundfont_path))
 
@@ -63,7 +72,7 @@ class MusicSessionUpdate:
 
     frame_bgr: np.ndarray
     routed_hands: RoutedHands
-    state: MusicState
+    state: object
 
 
 def _require_file(path: Path, name: str, suffix: str) -> None:
@@ -89,7 +98,7 @@ class MusicSession:
         self._config = config
         self._lifecycle = SessionLifecycle.NEW
         self._audio = self._tracker = self._camera = self._controller = None
-        self._router = self._motion = self._stabilizer = None
+        self._router = self._motion = self._stabilizer = self._scheduler = None
         self._last_sequence = -1
 
     @property
@@ -121,10 +130,25 @@ class MusicSession:
             self._router = HandRoleRouter()
             self._motion = MotionEstimator()
             self._stabilizer = GestureStabilizer()
-            self._controller = AirInstrumentController(MusicControllerConfig(
-                hand_mode=config.hand_mode, hand_roles=config.hand_roles,
-                initial_instrument=config.initial_instrument,
-            ))
+            from musicpower.config import ProfileMode
+            if config.profile is not None and config.profile.mode is ProfileMode.GESTURE_PAD:
+                from .pad import GesturePadController, NoteScheduler
+                self._scheduler = NoteScheduler(
+                    on_commands=lambda cmds: execute_music_commands(self._audio, cmds) if self._audio else None,
+                    clock=time.monotonic,
+                    auto_start=True,
+                )
+                self._controller = GesturePadController(
+                    config.profile,
+                    scheduler=self._scheduler,
+                )
+            elif config.profile is not None:
+                self._controller = AirInstrumentController(profile=config.profile)
+            else:
+                self._controller = AirInstrumentController(MusicControllerConfig(
+                    hand_mode=config.hand_mode, hand_roles=config.hand_roles,
+                    initial_instrument=config.initial_instrument,
+                ))
             bootstrap = self._controller.bootstrap()
             execute_music_commands(self._audio, bootstrap.commands)
             try:
@@ -166,6 +190,16 @@ class MusicSession:
         execute_music_commands(self._audio, update.commands)
         return MusicSessionUpdate(frame.bgr.copy(), routed, update.state)
 
+    def service_pending(self) -> tuple[MusicCommand, ...]:
+        if self._lifecycle is not SessionLifecycle.RUNNING:
+            return ()
+        if self._controller is not None and hasattr(self._controller, "service_pending"):
+            cmds = self._controller.service_pending()
+            if cmds and self._audio is not None:
+                execute_music_commands(self._audio, cmds)
+            return tuple(cmds)
+        return ()
+
     def stop(self) -> None:
         if self._lifecycle in (SessionLifecycle.STOPPED, SessionLifecycle.STOPPING):
             return
@@ -191,7 +225,9 @@ class MusicSession:
                 if resource is not None:
                     attempt(name, resource.close)
         finally:
-            self._audio = self._tracker = self._camera = self._controller = None
+            if self._scheduler is not None:
+                attempt("scheduler.stop", self._scheduler.stop)
+            self._audio = self._tracker = self._camera = self._controller = self._scheduler = None
             self._router = self._motion = self._stabilizer = None
             self._lifecycle = SessionLifecycle.STOPPED
         if errors:

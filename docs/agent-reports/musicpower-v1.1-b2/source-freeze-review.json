@@ -1,0 +1,6 @@
+{
+  "src/musicpower/music/actions.py": "b75f9bd4c8691917709dbd03330551ea37378f23dd109eca32d5d88c717d7b6c",
+  "src/musicpower/music/controller.py": "e55817b2d61520f7fc697c5c9c42a3728844ae72602075d6bb7ee0ac18ecd2b3",
+  "tests/test_action_mapping.py": "15f1a65737f627a0b89966453bb4db7ae93a2b78714c658407cc003cae3af924",
+  "tests/test_music_controller.py": "b45ca2de97413e9631cda9c8caf5732cf607273a9738ac39468585eaa84f4bad"
+}

@@ -1,0 +1,49 @@
+{
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "branch": "codex/musicpower-v1.1-b1",
+  "HEAD": "27e576db735df75f1ad7451704e0784cb7192562",
+  "B1_frozen_input_drift": [],
+  "B2_source_drift_since_review_freeze": [],
+  "tracked_byte_drift_from_B1": [
+    "src/musicpower/music/controller.py",
+    "tests/test_music_controller.py"
+  ],
+  "unexpected_tracked_drift": [],
+  "unexpected_new_paths": [],
+  "legacy_controller_tests_changed_or_removed": [],
+  "legacy_controller_tests_original_prefix_preserved": true,
+  "release_branch": "main",
+  "release_HEAD": "27e576db735df75f1ad7451704e0784cb7192562",
+  "release_tag_target": "27e576db735df75f1ad7451704e0784cb7192562",
+  "release_tracked_byte_drift": [],
+  "release_untracked_byte_drift": [],
+  "release_asset_drift": [],
+  "release_untracked_set_preserved": true,
+  "release_tracked_status": "",
+  "candidate_staged": "",
+  "candidate_unmerged": "",
+  "commits_since_release": "",
+  "new_or_owned_source_whitespace_errors": [],
+  "candidate_status": "M src/musicpower/music/controller.py\n M tests/test_music_controller.py\n?? docs/agent-reports/musicpower-v1.1-b1/HANDOFF.md\n?? docs/agent-reports/musicpower-v1.1-b1/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-tests.txt\n?? docs/agent-reports/musicpower-v1.1-b1/candidate-tracked-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/default-air.json\n?? docs/agent-reports/musicpower-v1.1-b1/frozen-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b1/future-controls-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/gesture-pad-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/independent-review.txt\n?? docs/agent-reports/musicpower-v1.1-b1/postflight.json\n?? docs/agent-reports/musicpower-v1.1-b1/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b1/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b1/tests-first-implementation.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-initial.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b2/baseline-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b2/capture-traces.py\n?? docs/agent-reports/musicpower-v1.1-b2/focused-first.txt\n?? docs/agent-reports/musicpower-v1.1-b2/focused-green.txt\n?? docs/agent-reports/musicpower-v1.1-b2/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b2/legacy-command-traces.json\n?? docs/agent-reports/musicpower-v1.1-b2/mapper-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/preflight.json\n?? docs/agent-reports/musicpower-v1.1-b2/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b2/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b2/syntax-import-checks.txt\n?? docs/agent-reports/musicpower-v1.1-b2/tests-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/trace-comparison.txt\n?? docs/agent-reports/musicpower-v1.1-b2/tracked-source-diff.patch\n?? src/musicpower/config/__init__.py\n?? src/musicpower/config/models.py\n?? src/musicpower/config/profile.schema.json\n?? src/musicpower/config/validation.py\n?? src/musicpower/music/actions.py\n?? tests/test_action_mapping.py\n?? tests/test_profile_contracts.py",
+  "initial_checkout_EOL_differences": 28,
+  "initial_checkout_EOL_paths_verified_in_preflight": true,
+  "git_diff_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "RESULT": "PASS",
+  "failures": [],
+  "final_B1_integrity_recheck": "PASS",
+  "final_release_integrity_recheck": "PASS",
+  "final_B2_review_freeze_recheck": "PASS",
+  "verified_test_counts": {
+    "existing_B1_baseline": 2153,
+    "new_mapper": 54,
+    "new_controller": 43,
+    "new_B2_total": 97,
+    "focused_including_B1_and_legacy_controller": 290,
+    "full": 2250
+  },
+  "final_status_before_manifest": "M src/musicpower/music/controller.py\n M tests/test_music_controller.py\n?? docs/agent-reports/musicpower-v1.1-b1/HANDOFF.md\n?? docs/agent-reports/musicpower-v1.1-b1/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/baseline-tests.txt\n?? docs/agent-reports/musicpower-v1.1-b1/candidate-tracked-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/default-air.json\n?? docs/agent-reports/musicpower-v1.1-b1/frozen-manifest.json\n?? docs/agent-reports/musicpower-v1.1-b1/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b1/future-controls-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/gesture-pad-contract.json\n?? docs/agent-reports/musicpower-v1.1-b1/independent-review.txt\n?? docs/agent-reports/musicpower-v1.1-b1/postflight.json\n?? docs/agent-reports/musicpower-v1.1-b1/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b1/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b1/tests-first-implementation.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-green-initial.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red-boundaries.txt\n?? docs/agent-reports/musicpower-v1.1-b1/tests-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/HANDOFF.md\n?? docs/agent-reports/musicpower-v1.1-b2/PLAN.md\n?? docs/agent-reports/musicpower-v1.1-b2/baseline-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b2/capture-traces.py\n?? docs/agent-reports/musicpower-v1.1-b2/focused-collection.txt\n?? docs/agent-reports/musicpower-v1.1-b2/focused-first.txt\n?? docs/agent-reports/musicpower-v1.1-b2/focused-green.txt\n?? docs/agent-reports/musicpower-v1.1-b2/full-regression.txt\n?? docs/agent-reports/musicpower-v1.1-b2/independent-review.txt\n?? docs/agent-reports/musicpower-v1.1-b2/legacy-command-traces.json\n?? docs/agent-reports/musicpower-v1.1-b2/mapper-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/postflight.json\n?? docs/agent-reports/musicpower-v1.1-b2/preflight.json\n?? docs/agent-reports/musicpower-v1.1-b2/public-signatures.txt\n?? docs/agent-reports/musicpower-v1.1-b2/source-freeze-review.json\n?? docs/agent-reports/musicpower-v1.1-b2/syntax-import-checks.txt\n?? docs/agent-reports/musicpower-v1.1-b2/tests-red.txt\n?? docs/agent-reports/musicpower-v1.1-b2/trace-comparison.txt\n?? docs/agent-reports/musicpower-v1.1-b2/tracked-source-diff.patch\n?? src/musicpower/config/__init__.py\n?? src/musicpower/config/models.py\n?? src/musicpower/config/profile.schema.json\n?? src/musicpower/config/validation.py\n?? src/musicpower/music/actions.py\n?? tests/test_action_mapping.py\n?? tests/test_profile_contracts.py"
+}

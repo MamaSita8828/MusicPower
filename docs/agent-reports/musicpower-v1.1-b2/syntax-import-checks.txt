@@ -1,0 +1,9 @@
+syntax PASS src/musicpower/music/actions.py
+syntax PASS src/musicpower/music/controller.py
+syntax PASS tests/test_action_mapping.py
+syntax PASS tests/test_music_controller.py
+import PASS musicpower.config C:\Users\isari\.codex\worktrees\musicpower-v1-1-b1\MusicPower\src\musicpower\config\__init__.py
+import PASS musicpower.music.actions C:\Users\isari\.codex\worktrees\musicpower-v1-1-b1\MusicPower\src\musicpower\music\actions.py
+import PASS musicpower.music.controller C:\Users\isari\.codex\worktrees\musicpower-v1-1-b1\MusicPower\src\musicpower\music\controller.py
+import PASS musicpower.music.session C:\Users\isari\.codex\worktrees\musicpower-v1-1-b1\MusicPower\src\musicpower\music\session.py
+No camera, audio or GUI objects created.

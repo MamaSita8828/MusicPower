@@ -1,0 +1,31 @@
+{
+  "RESULT": "PASS",
+  "stage": "B3_GESTURE_PAD_AND_NOTE_SCHEDULER",
+  "base_sha": "27e576db735df75f1ad7451704e0784cb7192562",
+  "branch": "codex/musicpower-v1.1-b1",
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "amendment_result": "PASS",
+  "b1_manifest_sha256": "2a9e226376f5e31d8889e2d70f5dbdefd76d08d5b89c9c5dad7632b84267fe30",
+  "b2_manifest_sha256": "efb589966ffbb3109713bdef38d0b44e09a605f5b13e705b62827fbede34d0da",
+  "excludes_itself": true,
+  "sha256": {
+    "src/musicpower/music/actions.py": "1b7dd8f51746af31bfd531b2a6fd4ace3e727b7d5781b8782e6585f14b076021",
+    "src/musicpower/music/pad.py": "31eed5d260d49d61b45568bd57349f4837485fc6e0bbdc47b28b38fb0cf05634",
+    "src/musicpower/music/models.py": "770f6453e365c1f1621184f3ac4066f854912be4475eecc4a696e175db528e88",
+    "src/musicpower/music/audio.py": "1caf6fe40a704097383c62c507c13e90094dd4931644bb863c561e11c179905b",
+    "src/musicpower/music/session.py": "1be4d8fe7f8619dd1998aed8237e817abc2b382eb01c52553a3c40ae38634d8b",
+    "src/musicpower/music/controller.py": "e55817b2d61520f7fc697c5c9c42a3728844ae72602075d6bb7ee0ac18ecd2b3",
+    "src/musicpower/music/__init__.py": "7125b9191dc914917093e2b23edca6d789c1ec8081fb38750e7cf53978da0933",
+    "tests/test_gesture_pad.py": "124546a5d11ee5ade57bcfdbe2b6c3af40976bdce9bdf5b11c71df386c6be331",
+    "tests/test_action_mapping.py": "15f1a65737f627a0b89966453bb4db7ae93a2b78714c658407cc003cae3af924",
+    "tests/test_music_controller.py": "b45ca2de97413e9631cda9c8caf5732cf607273a9738ac39468585eaa84f4bad",
+    "tests/test_profile_contracts.py": "2bcf15616aaf768e74debf8f9ae8856bb0bc55ef554315915f4becbf2fde5c56",
+    "tests/test_music_audio.py": "64f097b5e3a1ea16874ae8e5de5ad662d7747c0788ef78fbc81b37eefe592b6f",
+    "tests/test_music_session.py": "1ad0e079ce6ed47c3f6ca57a8bd9419f082b5dc770bf0d16949b48efea16e1ad",
+    "tests/test_music_models.py": "18ab46090b180996ee374eba5ffa81a5ed6b3c24b5fa3ac6d325bbb1a8510d65",
+    "docs/agent-reports/musicpower-v1.1-b3/full-regression.txt": "761dc8305f58db50853905e9a17486ec8aa3712878741a43a5f5e64ad3340333",
+    "docs/agent-reports/musicpower-v1.1-b3/baseline-regression.txt": "5230584b3633e704a1cdc3112cc8aeb887d080245701bfc4762bfb7e31cf96c5",
+    "docs/agent-reports/musicpower-v1.1-b3/CONTRACT_AMENDMENT.md": "76b3031a291ddcb59ec28635374a1683fb0e9f2b90ab4d1c8cb38857c9c959b6",
+    "docs/agent-reports/musicpower-v1.1-b3/HANDOFF.md": "718473d9218d703b47799eeaffdc4ad36a7f60ab9247ea2e1298694d09eaa79d"
+  }
+}

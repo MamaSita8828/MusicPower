@@ -1,0 +1,5 @@
+Working directory: C:/Users/isari/Cursor/MusicPower
+Command: .venv/Scripts/python.exe -B -m pytest -q -p no:cacheprovider
+Exit code: 0
+Observed terminal summary: 2009 passed in 34.02s
+This records the observed command/result; the original progress output was streamed in the chat.

@@ -1,9 +1,15 @@
 """Observation-driven monophonic decisions, independent of audio execution."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 import math
+from typing import TYPE_CHECKING
 
-from musicpower.gesture.models import GestureEventType, GestureLabel, GestureUpdate
+from musicpower.gesture.models import GestureUpdate
+
+if TYPE_CHECKING:
+    from musicpower.config import ProfileConfig
 
 from .hand_control import TimeSmoother, global_palm_y, vertical_position
 from .models import (
@@ -18,7 +24,19 @@ from .pitch import (
 
 
 class AirInstrumentController:
-    def __init__(self, config: MusicControllerConfig = MusicControllerConfig()) -> None:
+    def __init__(self, config: MusicControllerConfig | None = None, *,
+                 profile: ProfileConfig | None = None) -> None:
+        # Lazy imports keep config -> music.models -> music.__init__ acyclic.
+        from musicpower.config import ActionType, default_air_profile
+        from .actions import GestureActionMapper, air_controller_config
+
+        if profile is not None and config is not None:
+            raise ValueError("choose config or profile, not both")
+        mapper = GestureActionMapper(default_air_profile() if profile is None else profile)
+        config = air_controller_config(profile) if profile is not None else (
+            MusicControllerConfig() if config is None else config)
+        self._mapper = mapper
+        self._action_type = ActionType
         self._config = config
         self._profile_index = next(
             index for index, profile in enumerate(INSTRUMENT_PROFILES)
@@ -58,6 +76,7 @@ class AirInstrumentController:
         if self._closed:
             raise RuntimeError("controller has been shut down")
 
+        mapped = self._mapper.update(gesture, timestamp_s=timestamp)
         commands: list[MusicCommand] = []
         self._state = replace(
             self._state, play_hand_detected=hands.play is not None,
@@ -65,29 +84,34 @@ class AirInstrumentController:
                                       and hands.expression is not None),
         )
         start = False
-        event = gesture.event
-        if event is not None:
-            if event.type is GestureEventType.EXIT:
+        action_type = self._action_type
+        action_stops = any(action.type not in (action_type.PLAY_AIR, action_type.NONE)
+                           for action in mapped.actions)
+        if mapped.safety_stop or (mapped.gate_released and not action_stops):
+            self._stop(commands)
+        for action in mapped.actions:
+            if action.type is action_type.PLAY_AIR:
+                start = not self._state.is_playing
+            elif action.type is action_type.STOP_ALL:
                 self._stop(commands)
-            elif event.type in (GestureEventType.ENTER, GestureEventType.CHANGE):
-                if event.current is GestureLabel.OPEN_PALM:
-                    start = not self._state.is_playing
-                elif event.current is GestureLabel.FIST:
-                    self._stop(commands)
-                elif event.current is GestureLabel.VICTORY:
-                    self._stop(commands)
+            elif action.type in (action_type.NEXT_INSTRUMENT, action_type.SET_INSTRUMENT):
+                self._stop(commands)
+                if action.type is action_type.NEXT_INSTRUMENT:
                     self._profile_index = (self._profile_index + 1) % len(INSTRUMENT_PROFILES)
-                    profile = INSTRUMENT_PROFILES[self._profile_index]
-                    self._state = replace(self._state, instrument=profile.id,
-                                          pitch_mode=profile.default_pitch_mode)
-                    commands.append(MusicCommand(MusicCommandType.PROGRAM_CHANGE, profile.midi_program))
-                elif event.current is GestureLabel.INDEX_UP:
-                    self._stop(commands)
-                    mode = (PitchMode.CONTINUOUS if self._state.pitch_mode is PitchMode.SCALE
-                            else PitchMode.SCALE)
-                    self._state = replace(self._state, pitch_mode=mode)
+                else:
+                    self._profile_index = next(i for i, instrument in enumerate(INSTRUMENT_PROFILES)
+                                               if instrument.id is action.instrument)
+                instrument = INSTRUMENT_PROFILES[self._profile_index]
+                self._state = replace(self._state, instrument=instrument.id,
+                                      pitch_mode=instrument.default_pitch_mode)
+                commands.append(MusicCommand(MusicCommandType.PROGRAM_CHANGE, instrument.midi_program))
+            elif action.type is action_type.TOGGLE_PITCH_MODE:
+                self._stop(commands)
+                mode = (PitchMode.CONTINUOUS if self._state.pitch_mode is PitchMode.SCALE
+                        else PitchMode.SCALE)
+                self._state = replace(self._state, pitch_mode=mode)
 
-        if (hands.play is not None and gesture.stable_label is GestureLabel.OPEN_PALM
+        if (hands.play is not None and mapped.playing_gate
                 and (start or self._state.is_playing)):
             position = vertical_position(global_palm_y(hands.play),
                                          self._config.vertical_top, self._config.vertical_bottom)
@@ -165,6 +189,7 @@ class AirInstrumentController:
         commands.extend((MusicCommand(MusicCommandType.ALL_NOTES_OFF),
                          MusicCommand(MusicCommandType.PITCH_BEND, PITCH_BEND_CENTER)))
         self._clear_pitch()
+        self._mapper.reset()
         self._closed = True
         return self._result(commands)
 

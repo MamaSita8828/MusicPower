@@ -1,0 +1,2255 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 57%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                    [100%]
+================================== FAILURES ===================================
+_________________ test_default_air_expresses_release_contract _________________
+tests\test_profile_contracts.py:36: in test_default_air_expresses_release_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__ test_air_adapter_preserves_legacy_variations[PIANO-SCALE-NORMAL-ONE_HAND] __
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__ test_air_adapter_preserves_legacy_variations[PIANO-SCALE-NORMAL-TWO_HAND] __
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[PIANO-SCALE-SWAPPED-ONE_HAND] __
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[PIANO-SCALE-SWAPPED-TWO_HAND] __
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-NORMAL-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-NORMAL-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-SWAPPED-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-SWAPPED-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-NORMAL-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-NORMAL-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-SWAPPED-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-SWAPPED-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-NORMAL-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-NORMAL-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-SWAPPED-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-SWAPPED-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-NORMAL-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-NORMAL-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-SWAPPED-ONE_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-SWAPPED-TWO_HAND] _
+tests\test_profile_contracts.py:74: in test_air_adapter_preserves_legacy_variations
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________ test_pad_schema_valid_does_not_mean_runtime_supported ____________
+tests\test_profile_contracts.py:87: in test_pad_schema_valid_does_not_mean_runtime_supported
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_normalization_is_explicit_detached_and_idempotent ____________
+tests\test_profile_contracts.py:98: in test_normalization_is_explicit_detached_and_idempotent
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______ test_models_are_deeply_immutable_and_validate_direct_construction ______
+tests\test_profile_contracts.py:111: in test_models_are_deeply_immutable_and_validate_direct_construction
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"schema_version":1,"schema_version":1}-schema_version] _
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"metadata":{"id":"a","id":"b"}}-metadata.id] _
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"bindings":[{"action":{"type":"NONE","type":"NONE"}}]}-bindings[0].action.type] _
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":NaN}-x] ______
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":Infinity}-x] ___
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":-Infinity}-x] ___
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____ test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":1e999}-x] _____
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_______ test_strict_json_rejects_ambiguous_or_nonfinite_input[[1,2]-$] ________
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____ test_strict_json_rejects_ambiguous_or_nonfinite_input[{bad json}-$] _____
+tests\test_profile_contracts.py:137: in test_strict_json_rejects_ambiguous_or_nonfinite_input
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_invalid_profile_values_have_field_errors[path0-2] ____________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path1-True] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path2-1.0] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________ test_invalid_profile_values_have_field_errors[path3-DRUM_PAD] ________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________ test_invalid_profile_values_have_field_errors[path4-] ____________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path5-   ] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_invalid_profile_values_have_field_errors[path6-0] ____________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path7-301] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path8-True] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path9-nan] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path10-inf] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path11-120] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path12-16] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path13--1] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path14-0.9] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_invalid_profile_values_have_field_errors[path15-0] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_invalid_profile_values_have_field_errors[path16-True] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_invalid_profile_values_have_field_errors[path17-LEFT] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________ test_invalid_profile_values_have_field_errors[path18-UNKNOWN] ________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_invalid_profile_values_have_field_errors[path19-EXEC] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_invalid_profile_values_have_field_errors[path20-1] ___________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________ test_invalid_profile_values_have_field_errors[path21-0.5] __________
+tests\test_profile_contracts.py:161: in test_invalid_profile_values_have_field_errors
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_duplicate_binding_identity_or_gesture_rejected[id] ___________
+tests\test_profile_contracts.py:174: in test_duplicate_binding_identity_or_gesture_rejected
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________ test_duplicate_binding_identity_or_gesture_rejected[gesture] _________
+tests\test_profile_contracts.py:174: in test_duplicate_binding_identity_or_gesture_rejected
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________ test_mode_action_semantic_constraints[AIR_INSTRUMENT-action0] ________
+tests\test_profile_contracts.py:189: in test_mode_action_semantic_constraints
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________ test_mode_action_semantic_constraints[AIR_INSTRUMENT-action1] ________
+tests\test_profile_contracts.py:189: in test_mode_action_semantic_constraints
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_mode_action_semantic_constraints[GESTURE_PAD-action2] __________
+tests\test_profile_contracts.py:189: in test_mode_action_semantic_constraints
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_mode_action_semantic_constraints[GESTURE_PAD-action3] __________
+tests\test_profile_contracts.py:189: in test_mode_action_semantic_constraints
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_play_note_invalid_parameters[note--1] __________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_play_note_invalid_parameters[note-128] _________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_play_note_invalid_parameters[note-True] _________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_play_note_invalid_parameters[note-60.5] _________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_play_note_invalid_parameters[velocity-0] ________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_______________ test_play_note_invalid_parameters[velocity-128] _______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______________ test_play_note_invalid_parameters[velocity-False] ______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______________ test_play_note_invalid_parameters[expression--1] _______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______________ test_play_note_invalid_parameters[expression-128] ______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____________ test_play_note_invalid_parameters[expression-True] ______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__________________ test_play_note_invalid_parameters[pan--1] __________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_play_note_invalid_parameters[pan-128] __________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_play_note_invalid_parameters[pan-True] _________________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______________ test_play_note_invalid_parameters[reverb_send--1] ______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____________ test_play_note_invalid_parameters[reverb_send-128] ______________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____________ test_play_note_invalid_parameters[instrument-SYNTH] _____________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________ test_play_note_invalid_parameters[expression_source-CAMERA] _________
+tests\test_profile_contracts.py:205: in test_play_note_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_positive_boundaries[duration0] _________________
+tests\test_profile_contracts.py:219: in test_duration_positive_boundaries
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_positive_boundaries[duration1] _________________
+tests\test_profile_contracts.py:219: in test_duration_positive_boundaries
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_positive_boundaries[duration2] _________________
+tests\test_profile_contracts.py:219: in test_duration_positive_boundaries
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_positive_boundaries[duration3] _________________
+tests\test_profile_contracts.py:219: in test_duration_positive_boundaries
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_positive_boundaries[duration4] _________________
+tests\test_profile_contracts.py:219: in test_duration_positive_boundaries
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration0] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration1] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration2] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration3] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration4] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration5] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration6] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration7] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration8] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_________________ test_duration_invalid_parameters[duration9] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_invalid_parameters[duration10] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_invalid_parameters[duration11] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_duration_invalid_parameters[duration12] _________________
+tests\test_profile_contracts.py:235: in test_duration_invalid_parameters
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________________ test_repeat_contract_and_gate_conflict ____________________
+tests\test_profile_contracts.py:243: in test_repeat_contract_and_gate_conflict
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_repeat_contract[repeat0] ____________________
+tests\test_profile_contracts.py:260: in test_invalid_repeat_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_repeat_contract[repeat1] ____________________
+tests\test_profile_contracts.py:260: in test_invalid_repeat_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_repeat_contract[repeat2] ____________________
+tests\test_profile_contracts.py:260: in test_invalid_repeat_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_repeat_contract[repeat3] ____________________
+tests\test_profile_contracts.py:260: in test_invalid_repeat_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_repeat_contract[repeat4] ____________________
+tests\test_profile_contracts.py:260: in test_invalid_repeat_contract
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_future_controls_are_typed_but_unsupported[action0] ___________
+tests\test_profile_contracts.py:276: in test_future_controls_are_typed_but_unsupported
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_future_controls_are_typed_but_unsupported[action1] ___________
+tests\test_profile_contracts.py:276: in test_future_controls_are_typed_but_unsupported
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_future_controls_are_typed_but_unsupported[action2] ___________
+tests\test_profile_contracts.py:276: in test_future_controls_are_typed_but_unsupported
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+___________ test_future_controls_are_typed_but_unsupported[action3] ___________
+tests\test_profile_contracts.py:276: in test_future_controls_are_typed_but_unsupported
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_future_controls[action0] ____________________
+tests\test_profile_contracts.py:294: in test_invalid_future_controls
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_future_controls[action1] ____________________
+tests\test_profile_contracts.py:294: in test_invalid_future_controls
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_future_controls[action2] ____________________
+tests\test_profile_contracts.py:294: in test_invalid_future_controls
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_future_controls[action3] ____________________
+tests\test_profile_contracts.py:294: in test_invalid_future_controls
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____________________ test_invalid_future_controls[action4] ____________________
+tests\test_profile_contracts.py:294: in test_invalid_future_controls
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____ test_schema_valid_air_cannot_self_declare_runtime_support[bindings] _____
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______ test_schema_valid_air_cannot_self_declare_runtime_support[audio] _______
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______ test_schema_valid_air_cannot_self_declare_runtime_support[tempo] _______
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_______ test_schema_valid_air_cannot_self_declare_runtime_support[midi] _______
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+______ test_schema_valid_air_cannot_self_declare_runtime_support[pitch] _______
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+__ test_schema_valid_air_cannot_self_declare_runtime_support[stabilization] ___
+tests\test_profile_contracts.py:301: in test_schema_valid_air_cannot_self_declare_runtime_support
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+____ test_schema_is_detached_closed_and_consistent_with_validated_profiles ____
+tests\test_profile_contracts.py:321: in test_schema_is_detached_closed_and_consistent_with_validated_profiles
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+_____ test_midi_capabilities_required_for_actions_and_no_duplicate_claims _____
+tests\test_profile_contracts.py:336: in test_midi_capabilities_required_for_actions_and_no_duplicate_claims
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_hand_expression_source_is_contract_only _________________
+tests\test_profile_contracts.py:347: in test_hand_expression_source_is_contract_only
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_remaining_action_union_variants[action0] ________________
+tests\test_profile_contracts.py:362: in test_remaining_action_union_variants
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_remaining_action_union_variants[action1] ________________
+tests\test_profile_contracts.py:362: in test_remaining_action_union_variants
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_remaining_action_union_variants[action2] ________________
+tests\test_profile_contracts.py:362: in test_remaining_action_union_variants
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_remaining_action_union_variants[action3] ________________
+tests\test_profile_contracts.py:362: in test_remaining_action_union_variants
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+________________ test_remaining_action_union_variants[action4] ________________
+tests\test_profile_contracts.py:362: in test_remaining_action_union_variants
+    c = config()
+        ^^^^^^^^
+tests\test_profile_contracts.py:14: in config
+    return importlib.import_module("musicpower.config")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\Cursor\MusicPower\.venv\base-runtime\python\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1140: in _find_and_load_unlocked
+    ???
+E   ModuleNotFoundError: No module named 'musicpower.config'
+=========================== short test summary info ===========================
+FAILED tests/test_profile_contracts.py::test_default_air_expresses_release_contract
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[PIANO-SCALE-NORMAL-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[PIANO-SCALE-NORMAL-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[PIANO-SCALE-SWAPPED-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[PIANO-SCALE-SWAPPED-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-NORMAL-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-NORMAL-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-SWAPPED-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[VIOLIN-CONTINUOUS-SWAPPED-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-NORMAL-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-NORMAL-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-SWAPPED-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[ACOUSTIC_GUITAR-SCALE-SWAPPED-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-NORMAL-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-NORMAL-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-SWAPPED-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[FLUTE-CONTINUOUS-SWAPPED-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-NORMAL-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-NORMAL-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-SWAPPED-ONE_HAND]
+FAILED tests/test_profile_contracts.py::test_air_adapter_preserves_legacy_variations[CELLO-CONTINUOUS-SWAPPED-TWO_HAND]
+FAILED tests/test_profile_contracts.py::test_pad_schema_valid_does_not_mean_runtime_supported
+FAILED tests/test_profile_contracts.py::test_normalization_is_explicit_detached_and_idempotent
+FAILED tests/test_profile_contracts.py::test_models_are_deeply_immutable_and_validate_direct_construction
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"schema_version":1,"schema_version":1}-schema_version]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"metadata":{"id":"a","id":"b"}}-metadata.id]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"bindings":[{"action":{"type":"NONE","type":"NONE"}}]}-bindings[0].action.type]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":NaN}-x]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":Infinity}-x]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":-Infinity}-x]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{"x":1e999}-x]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[[1,2]-$]
+FAILED tests/test_profile_contracts.py::test_strict_json_rejects_ambiguous_or_nonfinite_input[{bad json}-$]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path0-2]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path1-True]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path2-1.0]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path3-DRUM_PAD]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path4-]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path5-   ]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path6-0]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path7-301]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path8-True]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path9-nan]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path10-inf]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path11-120]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path12-16]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path13--1]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path14-0.9]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path15-0]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path16-True]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path17-LEFT]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path18-UNKNOWN]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path19-EXEC]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path20-1]
+FAILED tests/test_profile_contracts.py::test_invalid_profile_values_have_field_errors[path21-0.5]
+FAILED tests/test_profile_contracts.py::test_duplicate_binding_identity_or_gesture_rejected[id]
+FAILED tests/test_profile_contracts.py::test_duplicate_binding_identity_or_gesture_rejected[gesture]
+FAILED tests/test_profile_contracts.py::test_mode_action_semantic_constraints[AIR_INSTRUMENT-action0]
+FAILED tests/test_profile_contracts.py::test_mode_action_semantic_constraints[AIR_INSTRUMENT-action1]
+FAILED tests/test_profile_contracts.py::test_mode_action_semantic_constraints[GESTURE_PAD-action2]
+FAILED tests/test_profile_contracts.py::test_mode_action_semantic_constraints[GESTURE_PAD-action3]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[note--1]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[note-128]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[note-True]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[note-60.5]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[velocity-0]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[velocity-128]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[velocity-False]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[expression--1]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[expression-128]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[expression-True]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[pan--1]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[pan-128]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[pan-True]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[reverb_send--1]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[reverb_send-128]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[instrument-SYNTH]
+FAILED tests/test_profile_contracts.py::test_play_note_invalid_parameters[expression_source-CAMERA]
+FAILED tests/test_profile_contracts.py::test_duration_positive_boundaries[duration0]
+FAILED tests/test_profile_contracts.py::test_duration_positive_boundaries[duration1]
+FAILED tests/test_profile_contracts.py::test_duration_positive_boundaries[duration2]
+FAILED tests/test_profile_contracts.py::test_duration_positive_boundaries[duration3]
+FAILED tests/test_profile_contracts.py::test_duration_positive_boundaries[duration4]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration0]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration1]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration2]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration3]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration4]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration5]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration6]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration7]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration8]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration9]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration10]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration11]
+FAILED tests/test_profile_contracts.py::test_duration_invalid_parameters[duration12]
+FAILED tests/test_profile_contracts.py::test_repeat_contract_and_gate_conflict
+FAILED tests/test_profile_contracts.py::test_invalid_repeat_contract[repeat0]
+FAILED tests/test_profile_contracts.py::test_invalid_repeat_contract[repeat1]
+FAILED tests/test_profile_contracts.py::test_invalid_repeat_contract[repeat2]
+FAILED tests/test_profile_contracts.py::test_invalid_repeat_contract[repeat3]
+FAILED tests/test_profile_contracts.py::test_invalid_repeat_contract[repeat4]
+FAILED tests/test_profile_contracts.py::test_future_controls_are_typed_but_unsupported[action0]
+FAILED tests/test_profile_contracts.py::test_future_controls_are_typed_but_unsupported[action1]
+FAILED tests/test_profile_contracts.py::test_future_controls_are_typed_but_unsupported[action2]
+FAILED tests/test_profile_contracts.py::test_future_controls_are_typed_but_unsupported[action3]
+FAILED tests/test_profile_contracts.py::test_invalid_future_controls[action0]
+FAILED tests/test_profile_contracts.py::test_invalid_future_controls[action1]
+FAILED tests/test_profile_contracts.py::test_invalid_future_controls[action2]
+FAILED tests/test_profile_contracts.py::test_invalid_future_controls[action3]
+FAILED tests/test_profile_contracts.py::test_invalid_future_controls[action4]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[bindings]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[audio]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[tempo]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[midi]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[pitch]
+FAILED tests/test_profile_contracts.py::test_schema_valid_air_cannot_self_declare_runtime_support[stabilization]
+FAILED tests/test_profile_contracts.py::test_schema_is_detached_closed_and_consistent_with_validated_profiles
+FAILED tests/test_profile_contracts.py::test_midi_capabilities_required_for_actions_and_no_duplicate_claims
+FAILED tests/test_profile_contracts.py::test_hand_expression_source_is_contract_only
+FAILED tests/test_profile_contracts.py::test_remaining_action_union_variants[action0]
+FAILED tests/test_profile_contracts.py::test_remaining_action_union_variants[action1]
+FAILED tests/test_profile_contracts.py::test_remaining_action_union_variants[action2]
+FAILED tests/test_profile_contracts.py::test_remaining_action_union_variants[action3]
+FAILED tests/test_profile_contracts.py::test_remaining_action_union_variants[action4]
+125 failed in 1.38s

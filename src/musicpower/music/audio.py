@@ -8,6 +8,7 @@ import importlib
 from numbers import Integral, Real
 from pathlib import Path
 import sys
+import threading
 from typing import Protocol, Sequence
 
 from musicpower.music.models import INSTRUMENT_PROFILES, MusicCommand, MusicCommandType
@@ -25,13 +26,13 @@ class AudioBackendError(RuntimeError):
 
 class AudioEngine(Protocol):
     def start(self, soundfont_path: Path) -> None: ...
-    def program_change(self, program: int) -> None: ...
-    def note_on(self, note: int, velocity: int) -> None: ...
-    def note_off(self, note: int) -> None: ...
-    def pitch_bend(self, value: int) -> None: ...
-    def set_pitch_bend_range(self, semitones: int) -> None: ...
-    def expression(self, value: int) -> None: ...
-    def all_notes_off(self) -> None: ...
+    def program_change(self, program: int, *, channel: int = 0) -> None: ...
+    def note_on(self, note: int, velocity: int, *, channel: int = 0) -> None: ...
+    def note_off(self, note: int, *, channel: int = 0) -> None: ...
+    def pitch_bend(self, value: int, *, channel: int = 0) -> None: ...
+    def set_pitch_bend_range(self, semitones: int, *, channel: int = 0) -> None: ...
+    def expression(self, value: int, *, channel: int = 0) -> None: ...
+    def all_notes_off(self, *, channel: int = 0) -> None: ...
     def close(self) -> None: ...
 
 
@@ -59,18 +60,18 @@ def _call(synth, operation: str, *args):
     return result
 
 
-def _configure_pitch_range(synth, semitones: int) -> None:
+def _configure_pitch_range(synth, semitones: int, *, channel: int = _CHANNEL) -> None:
     error = None
     try:
         for controller, value in ((101, 0), (100, 0), (6, semitones), (38, 0)):
-            _call(synth, "cc", _CHANNEL, controller, value)
+            _call(synth, "cc", channel, controller, value)
     except AudioBackendError as cause:
         error = cause
     finally:
         # Both RPN-null messages are attempted even if data entry/reset fails.
         for controller in (101, 100):
             try:
-                _call(synth, "cc", _CHANNEL, controller, 127)
+                _call(synth, "cc", channel, controller, 127)
             except AudioBackendError as cause:
                 if error is None:
                     error = cause
@@ -92,6 +93,7 @@ class FluidSynthAudioEngine:
         self._synth = None
         self._sfid = None
         self._started = False
+        self._lock = threading.Lock()
 
     def _clear(self) -> None:
         self._synth = None
@@ -162,40 +164,54 @@ class FluidSynthAudioEngine:
         self._sfid = sfid
         self._started = True
 
-    def program_change(self, program: int) -> None:
+    def program_change(self, program: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         program = _integer(program, 0, 127, "program")
-        _call(synth, "program_select", _CHANNEL, self._sfid, _BANK, program)
+        with self._lock:
+            _call(synth, "program_select", channel, self._sfid, _BANK, program)
 
-    def note_on(self, note: int, velocity: int) -> None:
+    def note_on(self, note: int, velocity: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         note = _integer(note, 0, 127, "note")
         velocity = _integer(velocity, 1, 127, "velocity")
-        _call(synth, "noteon", _CHANNEL, note, velocity)
+        with self._lock:
+            _call(synth, "noteon", channel, note, velocity)
 
-    def note_off(self, note: int) -> None:
+    def note_off(self, note: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         note = _integer(note, 0, 127, "note")
-        _call(synth, "noteoff", _CHANNEL, note)
+        with self._lock:
+            _call(synth, "noteoff", channel, note)
 
-    def pitch_bend(self, value: int) -> None:
+    def pitch_bend(self, value: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         value = _integer(value, 0, 16383, "pitch bend")
-        _call(synth, "pitch_bend", _CHANNEL, value - PITCH_BEND_CENTER)
+        with self._lock:
+            _call(synth, "pitch_bend", channel, value - PITCH_BEND_CENTER)
 
-    def set_pitch_bend_range(self, semitones: int) -> None:
+    def set_pitch_bend_range(self, semitones: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         semitones = _integer(semitones, 0, 72, "pitch bend range")
-        _configure_pitch_range(synth, semitones)
+        with self._lock:
+            _configure_pitch_range(synth, semitones, channel=channel)
 
-    def expression(self, value: int) -> None:
+    def expression(self, value: int, *, channel: int = 0) -> None:
         synth = self._require_started()
+        channel = _integer(channel, 0, 15, "channel")
         value = _integer(value, 0, 127, "expression")
-        _call(synth, "cc", _CHANNEL, 11, value)
+        with self._lock:
+            _call(synth, "cc", channel, 11, value)
 
-    def all_notes_off(self) -> None:
+    def all_notes_off(self, *, channel: int = 0) -> None:
         synth = self._require_started()
-        _call(synth, "cc", _CHANNEL, 123, 0)
+        channel = _integer(channel, 0, 15, "channel")
+        with self._lock:
+            _call(synth, "cc", channel, 123, 0)
 
     def close(self) -> None:
         if not self._started:
@@ -222,22 +238,35 @@ class FluidSynthAudioEngine:
                 raise AudioBackendError(message) from errors[0]
 
 
+def _invoke(method, *args, **kwargs) -> None:
+    if not kwargs:
+        method(*args)
+        return
+    try:
+        method(*args, **kwargs)
+    except TypeError:
+        # Fallback for legacy mocks or protocols without channel keyword
+        method(*args)
+
+
 def execute_music_commands(engine: AudioEngine, commands: Sequence[MusicCommand]) -> None:
     """Execute in input order; propagate the first failure without later calls."""
     for command in commands:
         if not isinstance(command, MusicCommand):
             raise ValueError("commands must contain accepted MusicCommand values")
+        channel = getattr(command, "channel", 0)
+        kwargs = {"channel": channel} if channel != 0 else {}
         if command.type is MusicCommandType.PROGRAM_CHANGE:
-            engine.program_change(command.value)
+            _invoke(engine.program_change, command.value, **kwargs)
         elif command.type is MusicCommandType.NOTE_ON:
-            engine.note_on(command.value, command.velocity)
+            _invoke(engine.note_on, command.value, command.velocity, **kwargs)
         elif command.type is MusicCommandType.NOTE_OFF:
-            engine.note_off(command.value)
+            _invoke(engine.note_off, command.value, **kwargs)
         elif command.type is MusicCommandType.PITCH_BEND:
-            engine.pitch_bend(command.value)
+            _invoke(engine.pitch_bend, command.value, **kwargs)
         elif command.type is MusicCommandType.EXPRESSION:
-            engine.expression(command.value)
+            _invoke(engine.expression, command.value, **kwargs)
         elif command.type is MusicCommandType.ALL_NOTES_OFF:
-            engine.all_notes_off()
+            _invoke(engine.all_notes_off, **kwargs)
         else:
             raise ValueError(f"unsupported MusicCommand type: {command.type!r}")

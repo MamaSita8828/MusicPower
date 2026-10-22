@@ -1,0 +1,31 @@
+{
+  "base_sha": "27e576db735df75f1ad7451704e0784cb7192562",
+  "branch": "codex/musicpower-v1.1-b1",
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "manifest_excludes_itself": true,
+  "sha256": {
+    "src/musicpower/config/__init__.py": "f5b4edaa0dfc00ae4e1a2ce364f229a59f317c835d95a8930bddfff8dc663ccd",
+    "src/musicpower/config/models.py": "4957f462838593e1987c7177bca9541a3b35b9447be36a8dd0d186340e1aeadd",
+    "src/musicpower/config/validation.py": "53e03e262b33c847af42c78c598ecffaa6baf967c2dc8873d2fc01bc6527919a",
+    "src/musicpower/config/profile.schema.json": "0c089940cf55a14d3744339f111d596ef3d218f1862d629f133cb2b2940f43ad",
+    "tests/test_profile_contracts.py": "2bcf15616aaf768e74debf8f9ae8856bb0bc55ef554315915f4becbf2fde5c56",
+    "docs/agent-reports/musicpower-v1.1-b1/baseline-manifest.json": "1ed9b943877e7b66b2e7eb5cfe38fe6a8220a56bd4a9a1da63724e9282e442ee",
+    "docs/agent-reports/musicpower-v1.1-b1/baseline-tests.txt": "95c4064cf6ee3c057ec5a63509f756e6c55d48491bafde4bcba28156d43a3c3f",
+    "docs/agent-reports/musicpower-v1.1-b1/candidate-tracked-manifest.json": "fefc99ee7600d77539f3b08bd9cd73b2c919783c042927a37d610eae77a91045",
+    "docs/agent-reports/musicpower-v1.1-b1/default-air.json": "43b8dcce7fd346e36561677de62c3715d4906aad395a76230d11d2d61cecb7f0",
+    "docs/agent-reports/musicpower-v1.1-b1/full-regression.txt": "ff10a6c4d30b2c20a96694a8dcb22eb8240a3284ce83348900e26725388dd76e",
+    "docs/agent-reports/musicpower-v1.1-b1/future-controls-contract.json": "c213ef00db5b29a76a3e62e59b9abdb6b50e6f823deed8f4f6d4fe450fba3d7b",
+    "docs/agent-reports/musicpower-v1.1-b1/gesture-pad-contract.json": "6ec9c3f62c04b46ab16e573524ba30dbe781d52381fd8de689c4ce4a471a4797",
+    "docs/agent-reports/musicpower-v1.1-b1/HANDOFF.md": "652f39e2aa4597b99c1d407518657a03796aa404a13389d4700ec7d4f9252d04",
+    "docs/agent-reports/musicpower-v1.1-b1/independent-review.txt": "c7a00b1603d38764152b381abe7c935fa728b06e22c73782ab7b43e6563d677e",
+    "docs/agent-reports/musicpower-v1.1-b1/PLAN.md": "c321ab6de55c9a31934e6cc57e075594a61c4bf2c5a6a94340e2cca5b86535f1",
+    "docs/agent-reports/musicpower-v1.1-b1/postflight.json": "ecef908ce05286744aa8acbc71dabe94878ab80e27a1abc4022d3e0752cef7c7",
+    "docs/agent-reports/musicpower-v1.1-b1/public-signatures.txt": "de138bda809e27b3d0eb404eca5ead4a9349ef6aa03584a1ee1a519c46eb6bd4",
+    "docs/agent-reports/musicpower-v1.1-b1/source-freeze-review.json": "09ac1b7321042eddebb030e2e1144d2aa3b39fdd2c35ce6091c931d6c454fa62",
+    "docs/agent-reports/musicpower-v1.1-b1/tests-first-implementation.txt": "fa88f5d312b006e14a0335d290edd630a6024579419bdfd0a13a460cf6fea032",
+    "docs/agent-reports/musicpower-v1.1-b1/tests-green-boundaries.txt": "d01bbfe7c15792f246c16120a5a69a8bc65822a39cd6fddd7a6097f940b5e8bf",
+    "docs/agent-reports/musicpower-v1.1-b1/tests-green-initial.txt": "fa94734664f9d88400283134dcc8f62a46159582e8e90fa100b589969d1d3e01",
+    "docs/agent-reports/musicpower-v1.1-b1/tests-red-boundaries.txt": "568608366c0aa1d32e8627e42f5923ffdf653673d4e42f78e6264ff995751f56",
+    "docs/agent-reports/musicpower-v1.1-b1/tests-red.txt": "ee8cd35a53e8978510bdce24875c4e408c5cfe772ec563110e2b8a93670e7b62"
+  }
+}

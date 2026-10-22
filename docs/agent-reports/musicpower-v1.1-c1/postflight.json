@@ -1,0 +1,30 @@
+{
+  "RESULT": "PASS",
+  "B1_B2_B3_INTEGRITY": "PASS",
+  "MODE_SELECTOR": "PASS",
+  "GESTURE_EDITOR": "PASS",
+  "PROFILE_MANAGEMENT": "PASS",
+  "VALIDATION_FEEDBACK": "PASS",
+  "SESSION_INTEGRATION": "PASS",
+  "HEADLESS_GUI_TESTS": "21 PASS",
+  "FULL_REGRESSION": "2292 PASS",
+  "SOURCE_INTEGRITY": "PASS",
+  "GUI_READY": "YES",
+  "HARDWARE_VERIFIED": "NO",
+  "READY_FOR_AGENT_E": "YES",
+  "worktree": "C:\\Users\\isari\\.codex\\worktrees\\musicpower-v1-1-b1\\MusicPower",
+  "branch": "codex/musicpower-v1.1-b1",
+  "HEAD": "27e576db735df75f1ad7451704e0784cb7192562",
+  "release_branch": "main",
+  "release_HEAD": "27e576db735df75f1ad7451704e0784cb7192562",
+  "release_tag_target": "27e576db735df75f1ad7451704e0784cb7192562",
+  "verified_test_counts": {
+    "baseline_v1_0": 2009,
+    "b1_new": 144,
+    "b2_new": 97,
+    "b3_new": 21,
+    "baseline_b3_total": 2271,
+    "c1_new_gui": 21,
+    "full_regression": 2292
+  }
+}

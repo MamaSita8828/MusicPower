@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "id": "future-controls-v1",
+    "name": "Future controls; no executor",
+    "description": ""
+  },
+  "mode": "GESTURE_PAD",
+  "bindings": [
+    {
+      "id": "expression",
+      "gesture": "OPEN_PALM",
+      "action": {
+        "source": "HAND",
+        "control": {
+          "hand": "EXPRESSION",
+          "axis": "Y",
+          "input_min": 0.15,
+          "input_max": 0.85,
+          "inverted": true
+        },
+        "type": "SET_EXPRESSION"
+      }
+    },
+    {
+      "id": "pan",
+      "gesture": "FIST",
+      "action": {
+        "value": 64,
+        "source": "FIXED",
+        "type": "SET_PAN"
+      }
+    },
+    {
+      "id": "reverb",
+      "gesture": "VICTORY",
+      "action": {
+        "value": 40,
+        "source": "FIXED",
+        "type": "SET_REVERB_SEND"
+      }
+    },
+    {
+      "id": "none",
+      "gesture": "INDEX_UP",
+      "action": {
+        "type": "NONE"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "hands": {
+    "mode": "TWO_HAND",
+    "roles": "NORMAL"
+  },
+  "air_instrument": {
+    "initial_instrument": "PIANO",
+    "pitch_mode": "SCALE",
+    "mapping": "LEGACY_C_MAJOR_48_84",
+    "smoothing_tau_s": 0.12,
+    "vertical_top": 0.15,
+    "vertical_bottom": 0.85,
+    "scale_hysteresis_fraction": 0.15,
+    "expression_hold_s": 0.18,
+    "expression_fade_s": 0.35,
+    "one_hand_expression": 100,
+    "note_velocity": 100,
+    "stabilization": {
+      "activation_dwell_s": 0.12,
+      "release_dwell_s": 0.18,
+      "min_known_score": 0.5
+    }
+  },
+  "tempo": {
+    "enabled": false,
+    "bpm": 120.0
+  },
+  "audio": {
+    "soundfont_path": "soundfonts/default.sf2",
+    "channel": 0,
+    "bank": 0,
+    "base_volume": 100,
+    "expression_cc": 11,
+    "pitch_bend_range": 18
+  },
+  "midi_capabilities": [
+    "EXPRESSION_CC11",
+    "PAN_CC10",
+    "REVERB_CC91"
+  ]
+}

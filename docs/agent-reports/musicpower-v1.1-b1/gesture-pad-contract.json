@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "id": "pad-contract-v1",
+    "name": "Pad contract; no executor",
+    "description": ""
+  },
+  "mode": "GESTURE_PAD",
+  "bindings": [
+    {
+      "id": "c4",
+      "gesture": "OPEN_PALM",
+      "action": {
+        "note": 60,
+        "instrument": "PIANO",
+        "duration": {
+          "unit": "MS",
+          "value": 250
+        },
+        "velocity": 100,
+        "expression": 100,
+        "expression_source": "FIXED",
+        "repeat": {
+          "enabled": false
+        },
+        "type": "PLAY_NOTE"
+      }
+    },
+    {
+      "id": "stop",
+      "gesture": "FIST",
+      "action": {
+        "type": "STOP_ALL"
+      }
+    },
+    {
+      "id": "repeat",
+      "gesture": "VICTORY",
+      "action": {
+        "note": 64,
+        "instrument": "FLUTE",
+        "duration": {
+          "unit": "BEATS",
+          "value": 0.25
+        },
+        "velocity": 100,
+        "expression": 100,
+        "expression_source": "FIXED",
+        "repeat": {
+          "enabled": true,
+          "interval": {
+            "unit": "BEATS",
+            "value": 0.5
+          }
+        },
+        "type": "PLAY_NOTE"
+      }
+    },
+    {
+      "id": "gate",
+      "gesture": "INDEX_UP",
+      "action": {
+        "note": 67,
+        "instrument": "CELLO",
+        "duration": {
+          "unit": "GATE"
+        },
+        "velocity": 100,
+        "expression": 100,
+        "expression_source": "FIXED",
+        "repeat": {
+          "enabled": false
+        },
+        "type": "PLAY_NOTE"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "hands": {
+    "mode": "TWO_HAND",
+    "roles": "NORMAL"
+  },
+  "air_instrument": {
+    "initial_instrument": "PIANO",
+    "pitch_mode": "SCALE",
+    "mapping": "LEGACY_C_MAJOR_48_84",
+    "smoothing_tau_s": 0.12,
+    "vertical_top": 0.15,
+    "vertical_bottom": 0.85,
+    "scale_hysteresis_fraction": 0.15,
+    "expression_hold_s": 0.18,
+    "expression_fade_s": 0.35,
+    "one_hand_expression": 100,
+    "note_velocity": 100,
+    "stabilization": {
+      "activation_dwell_s": 0.12,
+      "release_dwell_s": 0.18,
+      "min_known_score": 0.5
+    }
+  },
+  "tempo": {
+    "enabled": true,
+    "bpm": 120
+  },
+  "audio": {
+    "soundfont_path": "soundfonts/default.sf2",
+    "channel": 0,
+    "bank": 0,
+    "base_volume": 100,
+    "expression_cc": 11,
+    "pitch_bend_range": 18
+  },
+  "midi_capabilities": [
+    "NOTE_ON",
+    "NOTE_OFF",
+    "PROGRAM_CHANGE",
+    "PITCH_BEND",
+    "EXPRESSION_CC11",
+    "ALL_NOTES_OFF"
+  ]
+}

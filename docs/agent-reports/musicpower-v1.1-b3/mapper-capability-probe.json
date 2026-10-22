@@ -1,0 +1,12 @@
+{
+  "profile_validation": "PASS",
+  "mode": "GESTURE_PAD",
+  "action": "PLAY_NOTE",
+  "mapper_signature": "(profile: musicpower.config.models.ProfileConfig) -> None",
+  "B1_schema_gap": false,
+  "runtime_entrypoint_gap": "B2_MAPPER_HAS_NO_PAD_CAPABILITY_ENTRYPOINT",
+  "source_changed": false,
+  "mapper_result": "REJECTED",
+  "field": "$.mode",
+  "reason": "unsupported by B2 Air runtime"
+}
