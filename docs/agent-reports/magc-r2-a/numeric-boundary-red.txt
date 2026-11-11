@@ -1,0 +1,21 @@
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+__________ test_translated_decimal_clock_boundaries_are_inclusive[0] __________
+tests\test_magc_calibration_scoring.py:81: in test_translated_decimal_clock_boundaries_are_inclusive
+    assert result['passed'],result
+E   AssertionError: {'passed': False, 'eligible': False, 'violations': ['STOP:ABSOLUTE_LATENCY'], 'insufficient_families': []}
+E   assert False
+_________ test_translated_decimal_clock_boundaries_are_inclusive[100] _________
+tests\test_magc_calibration_scoring.py:81: in test_translated_decimal_clock_boundaries_are_inclusive
+    assert result['passed'],result
+E   AssertionError: {'passed': False, 'eligible': False, 'violations': ['PLAY:RELATIVE_LATENCY', 'STOP:ABSOLUTE_LATENCY', 'STOP:RELATIVE_LATENCY', 'INSTRUMENT:RELATIVE_LATENCY', 'MODE:RELATIVE_LATENCY'], 'insufficient_families': []}
+E   assert False
+__________ test_decimal_relative_boundary_and_true_nextafter_excess ___________
+tests\test_magc_calibration_scoring.py:88: in test_decimal_relative_boundary_and_true_nextafter_excess
+    assert screen(c,d)['passed']
+E   assert False
+=========================== short test summary info ===========================
+FAILED tests/test_magc_calibration_scoring.py::test_translated_decimal_clock_boundaries_are_inclusive[0]
+FAILED tests/test_magc_calibration_scoring.py::test_translated_decimal_clock_boundaries_are_inclusive[100]
+FAILED tests/test_magc_calibration_scoring.py::test_decimal_relative_boundary_and_true_nextafter_excess
+3 failed, 7 deselected in 0.77s

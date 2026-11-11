@@ -1,0 +1,19 @@
+{
+  "r1_entries_preserved": 41,
+  "r1_mismatches": [],
+  "r0_entries_preserved": 29,
+  "r0_mismatches": [],
+  "canonical_entries_preserved": 251,
+  "canonical_mismatches": [],
+  "tracked_diff": [],
+  "release_tag_objects": [
+    "5247ad407766ed237f3a634e9c8d895eb34ec377 refs/tags/v1.0",
+    "56945547da933f0bcf94da7a828b07f237604085 refs/tags/v1.1"
+  ],
+  "main_unchanged": true,
+  "ownership": "Agent B/current chat, sole writer; review read-only",
+  "all_new_paths_in_scope": true,
+  "new_file_whitespace_errors": [],
+  "local_links_broken": [],
+  "git_diff_check_exit_code": 0
+}

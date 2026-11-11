@@ -1,0 +1,9 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+___ test_exact_five_percentage_point_miss_increase_with_repeating_fractions ___
+tests\test_magc_calibration_scoring.py:99: in test_exact_five_percentage_point_miss_increase_with_repeating_fractions
+    assert screen(c,d)['passed']
+E   assert False
+=========================== short test summary info ===========================
+FAILED tests/test_magc_calibration_scoring.py::test_exact_five_percentage_point_miss_increase_with_repeating_fractions
+1 failed in 0.21s

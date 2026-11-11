@@ -1,0 +1,45 @@
+{
+  "cwd": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower",
+  "interpreter": "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+  "python": "3.11.16 (main, Sep 29 2026, 14:58:48) [MSC v.1944 64 bit (AMD64)]",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONPATH": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\src;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower"
+  },
+  "command_prefix": [
+    "python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "new_tests": {
+    "modules": [
+      "tests/test_magc_calibration_data.py",
+      "tests/test_magc_calibration_scoring.py",
+      "tests/test_magc_calibration_search.py",
+      "tests/test_magc_calibration_cli.py"
+    ],
+    "passed": 55,
+    "execution": "included in fresh full regression after final source fix"
+  },
+  "r1_tests_preserved": 85,
+  "focused_plus_r1": {
+    "passed": 750,
+    "existing_focused": 665,
+    "r1": 85,
+    "elapsed_s": 13.19,
+    "exit_code": 0
+  },
+  "full_regression": {
+    "passed": 2432,
+    "elapsed_s": 118.37,
+    "exit_code": 0
+  },
+  "new_regressions_observed": 0,
+  "hardware_live_participants": "NOT_RUN",
+  "git_commit_push_merge": "NOT_PERFORMED"
+}
