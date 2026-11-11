@@ -1,0 +1,93 @@
+{
+  "source_hashes": {
+    "experiments/magc/live/__init__.py": "30798fdb4503538c755dda62b3ce4cdd8c21ad9b7caa4bdf1afc633d114cc995",
+    "experiments/magc/live/__main__.py": "7341a3227c16a91b0a892e8b7f730c5507b8842c37f74a19ae195f95411cd26d",
+    "experiments/magc/live/audio.py": "5fc350ec893200d26a4949d6975098ebbe1af41ad7fcf89e0b1dcc490865c478",
+    "experiments/magc/live/bootstrap/sitecustomize.py": "106a6a5385ef459da900991627e2be02f9ef313b7954c58db5dd624ef359e745",
+    "experiments/magc/live/calibration_import.py": "0245b3fbe4ee4f6750e3de96fd469a0a55c65de01ecd2b810830b4805ba49584",
+    "experiments/magc/live/codec.py": "19f031b96f45340c68a0b7cd49d740b1e2f8072fb2b329f3c0f7d1716deba53c",
+    "experiments/magc/live/engine.py": "9e7e3ebdd6d255153d05736ab188c2f0a993645eebce171b10e38ccebb41e7d5",
+    "experiments/magc/live/metadata.py": "5d94b68d424cf9d7da03852799368df1b9d67a447844ee5ae2dffae0bbec876c",
+    "experiments/magc/live/no_audio.py": "f3deec8bdaa3b00c80f22e50e082ebc4ac11cad802d2ee221387d582f322fe05",
+    "experiments/magc/live/recording.py": "677c4593bc15b9b3a2f3831be8152b0be879f4e4c8a4c186b06f73499a222eac",
+    "experiments/magc/live/runner.py": "8ec31d47ecab97d2f6481c6ee24bc1f6229c603c7e8a3ab058e264f3a5ef1f19",
+    "experiments/magc/live/shutdown.py": "98335c57f6d73e6c1912e28bff348c6dfdf767067818f8e0e9e5aa248323b9e3",
+    "experiments/magc/live/vision.py": "4138096b251848e68c55b6acd76db477fde7f3cd2bc89c909f672665fcc7322e",
+    "experiments/magc/LIVE.md": "7b60c1c2fd079962aded66c938f3945c3d01690283ba78c3402cba3d121ae709",
+    "tests/test_magc_shutdown_repair.py": "e0cf3200debe18d219351e4d0e3b798b36c924a0ce145079e0b6fd26f5b487a6",
+    "tests/test_magc_no_audio.py": "9785ae12f972eccca80789d314bc1bbb73e9b9afc913cef836a61890d635627a",
+    "tests/magc_worker_fakes.py": "b998d13797d0b39cbbd52b873f6c03e6beda2e9f801c8666f0bfe5c11ce3c82e"
+  },
+  "interpreter": "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+  "hardware": "NOT_RUN",
+  "native_audio": "NOT_RUN",
+  "checks": {
+    "new-tests": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_magc_shutdown_repair.py",
+        "tests/test_magc_no_audio.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 11.859000000000378,
+      "summary": "27 passed in 11.44s"
+    },
+    "targeted-regression": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_gesture_models.py",
+        "tests/test_gesture_recognizer.py",
+        "tests/test_gesture_stabilizer.py",
+        "tests/test_gesture_pipeline.py",
+        "tests/test_action_mapping.py",
+        "tests/test_music_controller.py",
+        "tests/test_music_session.py",
+        "tests/test_music_runtime.py",
+        "tests/test_magc_policies.py",
+        "tests/test_magc_runtime.py",
+        "tests/test_magc_replay.py",
+        "tests/test_magc_calibration_cli.py",
+        "tests/test_magc_calibration_data.py",
+        "tests/test_magc_calibration_scoring.py",
+        "tests/test_magc_calibration_search.py",
+        "tests/test_magc_live_audio.py",
+        "tests/test_magc_live_engine.py",
+        "tests/test_magc_live_integrity_fix.py",
+        "tests/test_magc_live_recording.py",
+        "tests/test_magc_live_runner.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 104.46800000000076,
+      "summary": "899 passed in 103.89s (0:01:43)"
+    },
+    "full-regression": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 149.17200000000048,
+      "summary": "2553 passed in 148.39s (0:02:28)"
+    }
+  },
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONPATH": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\experiments\\magc\\live\\bootstrap;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\src;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower",
+    "PYTHONUTF8": "1"
+  }
+}

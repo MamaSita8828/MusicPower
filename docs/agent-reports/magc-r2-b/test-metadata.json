@@ -1,0 +1,58 @@
+{
+  "cwd": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower",
+  "python": "3.11.16 (main, Sep 29 2026, 14:58:48) [MSC v.1944 64 bit (AMD64)]",
+  "interpreter": "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONPATH": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\src;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower"
+  },
+  "pytest_command": [
+    "python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "targeted": {
+    "passed": 44,
+    "elapsed_s": 3.9,
+    "exit_code": 0,
+    "modules": [
+      "tests/test_magc_live_recording.py",
+      "tests/test_magc_live_engine.py",
+      "tests/test_magc_live_audio.py",
+      "tests/test_magc_live_runner.py"
+    ]
+  },
+  "focused_plus_R1": {
+    "passed": 750,
+    "R0_focused": 665,
+    "R1": 85,
+    "elapsed_s": 11.79,
+    "exit_code": 0
+  },
+  "full": {
+    "passed": 2476,
+    "elapsed_s": 97.48,
+    "exit_code": 0,
+    "includes_calibration_R2A": 55
+  },
+  "actual_hardware": "NOT_RUN",
+  "live_audio": "BLOCKED_FOR_LIVE_AUDIO",
+  "ready_for_participant_study": false,
+  "evidence_current_source": [
+    "final-simulated-run",
+    "final-blocked-run",
+    "final-replay"
+  ],
+  "historical_pre_metadata_smokes": [
+    "simulated-run",
+    "blocked-vision-run",
+    "replay"
+  ],
+  "new_regressions_observed": 0,
+  "git_mutations": "NO_COMMIT_PUSH_MERGE"
+}

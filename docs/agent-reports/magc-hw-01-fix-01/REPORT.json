@@ -1,0 +1,298 @@
+{
+  "RESULT": "PASS",
+  "BASELINE": {
+    "head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+    "actual_preimage_files": 375
+  },
+  "SOURCE_INTEGRITY": {
+    "head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+    "actual_preimage_files": 375,
+    "unchanged_existing": 371,
+    "intentional_existing_changes": [
+      "experiments/magc/LIVE.md",
+      "experiments/magc/live/__main__.py",
+      "experiments/magc/live/runner.py",
+      "experiments/magc/live/vision.py"
+    ],
+    "new_source_and_test_files": [
+      "experiments/magc/live/bootstrap/sitecustomize.py",
+      "experiments/magc/live/metadata.py",
+      "experiments/magc/live/no_audio.py",
+      "experiments/magc/live/shutdown.py",
+      "tests/magc_worker_fakes.py",
+      "tests/test_magc_no_audio.py",
+      "tests/test_magc_shutdown_repair.py"
+    ],
+    "source_postimages": {
+      "experiments/magc/LIVE.md": "7b60c1c2fd079962aded66c938f3945c3d01690283ba78c3402cba3d121ae709",
+      "experiments/magc/live/__main__.py": "7341a3227c16a91b0a892e8b7f730c5507b8842c37f74a19ae195f95411cd26d",
+      "experiments/magc/live/bootstrap/sitecustomize.py": "106a6a5385ef459da900991627e2be02f9ef313b7954c58db5dd624ef359e745",
+      "experiments/magc/live/metadata.py": "5d94b68d424cf9d7da03852799368df1b9d67a447844ee5ae2dffae0bbec876c",
+      "experiments/magc/live/no_audio.py": "f3deec8bdaa3b00c80f22e50e082ebc4ac11cad802d2ee221387d582f322fe05",
+      "experiments/magc/live/runner.py": "8ec31d47ecab97d2f6481c6ee24bc1f6229c603c7e8a3ab058e264f3a5ef1f19",
+      "experiments/magc/live/shutdown.py": "98335c57f6d73e6c1912e28bff348c6dfdf767067818f8e0e9e5aa248323b9e3",
+      "experiments/magc/live/vision.py": "4138096b251848e68c55b6acd76db477fde7f3cd2bc89c909f672665fcc7322e",
+      "tests/magc_worker_fakes.py": "b998d13797d0b39cbbd52b873f6c03e6beda2e9f801c8666f0bfe5c11ce3c82e",
+      "tests/test_magc_no_audio.py": "9785ae12f972eccca80789d314bc1bbb73e9b9afc913cef836a61890d635627a",
+      "tests/test_magc_shutdown_repair.py": "e0cf3200debe18d219351e4d0e3b798b36c924a0ce145079e0b6fd26f5b487a6"
+    },
+    "R1_R2A_all_82_preserved": true,
+    "policies_calibration_production_unchanged": true,
+    "canonical_files_preserved": 251,
+    "original_HW_evidence_entries_preserved": 83,
+    "independent_HW_review_entries_preserved": 17,
+    "R0_artifacts_preserved": 29,
+    "git_main_tags_unchanged": true,
+    "diff_check": "PASS",
+    "actual_hardware_audio_execution": "NOT_RUN"
+  },
+  "MUTATED_PATHS": [
+    "experiments/magc/LIVE.md",
+    "experiments/magc/live/__main__.py",
+    "experiments/magc/live/runner.py",
+    "experiments/magc/live/vision.py"
+  ],
+  "SHUTDOWN_LIFECYCLE": "SOFTWARE_PASS",
+  "NORMAL_DONE": "PASS",
+  "WORKER_ERROR": "PASS",
+  "FORCED_TERMINATION": "PASS_BOUNDED_SOFTWARE_FALLBACK",
+  "TERMINAL_EVENT_DRAIN": "PASS_CLASSIFY_BEFORE_APPEND_AND_ABORT",
+  "ROOT_CAUSE_PREVIOUS_HW_HANG": "UNKNOWN",
+  "ROOT_CAUSE_EVIDENCE": "Historical forced parent path confirmed; no child phase/native stack; new fakes do not prove old native cause",
+  "NO_AUDIO_ISOLATION": "PASS_CONTROLLED_OWNED_IMPORT_INITIALIZATION_GRAPH",
+  "PORTAUDIO_INITIALIZATION_GUARD": {
+    "import_before_execution": "PASS",
+    "preloaded_python_native_state": "REJECTED",
+    "ctypes_audit": "PASS",
+    "cffi_FFI_dlopen": "PASS",
+    "guarded_python_subprocesses": 32,
+    "known_dependency_sources_unchanged": true
+  },
+  "HARDWARE_METADATA": "PASS_ADDITIVE_QUALITY_V2_AND_LEGACY_INTERPRETATION",
+  "DATASET_INTEGRITY": "PASS_NORMAL_ACCEPTED_ABNORMAL_REJECTED",
+  "NEW_TESTS": {
+    "command": [
+      "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+      "-B",
+      "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_magc_shutdown_repair.py",
+      "tests/test_magc_no_audio.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 11.859000000000378,
+    "summary": "27 passed in 11.44s"
+  },
+  "TARGETED_REGRESSION": {
+    "command": [
+      "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+      "-B",
+      "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "tests/test_gesture_models.py",
+      "tests/test_gesture_recognizer.py",
+      "tests/test_gesture_stabilizer.py",
+      "tests/test_gesture_pipeline.py",
+      "tests/test_action_mapping.py",
+      "tests/test_music_controller.py",
+      "tests/test_music_session.py",
+      "tests/test_music_runtime.py",
+      "tests/test_magc_policies.py",
+      "tests/test_magc_runtime.py",
+      "tests/test_magc_replay.py",
+      "tests/test_magc_calibration_cli.py",
+      "tests/test_magc_calibration_data.py",
+      "tests/test_magc_calibration_scoring.py",
+      "tests/test_magc_calibration_search.py",
+      "tests/test_magc_live_audio.py",
+      "tests/test_magc_live_engine.py",
+      "tests/test_magc_live_integrity_fix.py",
+      "tests/test_magc_live_recording.py",
+      "tests/test_magc_live_runner.py"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 104.46800000000076,
+    "summary": "899 passed in 103.89s (0:01:43)"
+  },
+  "FULL_REGRESSION": {
+    "command": [
+      "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+      "-B",
+      "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\docs\\agent-reports\\magc-hw-01-fix-01\\pytest_guarded.py",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "exit_code": 0,
+    "elapsed_s": 149.17200000000048,
+    "summary": "2553 passed in 148.39s (0:02:28)"
+  },
+  "DETERMINISM": "PASS_INDEPENDENT_ABCD_REPLAY_D_ZERO_C_OLD_B_EQUIVALENCE",
+  "fault_cases": {
+    "normal": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "NORMAL_DONE",
+      "last_phase": "IPC_FLUSH_OR_PROCESS_EXIT",
+      "timeout_phase": null,
+      "producer_done": true,
+      "errors": [],
+      "forced": false,
+      "unreaped": false,
+      "loader_accepted": true,
+      "recording_complete": true,
+      "terminal_events": [
+        {
+          "kind": "DONE",
+          "outcome": "NORMAL_DONE",
+          "r": 0.7970000000004802
+        }
+      ],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": true,
+      "result_sha256": "e0c8c199e97ef9642ed9883af3495df25202dfae1ee6ac3a65a76ccd719ee9da"
+    },
+    "slow-close": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "NORMAL_DONE",
+      "last_phase": "IPC_FLUSH_OR_PROCESS_EXIT",
+      "timeout_phase": null,
+      "producer_done": true,
+      "errors": [],
+      "forced": false,
+      "unreaped": false,
+      "loader_accepted": true,
+      "recording_complete": true,
+      "terminal_events": [
+        {
+          "kind": "DONE",
+          "outcome": "NORMAL_DONE",
+          "r": 1.125
+        }
+      ],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": true,
+      "result_sha256": "89f35850fee9966646e247b99ff5115a47c80e35ce0f770f168860a51af0b7fd"
+    },
+    "close-error": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "WORKER_ERROR",
+      "last_phase": "IPC_FLUSH_OR_PROCESS_EXIT",
+      "timeout_phase": null,
+      "producer_done": true,
+      "errors": [
+        "VISION_CLOSE:CAMERA:RuntimeError: FAKE_CAMERA_CLOSE_ERROR",
+        "DONE_REPORTS_WORKER_ERROR"
+      ],
+      "forced": false,
+      "unreaped": false,
+      "loader_accepted": false,
+      "recording_complete": false,
+      "terminal_events": [
+        {
+          "kind": "ERROR",
+          "phase": "CAMERA_CLOSE",
+          "r": 0.46899999999914144,
+          "reason": "VISION_CLOSE:CAMERA:RuntimeError: FAKE_CAMERA_CLOSE_ERROR"
+        },
+        {
+          "kind": "DONE",
+          "outcome": "WORKER_ERROR",
+          "r": 0.46899999999914144
+        }
+      ],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": "NOT_RUN_INCOMPLETE",
+      "result_sha256": "c9032e91ed720e31c100c6b2848de1d73711ca08c0b069e75c5749a03d0771ba"
+    },
+    "blocked-camera-close": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "FORCED_TERMINATION",
+      "last_phase": "CAMERA_CLOSE_ENTER",
+      "timeout_phase": "CAMERA_CLOSE_ENTER",
+      "producer_done": false,
+      "errors": [],
+      "forced": true,
+      "unreaped": false,
+      "loader_accepted": false,
+      "recording_complete": false,
+      "terminal_events": [],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": "NOT_RUN_INCOMPLETE",
+      "result_sha256": "f5fc7a91d4b86fdeae4b83aa276f173986e94277164642e834ef179cad891527"
+    },
+    "blocked-tracker-close": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "FORCED_TERMINATION",
+      "last_phase": "TRACKER_CLOSE_ENTER",
+      "timeout_phase": "TRACKER_CLOSE_ENTER",
+      "producer_done": false,
+      "errors": [],
+      "forced": true,
+      "unreaped": false,
+      "loader_accepted": false,
+      "recording_complete": false,
+      "terminal_events": [],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": "NOT_RUN_INCOMPLETE",
+      "result_sha256": "f622695781e0ebaf3ea4aa34033d02230c69543f3e69c64425207d6a19899585"
+    },
+    "blocked-inference": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "FORCED_TERMINATION",
+      "last_phase": "INFERENCE_ENTER",
+      "timeout_phase": "INFERENCE_ENTER",
+      "producer_done": false,
+      "errors": [],
+      "forced": true,
+      "unreaped": false,
+      "loader_accepted": false,
+      "recording_complete": false,
+      "terminal_events": [],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": "NOT_RUN_INCOMPLETE",
+      "result_sha256": "0d3538a1061ec3e8f15f7cb48415031157864b6ab00d05b8068a15736f526431"
+    },
+    "feeder-pressure": {
+      "fixture": "FAKE_NO_HARDWARE",
+      "outcome": "NORMAL_DONE",
+      "last_phase": "IPC_FLUSH_OR_PROCESS_EXIT",
+      "timeout_phase": null,
+      "producer_done": true,
+      "errors": [],
+      "forced": false,
+      "unreaped": false,
+      "loader_accepted": true,
+      "recording_complete": true,
+      "terminal_events": [
+        {
+          "kind": "DONE",
+          "outcome": "NORMAL_DONE"
+        }
+      ],
+      "no_audio_proof": "PARENT_AND_WORKER_GUARDED",
+      "repeated_replay_D_zero_C": true,
+      "result_sha256": "4fe21d5e8fbbe89d7edfea2c7296f52929d024da7b16835c76ee2cd4ff7a1393"
+    }
+  },
+  "NEW_REGRESSIONS": [],
+  "OPEN_DEFECTS": "NO_CONFIRMED_SCOPED_CRITICAL_IMPORTANT; OLD_HW_CAUSE_UNLOCALIZED",
+  "KNOWN_LIMITATIONS": [
+    "NATIVE_CALLS_NOT_COOPERATIVELY_CANCELABLE",
+    "NO_OS_IPC_FILESYSTEM_HARD_DEADLINE_GUARANTEE",
+    "GUARD_NOT_UNIVERSAL_ARBITRARY_COMPILED_NATIVE_SANDBOX",
+    "NO_REAL_HARDWARE_ACCEPTANCE",
+    "SYNCHRONOUS_LIVE_AUDIO_BLOCKER_UNCHANGED"
+  ],
+  "ACTUAL_HARDWARE": "NOT_RUN",
+  "NATIVE_AUDIO": "NOT_RUN",
+  "PARTICIPANTS": 0,
+  "READY_FOR_INDEPENDENT_REVIEW": "YES",
+  "READY_FOR_HARDWARE_RERUN": "NO",
+  "READY_FOR_LIVE_AUDIO": "NO",
+  "READY_FOR_PARTICIPANT_STUDY": "NO",
+  "NEXT_ACTION": "Independent Agent E software acceptance; no hardware rerun or next stage automatically"
+}

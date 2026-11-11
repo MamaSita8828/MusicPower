@@ -1,0 +1,80 @@
+{
+  "source_hashes": {
+    "experiments/magc/live/recording.py": "677c4593bc15b9b3a2f3831be8152b0be879f4e4c8a4c186b06f73499a222eac",
+    "experiments/magc/live/runner.py": "e9604a7381f4eeab590ffe21a19fed4bbe9208f86c8d07ed9da3f31af36155aa",
+    "experiments/magc/live/__main__.py": "cd0a61234a1fa2262bdd1c69ec24e54a51b50fd7d3c6e793e0684463583b7f66",
+    "experiments/magc/live/calibration_import.py": "0245b3fbe4ee4f6750e3de96fd469a0a55c65de01ecd2b810830b4805ba49584",
+    "tests/test_magc_live_integrity_fix.py": "3a61888652bbb48ff94a56dde3fd333ed302ae2d1a6ce98bd5350e6ac1ca905d"
+  },
+  "interpreter": "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONPATH": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\src;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower"
+  },
+  "hardware": "NOT_RUN",
+  "checks": {
+    "targeted": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_magc_live_integrity_fix.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 3.7,
+      "summary": "50 passed in 3.17s"
+    },
+    "prior-regression": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/test_gesture_models.py",
+        "tests/test_gesture_recognizer.py",
+        "tests/test_gesture_stabilizer.py",
+        "tests/test_gesture_pipeline.py",
+        "tests/test_action_mapping.py",
+        "tests/test_music_controller.py",
+        "tests/test_music_session.py",
+        "tests/test_music_runtime.py",
+        "tests/test_magc_policies.py",
+        "tests/test_magc_runtime.py",
+        "tests/test_magc_replay.py",
+        "tests/test_magc_calibration_cli.py",
+        "tests/test_magc_calibration_data.py",
+        "tests/test_magc_calibration_scoring.py",
+        "tests/test_magc_calibration_search.py",
+        "tests/test_magc_live_audio.py",
+        "tests/test_magc_live_engine.py",
+        "tests/test_magc_live_recording.py",
+        "tests/test_magc_live_runner.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 71.31,
+      "summary": "849 passed in 70.80s (0:01:10)"
+    },
+    "full-regression": {
+      "command": [
+        "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 98.48,
+      "summary": "2526 passed in 97.93s (0:01:37)"
+    }
+  }
+}
