@@ -30,3 +30,11 @@ docs/agent-reports/*.zip
 *.swp
 *.swo
 *~
+
+# Local experiment outputs and private datasets (publish synthetic fixtures explicitly)
+/experiments_output/
+/experiments/magc/local-data/
+/experiments/magc/local-output/
+*-review.zip
+/docs/research/historical-proposals/*.docx
+/docs/research/legacy-review-artifacts/

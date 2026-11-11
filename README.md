@@ -1,5 +1,21 @@
 # MusicPower v1.0 Coursework Release
 
+## Experimental snapshot branch
+
+This branch preserves the v1.1 production baseline and the separate MAGC research
+pipeline. See [MAGC](experiments/magc/README.md),
+[calibration](experiments/magc/CALIBRATION.md),
+[live infrastructure](experiments/magc/LIVE.md), and
+[snapshot scope](docs/research/GIT_SNAPSHOT.md).
+Production does not import `experiments/magc`. Software checks do not establish
+hardware acceptance, live audio readiness, participant-study readiness or a
+scientific advantage. Local recordings and experiment datasets are excluded.
+
+The additional measurement scripts are preserved research utilities. Hardware
+entry points require a separate authorized run. In particular, the accuracy
+Markdown formatter contains fixed target/status wording; its labels are not
+validated acceptance conclusions. Use independently checked numeric results.
+
 MusicPower is a coursework prototype for hand-controlled music.
 
 | Milestone | Status |
@@ -44,7 +60,7 @@ it once with `py -3.11 -m venv .venv` after changing to the repository root.
 The supported Windows GUI launch workflow is:
 
 ```powershell
-cd C:\Users\isari\Cursor\MusicPower
+# Run from your MusicPower checkout.
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e .
 python -m musicpower.gui_app
@@ -102,7 +118,7 @@ For development without installing MusicPower itself, keep the required Python
 dependencies installed in the activated environment and explicitly add `src`:
 
 ```powershell
-cd C:\Users\isari\Cursor\MusicPower
+# Run from your MusicPower checkout.
 .\.venv\Scripts\Activate.ps1
 $env:PYTHONPATH = "$PWD\src"
 python -m musicpower.gui_app

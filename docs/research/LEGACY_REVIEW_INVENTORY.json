@@ -1,0 +1,381 @@
+{
+  "remote_heads_confirmed": true,
+  "files": [
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-b-task2-diff.txt",
+      "sha256": "9271d2dff3e65fa8e98f4c25a415b6005abe665d9f10488b35ecac32d35d4fcd",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-b-task2-review.sha256.txt",
+      "sha256": "34b2fc73687a08e038d450110ba001e080d5aea56c3d60c8353396e0c2d6fc03",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-c-task3-diff.txt",
+      "sha256": "63ba8e4b91a0733b120e0c914d0d81ffd05a6a57de3d7fa97ee997e1a3c10a7b",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-c-task3-review.sha256.txt",
+      "sha256": "123a779843bed08d19261ea2227cd7824ed931561018ef21a37147d41c99b8b0",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-d-task4-diff.txt",
+      "sha256": "25cebbc158821424a74284ca861e00c66f42be930792b4417276d1e857c2a258",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/agent-d-task4-review.sha256.txt",
+      "sha256": "e7b1b964116aa823b525a6976522c3a3a1cbcb3f8a8689195433ea64b2f1ee8c",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/vision-core-v0.1-final-diff.txt",
+      "sha256": "8d761da50ea2f8e8140bbe5d919de879e4fd17eee331a61dc87f11e8cba43099",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "MusicPower",
+      "branch": "main",
+      "published_head": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+      "path": "docs/agent-reports/vision-core-v0.1-final-review.sha256.txt",
+      "sha256": "fcf70593ff1f4d8efeb9ebe18e39cfdea62aa6e1abcbce4559478eaf1a4297d9",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-a",
+      "branch": "agent-a/gesture-recognizer-v0.2",
+      "published_head": "da97d0b5e5e1439b6af5c4f3070f933cba23f1cf",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-a-diff.txt",
+      "sha256": "904033de08ad7c2b9560940e25d20675ab0c514cdd87f8af24e3edc94c5235b0",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-a",
+      "branch": "agent-a/gesture-recognizer-v0.2",
+      "published_head": "da97d0b5e5e1439b6af5c4f3070f933cba23f1cf",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-a-review.sha256.txt",
+      "sha256": "b51dde1103cd31d1bfebf9856f45aa193802a9addab427bfa6e5dd1f4da37cc9",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-b",
+      "branch": "agent-b/gesture-stabilizer-v0.2",
+      "published_head": "bb737461c76b5b3bf1c040ce9c45bb684a3ce7d8",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-b-diff.txt",
+      "sha256": "1f05c02bb99e9a1e6449455eed4e9cf1e367cce0418a4b6b7b6940abb6633a5c",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-b",
+      "branch": "agent-b/gesture-stabilizer-v0.2",
+      "published_head": "bb737461c76b5b3bf1c040ce9c45bb684a3ce7d8",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-b-review.sha256.txt",
+      "sha256": "e2f648aca72255f25ca0076249c76388dba524a6b15a80bca6ae2da261f8cb68",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-c",
+      "branch": "agent-c/gesture-evaluation-v0.2",
+      "published_head": "646393f48095ce8b98df3905711d59871c20bb92",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-c-diff.txt",
+      "sha256": "39222af4cee3fe081acbbe2b456a75b6f310a0d668c2517081d6e8ba9935b004",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-c",
+      "branch": "agent-c/gesture-evaluation-v0.2",
+      "published_head": "646393f48095ce8b98df3905711d59871c20bb92",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-c-review.sha256.txt",
+      "sha256": "00ab1953c9eb84ef93ba47afe8678118276a8ea9a19a7b56d37135e4850815cc",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-cr002",
+      "branch": "cr-002/nondecreasing-gesture-timestamps",
+      "published_head": "5fdc3b74d9cf7c3223d42db6505e5d49bf584f23",
+      "path": "docs/agent-reports/gesture-engine-v0.2-cr-002-diff.txt",
+      "sha256": "a851a563455341910abe0d334cdfb2d6cc4ef72e294e3d22b125b76cb2078f65",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-cr002",
+      "branch": "cr-002/nondecreasing-gesture-timestamps",
+      "published_head": "5fdc3b74d9cf7c3223d42db6505e5d49bf584f23",
+      "path": "docs/agent-reports/gesture-engine-v0.2-cr-002-review.sha256.txt",
+      "sha256": "8b8b229735c259373619ac46024f921c121a32e7db87079f0a70302ea5310984",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-d",
+      "branch": "agent-d/gesture-runtime-v0.2",
+      "published_head": "7e26757e3f8b3a878d64f924ee31e8abd63546aa",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-d-diff.txt",
+      "sha256": "b6712cd91b8bb01d087bf080a958d785d8d6e71ed3cd89e0ca2c1b0f8e07349d",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-d",
+      "branch": "agent-d/gesture-runtime-v0.2",
+      "published_head": "7e26757e3f8b3a878d64f924ee31e8abd63546aa",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-d-review.sha256.txt",
+      "sha256": "870bf13937641f991d12369cb83cabd649d88ed35b044a5bc174a0e5e55b3dad",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr002-diff.txt",
+      "sha256": "2cdf24b24e85a992981a408756feae7dd526fce784c329ba037922fe9a1d7f48",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr002-review.sha256.txt",
+      "sha256": "8476da0338a0cb9b2c94c0664d67ec4b8d6364ffc5bd14af55f190fc2be96cc1",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr003-diff.txt",
+      "sha256": "079163c8d1b30d0ac3a01145e2a05a15c4737ab5d0876f56656d0aeb1ab0746e",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr003-review.sha256.txt",
+      "sha256": "055632e9833ee5573233c45290b72a8cf7b49a20e92ab101826893ccf6346c60",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-diff.txt",
+      "sha256": "d037f4fb13aac75af056c64039bff8c50cdc1b902566a675d86ec4e5830d6453",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-i",
+      "branch": "agent-i/gesture-v0.2-integration",
+      "published_head": "f72abbae279b08504c8fe76c12edfb5a4793cbdc",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-review.sha256.txt",
+      "sha256": "aa3d8a47c238ffcb3d0bc9d913211903db3390183b7551e4cecedb12d735094a",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-a",
+      "branch": "agent-a/gesture-ml-data-v0.3",
+      "published_head": "214bee39a71cc6cee43127321e91852480a8e5ef",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-a-diff.txt",
+      "sha256": "5ef7448ad0e4378e97688f8ef82c54800f5014e7d12534cad7e8e1f5e12dbe1e",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-a",
+      "branch": "agent-a/gesture-ml-data-v0.3",
+      "published_head": "214bee39a71cc6cee43127321e91852480a8e5ef",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-a-review.sha256.txt",
+      "sha256": "8a5c406daed0daac00db220438922fafa795d0371c19812d8db4794318fc7048",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-b",
+      "branch": "agent-b/gesture-ml-collector-v0.3",
+      "published_head": "05fab9d17b561ff28b22022e700d7311b62f90b7",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-b-diff.txt",
+      "sha256": "003bcd039025a71c0a235fec7d3e02b9f4679ff4c4b585787db670f879710102",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-b",
+      "branch": "agent-b/gesture-ml-collector-v0.3",
+      "published_head": "05fab9d17b561ff28b22022e700d7311b62f90b7",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-b-review.sha256.txt",
+      "sha256": "be7581761d33efe21515bd587a1160f7efb4adf3874ce271b5af873d59d41805",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-c",
+      "branch": "agent-c/gesture-ml-model-v0.3",
+      "published_head": "44af21e331633ee9a00ac9544a70edf9dec1c039",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-c-diff.txt",
+      "sha256": "24e73df1355b434ad6f56096a2088cfb602cdd35f7567925d245e5837e6e1f60",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-c",
+      "branch": "agent-c/gesture-ml-model-v0.3",
+      "published_head": "44af21e331633ee9a00ac9544a70edf9dec1c039",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-c-review.sha256.txt",
+      "sha256": "f07f795c72baa5d676b87ead72524482ecacf13b2f78f59c0a90147cd8028cc9",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-cr004",
+      "branch": "cr-004/russian-collector-ux",
+      "published_head": "e236d75f5bf73e42f10e20ba5ca81d6cfc626ae4",
+      "path": "docs/agent-reports/gesture-ml-v0.3-cr-004-diff.txt",
+      "sha256": "670fe407b814f1a9d820e9b65cb7f231f5280cb54627d8a5349a0c23aa63c704",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-cr004",
+      "branch": "cr-004/russian-collector-ux",
+      "published_head": "e236d75f5bf73e42f10e20ba5ca81d6cfc626ae4",
+      "path": "docs/agent-reports/gesture-ml-v0.3-cr-004-review.sha256.txt",
+      "sha256": "a9b1f7633ac444876cb06a48eb75c3ea7b97a345547943f5c4b3e0508e5162e8",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-d",
+      "branch": "agent-d/gesture-ml-comparison-v0.3",
+      "published_head": "199e61aa3bb2439562e5119a3f38fb451bab750f",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-d-diff.txt",
+      "sha256": "5037ad5e8d6b01b46d9b5cf6ec5d5c94df6180226a061601c98f9cf8d35c1b41",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-d",
+      "branch": "agent-d/gesture-ml-comparison-v0.3",
+      "published_head": "199e61aa3bb2439562e5119a3f38fb451bab750f",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-d-review.sha256.txt",
+      "sha256": "4ec150142cdf365fa46579f3626c2917ddec50843b463f4df19ff4c455ac5e54",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-e",
+      "branch": "agent-e/gesture-ml-runtime-v0.3",
+      "published_head": "0bc77185416e47aa9137d5af79a2830b574e3f85",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-e-diff.txt",
+      "sha256": "4343c4fe2b1a6eed9e55ee8e67026d3c7164db6a83721421140a08356113c1b2",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-e",
+      "branch": "agent-e/gesture-ml-runtime-v0.3",
+      "published_head": "0bc77185416e47aa9137d5af79a2830b574e3f85",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-e-review.sha256.txt",
+      "sha256": "ccc034637ee43146e2844b5d2ba78601bd549eb447309af374933de3a697ce10",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-i",
+      "branch": "agent-i/gesture-ml-v0.3-integration",
+      "published_head": "fc7545fd18968dd8b3a18f6c6e63562c44fb6803",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-cr004-diff.txt",
+      "sha256": "c9d47cf5c064c34699ce7284ed228c39a049e23677de9519e36c0c2d11eb0dca",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-i",
+      "branch": "agent-i/gesture-ml-v0.3-integration",
+      "published_head": "fc7545fd18968dd8b3a18f6c6e63562c44fb6803",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-cr004-review.sha256.txt",
+      "sha256": "049c6dfb12317bd02019af2aaff3b1e48472bbea51d21ce4f6610095f1e4fe66",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-i",
+      "branch": "agent-i/gesture-ml-v0.3-integration",
+      "published_head": "fc7545fd18968dd8b3a18f6c6e63562c44fb6803",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-diff.txt",
+      "sha256": "7add1757d1ce0dc6a16d9932c0da5fb9de35186f1f944895288bdb3ed3b9e296",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "gesture-ml-i",
+      "branch": "agent-i/gesture-ml-v0.3-integration",
+      "published_head": "fc7545fd18968dd8b3a18f6c6e63562c44fb6803",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-review.sha256.txt",
+      "sha256": "baf30f33495e726f86518de52a8b1ccc93c4596454d2410a9ab1b722cca0ec0e",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "music-v0.4-a",
+      "branch": "agent-a/music-v0.4-two-hand-vision",
+      "published_head": "48f28aa82ac49650e21d05cac5fd5e532c8d9fc4",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-a-review.sha256.txt",
+      "sha256": "7d28c53efd4c3dac1bb07558f24bb7ef14492033323498610ca84dc015609769",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "music-v0.4-d",
+      "branch": "agent-d/music-v0.4-runtime",
+      "published_head": "293069f580636ed07dd949dded99764762bf30c6",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-diff.txt",
+      "sha256": "fb5170b8b50be1e4c761e39a1a907e2ed044e321362f0eb9d4a834ae00378a22",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "music-v0.4-d",
+      "branch": "agent-d/music-v0.4-runtime",
+      "published_head": "293069f580636ed07dd949dded99764762bf30c6",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-evidence.txt",
+      "sha256": "32c4816cfa690c213152f55fa14d40e1f987d38cdddfa3feb02d5d0f8a0d6f21",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "music-v0.4-d",
+      "branch": "agent-d/music-v0.4-runtime",
+      "published_head": "293069f580636ed07dd949dded99764762bf30c6",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-review.sha256.txt",
+      "sha256": "b53c5d329e8adf4ff86978b3d8b10148417f0566485ae8c0e7e782323e263957",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "music-v04-b",
+      "branch": "agent-b/music-v0.4-core",
+      "published_head": "914a52c0e28d07808d58abe60aa429f512479373",
+      "path": "music-engine-v0.4-agent-b-review.sha256.txt",
+      "sha256": "df5f83b778521aade755ae35610ce90c3d40a604f56f3defd1f5b5cb94cb3114",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "vision-cr003",
+      "branch": "cr-003/camera-shutdown-lifecycle",
+      "published_head": "310860e8e29cadc7b196c9fd3caaf34004f481ef",
+      "path": "docs/agent-reports/vision-core-cr-003-camera-shutdown-diff.txt",
+      "sha256": "38358b2b9f5bcbccaf9f7b8e3f6700ca3dbb876ada9acd303103151cc8a9c6d3",
+      "publication": "duplicate historical review artifact retained locally"
+    },
+    {
+      "source_worktree": "vision-cr003",
+      "branch": "cr-003/camera-shutdown-lifecycle",
+      "published_head": "310860e8e29cadc7b196c9fd3caaf34004f481ef",
+      "path": "docs/agent-reports/vision-core-cr-003-camera-shutdown-review.sha256.txt",
+      "sha256": "01762bbc315628bef99797dfec0182ef0de8bcf2e3dada7b32f94e0de2e03bda",
+      "publication": "duplicate historical review artifact retained locally"
+    }
+  ]
+}
