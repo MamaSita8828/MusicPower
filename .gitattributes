@@ -1,0 +1,8 @@
+# Stable working bytes for accepted source-hash contracts; Git blobs are unchanged.
+src/musicpower/**/*.py text eol=crlf
+src/musicpower/*.py text eol=crlf
+experiments/magc/** text eol=lf
+docs/agent-reports/magc-*/** text eol=lf
+tests/test_magc*.py text eol=lf
+tests/magc_worker_fakes.py text eol=lf
+tests/fixtures/magc/** text eol=lf

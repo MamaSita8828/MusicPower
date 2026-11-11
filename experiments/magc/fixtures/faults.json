@@ -1,0 +1,545 @@
+{
+  "schema": "MAGC_SYNTHETIC_V1",
+  "provenance": "Synthetic development fixture; not participant data",
+  "events": [
+    {
+      "kind": "start",
+      "stream_id": "s",
+      "epoch": 0,
+      "r": 0
+    },
+    {
+      "kind": "tick",
+      "r": 0.0
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 1,
+      "t": 0,
+      "r": 0,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.01
+    },
+    {
+      "kind": "tick",
+      "r": 0.02
+    },
+    {
+      "kind": "tick",
+      "r": 0.03
+    },
+    {
+      "kind": "tick",
+      "r": 0.04
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 2,
+      "t": 0.04,
+      "r": 0.04,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.05
+    },
+    {
+      "kind": "tick",
+      "r": 0.06
+    },
+    {
+      "kind": "tick",
+      "r": 0.07
+    },
+    {
+      "kind": "tick",
+      "r": 0.08
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 3,
+      "t": 0.08,
+      "r": 0.08,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.09
+    },
+    {
+      "kind": "tick",
+      "r": 0.1
+    },
+    {
+      "kind": "tick",
+      "r": 0.11
+    },
+    {
+      "kind": "tick",
+      "r": 0.12
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 4,
+      "t": 0.12,
+      "r": 0.12,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.13
+    },
+    {
+      "kind": "tick",
+      "r": 0.14
+    },
+    {
+      "kind": "tick",
+      "r": 0.15
+    },
+    {
+      "kind": "tick",
+      "r": 0.16
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 5,
+      "t": 0.16,
+      "r": 0.16,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.17
+    },
+    {
+      "kind": "tick",
+      "r": 0.18
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 3,
+      "t": 0.16,
+      "r": 0.18,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.19
+    },
+    {
+      "kind": "tick",
+      "r": 0.2
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 6,
+      "t": 0.16,
+      "r": 0.2,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.21
+    },
+    {
+      "kind": "tick",
+      "r": 0.22
+    },
+    {
+      "kind": "tick",
+      "r": 0.23
+    },
+    {
+      "kind": "tick",
+      "r": 0.24
+    },
+    {
+      "kind": "tick",
+      "r": 0.25
+    },
+    {
+      "kind": "tick",
+      "r": 0.26
+    },
+    {
+      "kind": "tick",
+      "r": 0.27
+    },
+    {
+      "kind": "tick",
+      "r": 0.28
+    },
+    {
+      "kind": "tick",
+      "r": 0.29
+    },
+    {
+      "kind": "tick",
+      "r": 0.3
+    },
+    {
+      "kind": "tick",
+      "r": 0.31
+    },
+    {
+      "kind": "tick",
+      "r": 0.32
+    },
+    {
+      "kind": "tick",
+      "r": 0.33
+    },
+    {
+      "kind": "tick",
+      "r": 0.34
+    },
+    {
+      "kind": "tick",
+      "r": 0.35
+    },
+    {
+      "kind": "tick",
+      "r": 0.36
+    },
+    {
+      "kind": "tick",
+      "r": 0.37
+    },
+    {
+      "kind": "tick",
+      "r": 0.38
+    },
+    {
+      "kind": "tick",
+      "r": 0.39
+    },
+    {
+      "kind": "tick",
+      "r": 0.4
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 7,
+      "t": 0.18,
+      "r": 0.4,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.41
+    },
+    {
+      "kind": "tick",
+      "r": 0.42
+    },
+    {
+      "kind": "tick",
+      "r": 0.43
+    },
+    {
+      "kind": "tick",
+      "r": 0.44
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 8,
+      "t": 0.44,
+      "r": 0.44,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.45
+    },
+    {
+      "kind": "tick",
+      "r": 0.46
+    },
+    {
+      "kind": "tick",
+      "r": 0.47
+    },
+    {
+      "kind": "tick",
+      "r": 0.48
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 9,
+      "t": 0.48,
+      "r": 0.48,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.49
+    },
+    {
+      "kind": "tick",
+      "r": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.51
+    },
+    {
+      "kind": "tick",
+      "r": 0.52
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 10,
+      "t": 0.52,
+      "r": 0.52,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": 0.5
+    },
+    {
+      "kind": "tick",
+      "r": 0.53
+    },
+    {
+      "kind": "tick",
+      "r": 0.54
+    },
+    {
+      "kind": "tick",
+      "r": 0.55
+    },
+    {
+      "kind": "tick",
+      "r": 0.56
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 11,
+      "t": 0.56,
+      "r": 0.56,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": null
+    },
+    {
+      "kind": "tick",
+      "r": 0.57
+    },
+    {
+      "kind": "tick",
+      "r": 0.58
+    },
+    {
+      "kind": "tick",
+      "r": 0.59
+    },
+    {
+      "kind": "tick",
+      "r": 0.6
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 12,
+      "t": 0.6,
+      "r": 0.6,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": null
+    },
+    {
+      "kind": "tick",
+      "r": 0.61
+    },
+    {
+      "kind": "tick",
+      "r": 0.62
+    },
+    {
+      "kind": "tick",
+      "r": 0.63
+    },
+    {
+      "kind": "tick",
+      "r": 0.64
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 13,
+      "t": 0.64,
+      "r": 0.64,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": null
+    },
+    {
+      "kind": "tick",
+      "r": 0.65
+    },
+    {
+      "kind": "tick",
+      "r": 0.66
+    },
+    {
+      "kind": "tick",
+      "r": 0.67
+    },
+    {
+      "kind": "tick",
+      "r": 0.68
+    },
+    {
+      "kind": "observation",
+      "stream_id": "s",
+      "epoch": 0,
+      "sequence": 14,
+      "t": 0.68,
+      "r": 0.68,
+      "label": "OPEN_PALM",
+      "score": 1,
+      "play_y": null
+    },
+    {
+      "kind": "tick",
+      "r": 0.69
+    },
+    {
+      "kind": "tick",
+      "r": 0.7
+    },
+    {
+      "kind": "tick",
+      "r": 0.71
+    },
+    {
+      "kind": "tick",
+      "r": 0.72
+    },
+    {
+      "kind": "tick",
+      "r": 0.73
+    },
+    {
+      "kind": "tick",
+      "r": 0.74
+    },
+    {
+      "kind": "tick",
+      "r": 0.75
+    },
+    {
+      "kind": "tick",
+      "r": 0.76
+    },
+    {
+      "kind": "tick",
+      "r": 0.77
+    },
+    {
+      "kind": "tick",
+      "r": 0.78
+    },
+    {
+      "kind": "tick",
+      "r": 0.79
+    },
+    {
+      "kind": "tick",
+      "r": 0.8
+    },
+    {
+      "kind": "tick",
+      "r": 0.81
+    },
+    {
+      "kind": "tick",
+      "r": 0.82
+    },
+    {
+      "kind": "tick",
+      "r": 0.83
+    },
+    {
+      "kind": "tick",
+      "r": 0.84
+    },
+    {
+      "kind": "tick",
+      "r": 0.85
+    },
+    {
+      "kind": "tick",
+      "r": 0.86
+    },
+    {
+      "kind": "tick",
+      "r": 0.87
+    },
+    {
+      "kind": "tick",
+      "r": 0.88
+    },
+    {
+      "kind": "tick",
+      "r": 0.89
+    },
+    {
+      "kind": "tick",
+      "r": 0.9
+    },
+    {
+      "kind": "stop",
+      "r": 0.9
+    }
+  ]
+}

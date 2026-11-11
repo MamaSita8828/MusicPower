@@ -1,0 +1,53 @@
+{
+  "baseline": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+  "interpreter": "${MUSICPOWER_ROOT}\\.venv\\Scripts\\python.exe",
+  "cwd": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QT_QPA_PLATFORM": "offscreen",
+    "PYTHONPATH": "${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower\\src;${USER_HOME}\\.codex\\worktrees\\musicpower-magc-r1-agent-b\\MusicPower"
+  },
+  "base_command": [
+    "python.exe",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "new_tests": {
+    "modules": [
+      "tests/test_magc_policies.py",
+      "tests/test_magc_runtime.py",
+      "tests/test_magc_replay.py"
+    ],
+    "passed": 85,
+    "elapsed_s": 1.69,
+    "exit_code": 0
+  },
+  "focused_regression": {
+    "modules": [
+      "tests/test_gesture_models.py",
+      "tests/test_gesture_recognizer.py",
+      "tests/test_gesture_stabilizer.py",
+      "tests/test_gesture_pipeline.py",
+      "tests/test_action_mapping.py",
+      "tests/test_music_controller.py",
+      "tests/test_music_session.py",
+      "tests/test_music_runtime.py"
+    ],
+    "passed": 665,
+    "elapsed_s": 31.29,
+    "exit_code": 0
+  },
+  "full_regression": {
+    "modules": "all tests (no path selector)",
+    "passed": 2377,
+    "elapsed_s": 54.86,
+    "exit_code": 0
+  },
+  "hardware_camera_audio": "NOT_RUN",
+  "dependency_mutations": 0,
+  "commit_push_merge": "NOT_PERFORMED"
+}
