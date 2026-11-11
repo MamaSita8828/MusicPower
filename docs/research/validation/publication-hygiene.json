@@ -1,0 +1,14 @@
+{
+  "files_scanned": 151,
+  "rules": [
+    "private_key",
+    "github_token",
+    "openai_token",
+    "aws_access_key",
+    "credential_url",
+    "private_path",
+    "sensitive_file"
+  ],
+  "hits": [],
+  "scope": "Candidate publication plus prior all-ref 631-blob credential scan; pattern scan is not a proof of absence of every possible secret"
+}

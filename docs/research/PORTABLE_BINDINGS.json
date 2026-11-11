@@ -1,0 +1,22 @@
+{
+  "reason": "Privacy/path portability and dependency-complete source manifests; no guard removed",
+  "original_snapshot": "6caf3617fc6e5463c9d6a530202879a6d6148858",
+  "old_authority": {
+    "magc-r1": "8cc6c90fb8d0cdb50d66b6fe551184137756409c096dec8649f6f1b27a0f2e47",
+    "magc-r2-a": "d9ca7d37328b3a2f11134d27fe886ac7fd7e27eff618f8188fea414eddbe2af9"
+  },
+  "publication_authority": {
+    "magc-r1": "4cc2bf1ba1bb1af469ea526abe7ecd190b8995bf679deb554acda2b31f90b2df",
+    "magc-r2-a": "19659361c62d52177391280bdce512baa20ec80a29a168c20d4bfe555351bb5e"
+  },
+  "omitted_historical_machine_specific_helpers": [
+    "docs/agent-reports/magc-r2-a/verify_manifest.py",
+    "docs/agent-reports/magc-r2-a/verify_repeats.py"
+  ],
+  "rebound_calibration_reports": [
+    "docs\\agent-reports\\magc-r2-a\\synthetic-result\\report.json",
+    "docs\\agent-reports\\magc-r2-a\\synthetic-fallback-result\\report.json"
+  ],
+  "unchanged": "All calibration metrics/config/offsets/search/lineage; all production Git blobs; all MAGC algorithm statements except manifest digest literals",
+  "test_portability": "Absolute legacy metadata path replaced with three-field repo-local projection"
+}

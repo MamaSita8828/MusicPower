@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "postflight": {
+    "schema": "MAGC_NO_AUDIO_GUARD_V1",
+    "pid": 22784,
+    "installed": true,
+    "installed_monotonic": 84568.968,
+    "preloaded_audio_modules": [],
+    "preloaded_audio_libraries": [],
+    "native_load_barriers": [
+      "ctypes.audit",
+      "cffi.FFI.dlopen"
+    ],
+    "denied_attempts": [
+      {
+        "kind": "import",
+        "name": "sounddevice"
+      }
+    ],
+    "proof": "KNOWN_AUDIO_IMPORT_AND_NATIVE_LOAD_PATHS_GUARDED"
+  },
+  "hardware_execution": "NOT_RUN"
+}

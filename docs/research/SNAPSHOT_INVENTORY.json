@@ -1,0 +1,1999 @@
+{
+  "baseline": "b4a7685c6a7ef31e3d7fbb456249bf12645459df",
+  "hash_convention": "SHA256 of UTF-8 publication bytes with CRLF normalized to LF; this manifest excludes its own hash",
+  "files": {
+    ".gitattributes": {
+      "sha256_lf": "731d43f42361412bf0f9fe84ef04f8eb00d4cb00b952389e800982e713cd2b9d"
+    },
+    ".gitignore": {
+      "sha256_lf": "523e7da7b358d2009c1780a9f53f942ca08fb1d9a4238f13fe440aef7d5bb966"
+    },
+    "README.md": {
+      "sha256_lf": "dc654fe0426987102820419ae1b60d8cecb167b8c75043c90d17dc2709ba2e61"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/HANDOFF.md": {
+      "sha256_lf": "3ce276cb737f6224c0eecc092bd867581fa74fcee372a95035fdf88cf36e878f"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/REPORT.json": {
+      "sha256_lf": "739725731e9aff418c3ec6385119b45c391df793ce95e9b43fc14ffe30b69323"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/REVIEW.md": {
+      "sha256_lf": "72a741ea8b1d1198a00b89c906db09c91926fb0367e313b22d1d37431e1f5522"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/full-regression.txt": {
+      "sha256_lf": "832de82a0d7f455878d90cc2bab4158ce4f9deae39a888480a5c8bf199cd7d84"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/test-metadata.json": {
+      "sha256_lf": "96dc3cb0e370f0d5c441860a5899e06f662d3bcbb706361bfecd225634015b3a"
+    },
+    "docs/agent-reports/magc-r1/HANDOFF.md": {
+      "sha256_lf": "a1541219cd6cfd66ead2d26d96011aca9ef70542b6e591e291d944f0102f968a"
+    },
+    "docs/agent-reports/magc-r1/PLAN.md": {
+      "sha256_lf": "3019e508867b4249405fcc2221b31f3f8769c610a940fc86d03e4294822cc369"
+    },
+    "docs/agent-reports/magc-r1/REVIEW.md": {
+      "sha256_lf": "dfdb09303e98a89ca694c1f1405053d52e6586dc18982d559b34e2342756531a"
+    },
+    "docs/agent-reports/magc-r1/common-safety-equivalence.json": {
+      "sha256_lf": "b98517bed421236e9011371c83a6cc16abc78e49c5bfa44cbea856221e8a131d"
+    },
+    "docs/agent-reports/magc-r1/determinism.json": {
+      "sha256_lf": "2365f5142914d46f4cd71f4d0b377f6d0f0c2c95b663b619189721799f38728a"
+    },
+    "docs/agent-reports/magc-r1/focused-regression.txt": {
+      "sha256_lf": "5c09a048ceb7a3aeed4668bd2053400330f84dde6354bb8bd62329f781e41726"
+    },
+    "docs/agent-reports/magc-r1/full-regression.txt": {
+      "sha256_lf": "c51935abdb0d191254089e4ae0456b123ede18ceb3452c9ccf4c6b069999a609"
+    },
+    "docs/agent-reports/magc-r1/initial-full-regression.txt": {
+      "sha256_lf": "c2775c0ba7d506fd7bbd7d1681fbc58940a137300b05cf76c31a6c74a666f35c"
+    },
+    "docs/agent-reports/magc-r1/new-tests.txt": {
+      "sha256_lf": "869052c3a1a5a520f3cb4f3ea14f8fd73543cef0829160fb32501eaec0c74722"
+    },
+    "docs/agent-reports/magc-r1/ownership.json": {
+      "sha256_lf": "e58252b67d19635f6c61430cb30007829fc9ea2bd25645128e1a96e99340ab6a"
+    },
+    "docs/agent-reports/magc-r1/postimages.sha256.json": {
+      "sha256_lf": "4cc2bf1ba1bb1af469ea526abe7ecd190b8995bf679deb554acda2b31f90b2df"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/A.json": {
+      "sha256_lf": "f53fb3e284f31266cae82ee926e264a2ea1d42a9e9589e91b61c8e270f01230c"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/B.json": {
+      "sha256_lf": "cfca07972e5e7c8868374f77ddcee556fb451c433844ab35b54c5c87cb43be47"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/C.json": {
+      "sha256_lf": "af3ca110ed4724bd24061ebf4903638ff05ae76757281dbc9d8ac4352c2b308c"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/D.json": {
+      "sha256_lf": "53ed60b94b92cd164700cab855dd1665e89f3a8765650af4844c13a339a945dd"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/summary.json": {
+      "sha256_lf": "680ed0dc76f03c00599c36f78b920f177b7d41c00cb1b868033ca626ddf572c9"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/A.json": {
+      "sha256_lf": "60ae27cf08425d58f9d6cb9cccfbeecde572d56e51d96d9aca87b2f3d9544e69"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/B.json": {
+      "sha256_lf": "8a12173658e4e517243b65e5e085b09063655f0cc83b76a101a449e00e117142"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/C.json": {
+      "sha256_lf": "9278b76608a81f9a2c8d6a518019566321a8048f1aaf3c79aedca5524bc100c3"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/D.json": {
+      "sha256_lf": "a2e901ae42f7223af39185bd6dc72fad5004ea0dba8f5c363a3f912681cb779e"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/summary.json": {
+      "sha256_lf": "4da4b7999bef224fdb9760542d5f9d51a0a41b47910cafc69f567790b78cf7d0"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/A.json": {
+      "sha256_lf": "aa0dd6fddf23edcf77552508ba3c92e2be31345952cd63dc087a24df498bc27b"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/B.json": {
+      "sha256_lf": "9d6230cf837aa74cbe2cdb1d681d0968fcda032f8f3d0bd7f576d29e1284df7a"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/C.json": {
+      "sha256_lf": "de84e5b26a6b3763958047ff2e5236b8a64e2493a623039025369d39316798cd"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/D.json": {
+      "sha256_lf": "c3583ee39397d8688a9e2d6df263ec5668cd81c51814e6582fcb333a83b24d6c"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/summary.json": {
+      "sha256_lf": "103292ab0b16771bffb7e6030056684f2dfd3e68b6ee906fb9986f483edcf2f3"
+    },
+    "docs/agent-reports/magc-r1/source-integrity.json": {
+      "sha256_lf": "781b522e42e7ee8c0ae8fff9e303b49fa539d91a7276cdb6ec40b17667d224d2"
+    },
+    "docs/agent-reports/magc-r1/test-metadata.json": {
+      "sha256_lf": "adb1ecd8bf0d7afb26da5c29674ca81e94b68b9a440ea08c7e8cbde0fee2fd5b"
+    },
+    "docs/agent-reports/magc-r2-a/HANDOFF.md": {
+      "sha256_lf": "3f56a789b2f0b14314483f98fd7b35c47ecd2ccd3d4b59bfb34fcb8d79ac6847"
+    },
+    "docs/agent-reports/magc-r2-a/PLAN.md": {
+      "sha256_lf": "22e64744e5cef65d77149cdbbcc98e60bb4325a12df667377f517f37bbe3abad"
+    },
+    "docs/agent-reports/magc-r2-a/REVIEW.md": {
+      "sha256_lf": "6e2d596a3b915a0c31f09e56fea5d058ed4bf87be097f1d8542e4570443936ee"
+    },
+    "docs/agent-reports/magc-r2-a/determinism.json": {
+      "sha256_lf": "d9ae4b71c29865f23c8ab23516d8614f991e5303b65b2a5f91519290cfc4d74f"
+    },
+    "docs/agent-reports/magc-r2-a/focused-and-r1-regression.txt": {
+      "sha256_lf": "98d2c0ff261b58ea4089d0959eeffe28eda27c3f8fe83d600d043152f909aafc"
+    },
+    "docs/agent-reports/magc-r2-a/full-regression.txt": {
+      "sha256_lf": "4ec12f712db21f6810ec5725832a124158a5c20bcc059896252443f2c3a5863a"
+    },
+    "docs/agent-reports/magc-r2-a/integrity.json": {
+      "sha256_lf": "4447b398c29aac35bc340dd45d6cea7ef1c3e8e24598a4cb1fd77f643f6c47f8"
+    },
+    "docs/agent-reports/magc-r2-a/miss-boundary-green.txt": {
+      "sha256_lf": "5227ff6302711bfaa1d28b6831bf8bd8b32856c1de1a303f5ec5b3a27d9251d7"
+    },
+    "docs/agent-reports/magc-r2-a/miss-boundary-red.txt": {
+      "sha256_lf": "806496e3152d797952ef1433bf105efe4fa518ecf9b6e2ee5f54245539f1830f"
+    },
+    "docs/agent-reports/magc-r2-a/numeric-boundary-green.txt": {
+      "sha256_lf": "2427a4d7258fe717b1852ff826fe6b77946fc938fc3ae47ece04a011d05aba2b"
+    },
+    "docs/agent-reports/magc-r2-a/numeric-boundary-red.txt": {
+      "sha256_lf": "0473c0abfbfa993fa39b9a659648651a88746657bddd04021f566a21b4bc7040"
+    },
+    "docs/agent-reports/magc-r2-a/postimages.sha256.json": {
+      "sha256_lf": "19659361c62d52177391280bdce512baa20ec80a29a168c20d4bfe555351bb5e"
+    },
+    "docs/agent-reports/magc-r2-a/r1-preserved-snapshot.json": {
+      "sha256_lf": "d6255edfb141eaee76a10494ca416e261470cf922a24fa144a7957336917c813"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-a1.json": {
+      "sha256_lf": "5c11bbb8fc9addd05c5e719223048294ab67eaeaecd03caa0b03914a169ada3f"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-a2.json": {
+      "sha256_lf": "1a57121d91dba80db7c6213c5fff0fc70ec7f00da9b31511d8be1223e0f7e0e7"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-b1.json": {
+      "sha256_lf": "6de06a0ec0ed93c32faccd7176c20c00b05520421b55f3fd2e3d8637df74fa6e"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/offsets.json": {
+      "sha256_lf": "776a17dfd68bdbc458cad997e2528855c7ef5995d5e10f9d0b186952a1d71393"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/report.json": {
+      "sha256_lf": "42a80bedadc2f479d2b5fd110016ae3ebfcdf13fbb18c3eae8b75620b26284cc"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/summary.json": {
+      "sha256_lf": "c19e9664dee37b9b064346f7401ac0fa3a6bba26c39233629ec9c1ba52ccdad0"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-input.json": {
+      "sha256_lf": "96581692ced3ea8864ab29371f355503405ffb819e01da239dac21547990aa4b"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-low-support-input.json": {
+      "sha256_lf": "91fb180df270246a08b4c5256ab2b9849a956854fadbdfa1b04504457950a0c6"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-a1.json": {
+      "sha256_lf": "d20fad3bc17426827aa89cddb7e23e78029d55b4f3f03bbbbbaf512d793e08eb"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-a2.json": {
+      "sha256_lf": "9e41886229831049f1a67cab186c66c1fe9adc644839a85d3c4abe6bbbf9de3c"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-b1.json": {
+      "sha256_lf": "fa9cb8e1fdb6704eb3e6fa54bdc40a36b729bdc893eb8e213491a2b40f2fc9a1"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/offsets.json": {
+      "sha256_lf": "d36587cad801080b3b6db80f0d42508ed7ccc3029fd6c6c15155b157c913595a"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/report.json": {
+      "sha256_lf": "9e4633605084eb2ce989e20766f161537638099443f362cc9730390afce74cc5"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/summary.json": {
+      "sha256_lf": "e8a8f14f013820aa3934bb9d02d416b5a0d61c1dc90a30be558aa0080b829f05"
+    },
+    "docs/agent-reports/magc-r2-a/test-metadata.json": {
+      "sha256_lf": "50b4389edbf78de1b2bf0e9a5632a8b1be2ecf39afb7bc51914eb513bd7ed303"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/HANDOFF.md": {
+      "sha256_lf": "df2b354e922fc2b4e07d3e4ea9c1d1373e9152abba09bdaa749e3737218f6eca"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/METHOD.md": {
+      "sha256_lf": "8a07f5f54b26da4b2c2170f2667ac9368d83728019e6b2a2c6bc736ae101c703"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/REVIEW.md": {
+      "sha256_lf": "4683359e802747aff393615b1f75eb91ee69cdfd4598b2828cf818b46fc0fc98"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/full-regression.txt": {
+      "sha256_lf": "81826d8fe7263fe5239c656325dc3f1f59b60d195dab9d261a8ed58a40284a10"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/test-metadata.json": {
+      "sha256_lf": "b2ed63ebe1508483d862df6c73660f8628453cb67aa85dff85b3278bdead2595"
+    },
+    "docs/agent-reports/magc-r2-b/HANDOFF.md": {
+      "sha256_lf": "d248dd1693d1b77ad0df2b0e7ec9b466ae286ffc8f7c74641841847b55938b18"
+    },
+    "docs/agent-reports/magc-r2-b/REVIEW.md": {
+      "sha256_lf": "acd1088da1b31b8616df668c6bc815f9a492f455134f54776e6149f046c712b9"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/events.jsonl": {
+      "sha256_lf": "3692697335f6be7194d457e75a0b246f9f4a209e9d759ca187d8e4bcc8269291"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/manifest.json": {
+      "sha256_lf": "1ed810acd5e0de89c2aa1a153c911ae706deb836433739d1bd5f657c096075ea"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/quality.json": {
+      "sha256_lf": "a1cda60d05ca158b52d408b6df2a81bee03c43680cf28d279893bec54345e0d5"
+    },
+    "docs/agent-reports/magc-r2-b/full-regression.txt": {
+      "sha256_lf": "486127fa5e3c33d5bdc0cdff6af485d92fc39a307377d2c475c13839a2a8fdd7"
+    },
+    "docs/agent-reports/magc-r2-b/test-metadata.json": {
+      "sha256_lf": "575b482568a2aa52c9fe17840a8c72c0488e37f4770b246ac3b75fc481409114"
+    },
+    "docs/research/GIT_SNAPSHOT.md": {
+      "sha256_lf": "1ebd254e5d0f00d407c1b9b541e0baaebd3e93fffdb7a415b19043e7bc29cf48"
+    },
+    "docs/research/LEGACY_REVIEW_INVENTORY.json": {
+      "sha256_lf": "ae943944623f51984b24dc67a4c66d7cf64d1fcc5fe5682f565208130bdaa420"
+    },
+    "docs/research/PORTABLE_BINDINGS.json": {
+      "sha256_lf": "ee5b0de1c6731038f32da5bb1ce88281ea9cd07b525e822cc04c7b5b89970ea2"
+    },
+    "docs/research/WORKTREE_PARALLELISM_SOP.md": {
+      "sha256_lf": "e4d4a23320ccd4a61199421983c2f3da170bd67dc29b7aa2d84923abbe9e727e"
+    },
+    "docs/research/historical-proposals/Коадаптивная_музыкальная_система_описание.md": {
+      "sha256_lf": "37e3f08196209dbedf0af209339b6000fee0776eea62236b78373e37ffafcdbf"
+    },
+    "docs/research/historical-proposals/Методология_эксперимента_шаблон.md": {
+      "sha256_lf": "f80a51b2cb7e3ae1546eaf923e6561799b87c61272fc2587ab6ac675d2c8a355"
+    },
+    "docs/research/magc-r0/HANDOFF.md": {
+      "sha256_lf": "bcae3b7f8f43a4e90106c53257b6a7e7847ae28ad8e5e737a6ad34495dcda587"
+    },
+    "docs/research/magc-r0/MAGC-ALGORITHM-SPEC.md": {
+      "sha256_lf": "6a22d7ee55351c8be409ea37216c06279f3cca81b3f4516d51ce9ed160a855d8"
+    },
+    "docs/research/magc-r0/MAGC-EXPERIMENT-PROTOCOL.md": {
+      "sha256_lf": "4d536976389f7a45b0cac00efdabccbf74e70a2cedd2a7b3cb7651aca5f78f03"
+    },
+    "docs/research/magc-r0/MAGC-LITERATURE-MATRIX.md": {
+      "sha256_lf": "cd7df54837d8f204d916886e29b3ea59e66c245d20a969cc41bef247dab45774"
+    },
+    "docs/research/magc-r0/MAGC-RESEARCH-CONTRACT.md": {
+      "sha256_lf": "d809ff7db5cf54c9853c008338e78afea44f6ad9b9875ca2639e8f6e21f1f859"
+    },
+    "docs/research/original-manifests/magc-hw-01-fix-01.json": {
+      "sha256_lf": "c34317430e9024ec001450904d661339c6c74666849d7aaa18f2335621ae1064"
+    },
+    "docs/research/original-manifests/magc-r1.json": {
+      "sha256_lf": "930ba8403b676d2fe698e4043aa646ea8bd4711313fe172d58634a6d5f7bf274"
+    },
+    "docs/research/original-manifests/magc-r2-a.json": {
+      "sha256_lf": "629c71a37460d9e4a327aca21bfbe447d7cfe747270c76e3729cda1be99cc1a8"
+    },
+    "docs/research/original-manifests/magc-r2-b-fix-01.json": {
+      "sha256_lf": "f8b03a9dcb1f0321113f4938758c298fb2bbe25784c2abc8fd14716ecd0d7bf8"
+    },
+    "docs/research/original-manifests/magc-r2-b.json": {
+      "sha256_lf": "d071749fa803c4ca217ae8fb1bdcdc229517e2a55c5e92dafc04e850bab49e53"
+    },
+    "docs/research/validation/final-full-regression.txt": {
+      "sha256_lf": "7f28ab7e34c57d44785f4ce5ce46ed483e1427f23888be254a17d67176e9c001"
+    },
+    "docs/research/validation/history-secret-scan.json": {
+      "sha256_lf": "0cca4cfbe6497152135e509638a54fee26a7513fcecd0d23793cddab45a5fae3"
+    },
+    "docs/research/validation/offline-validation.json": {
+      "sha256_lf": "d0723494c432f2d2c67f69e458b22501dd6f5461cc4fa338e026e114cb89cb9d"
+    },
+    "docs/research/validation/publication-hygiene.json": {
+      "sha256_lf": "78bec6f5134146280dd1da512ad832b0388a90fc7183753d52d18b9f1104ec51"
+    },
+    "docs/research/validation/pytest-final-postflight.json": {
+      "sha256_lf": "8efa5d6b3b2daa0cb09e618dc94d734b8b794dd70e2dd4f4f872c2e263e01068"
+    },
+    "experiments/magc/CALIBRATION.md": {
+      "sha256_lf": "90a6b2e4a7e29c5b6ccb8fca602e5e413514f2fb382d47d38991604696dd32b3"
+    },
+    "experiments/magc/LIVE.md": {
+      "sha256_lf": "4d101465dbe5ed7bb57a7bd16614ca1288c78d66cd8314b2b48c2d3d1dfd6f7d"
+    },
+    "experiments/magc/README.md": {
+      "sha256_lf": "f36d265ce3a159df7aa00e898b2430ff46c123a927ccce996e86a79943c9fb91"
+    },
+    "experiments/magc/__init__.py": {
+      "sha256_lf": "a3ef96702db9255224d1be4cf58d6d8aaf5b8de4c1ca60b2470f87409d3d968f"
+    },
+    "experiments/magc/calibration/__init__.py": {
+      "sha256_lf": "f26a2354d2a747e3460c8ac11267f4da2c55d98e7f33fea23050e5946e107a0b"
+    },
+    "experiments/magc/calibration/__main__.py": {
+      "sha256_lf": "2c10153bdaceabaf893ca4d4cdc58fad057071cdeb649c4902125ebf224c907d"
+    },
+    "experiments/magc/calibration/data.py": {
+      "sha256_lf": "128165bb93d374757abd0f9a8e5f325d4dd3872e1b519673e8970282f4e0c5ba"
+    },
+    "experiments/magc/calibration/scoring.py": {
+      "sha256_lf": "55769be2052d459f1e696b2f3480fe6cee5b34bcb6c5bd133968b46c151c13ea"
+    },
+    "experiments/magc/calibration/search.py": {
+      "sha256_lf": "6dec4474bf493fa7314bff698fb1cca7f116204bb67aebd82612d58c1122ed6f"
+    },
+    "experiments/magc/calibration/synthetic.py": {
+      "sha256_lf": "33c1401de038b28e0dd9cb095e5ec9bc6e450682dd9e3c338dd503cad514ab34"
+    },
+    "experiments/magc/contracts.py": {
+      "sha256_lf": "c65d61dc9bae4c0e3e0ad028787021e6020b1ae19f89a6a2d37f1147e082657e"
+    },
+    "experiments/magc/executor.py": {
+      "sha256_lf": "42d2b535acd37b94e48792ef830734ba5d285a4360db941430223cfba0b9efe7"
+    },
+    "experiments/magc/fixtures/faults.json": {
+      "sha256_lf": "fe3bf22493a7f1e0db3e395922bf1577952fbe32bf3edfa529cafe89f377658b"
+    },
+    "experiments/magc/fixtures/low_fps.json": {
+      "sha256_lf": "f1d9f38008cb85d80f3e312f0202bcb44b6dad6cd4e842c25934468035d8970c"
+    },
+    "experiments/magc/fixtures/nominal.json": {
+      "sha256_lf": "52020cde4f79e44f19bcac4a824ce488359dd64a0990f1cc7336570090c3a5b9"
+    },
+    "experiments/magc/live/__init__.py": {
+      "sha256_lf": "30798fdb4503538c755dda62b3ce4cdd8c21ad9b7caa4bdf1afc633d114cc995"
+    },
+    "experiments/magc/live/__main__.py": {
+      "sha256_lf": "7341a3227c16a91b0a892e8b7f730c5507b8842c37f74a19ae195f95411cd26d"
+    },
+    "experiments/magc/live/audio.py": {
+      "sha256_lf": "5fc350ec893200d26a4949d6975098ebbe1af41ad7fcf89e0b1dcc490865c478"
+    },
+    "experiments/magc/live/bootstrap/sitecustomize.py": {
+      "sha256_lf": "106a6a5385ef459da900991627e2be02f9ef313b7954c58db5dd624ef359e745"
+    },
+    "experiments/magc/live/calibration_import.py": {
+      "sha256_lf": "dc21411c776e50091834feaac03aa6f9dd3e2ed92a1ea54ea413957b667d08df"
+    },
+    "experiments/magc/live/codec.py": {
+      "sha256_lf": "19f031b96f45340c68a0b7cd49d740b1e2f8072fb2b329f3c0f7d1716deba53c"
+    },
+    "experiments/magc/live/engine.py": {
+      "sha256_lf": "9e7e3ebdd6d255153d05736ab188c2f0a993645eebce171b10e38ccebb41e7d5"
+    },
+    "experiments/magc/live/metadata.py": {
+      "sha256_lf": "5d94b68d424cf9d7da03852799368df1b9d67a447844ee5ae2dffae0bbec876c"
+    },
+    "experiments/magc/live/no_audio.py": {
+      "sha256_lf": "f3deec8bdaa3b00c80f22e50e082ebc4ac11cad802d2ee221387d582f322fe05"
+    },
+    "experiments/magc/live/recording.py": {
+      "sha256_lf": "677c4593bc15b9b3a2f3831be8152b0be879f4e4c8a4c186b06f73499a222eac"
+    },
+    "experiments/magc/live/runner.py": {
+      "sha256_lf": "7f1d72f1410fa2922e2fc6c360bd3c472989209080eae63d7c1e2ddf520c2dc3"
+    },
+    "experiments/magc/live/shutdown.py": {
+      "sha256_lf": "98335c57f6d73e6c1912e28bff348c6dfdf767067818f8e0e9e5aa248323b9e3"
+    },
+    "experiments/magc/live/vision.py": {
+      "sha256_lf": "4138096b251848e68c55b6acd76db477fde7f3cd2bc89c909f672665fcc7322e"
+    },
+    "experiments/magc/policies.py": {
+      "sha256_lf": "ce3102f69516d4040ec919f11959f6658a3fc10910bd1944365294a9c27ab482"
+    },
+    "experiments/magc/replay.py": {
+      "sha256_lf": "c47992fa6cd30468d675f72ac77fdd751d27a948955d26163733bcbd5551a882"
+    },
+    "experiments/magc/runtime.py": {
+      "sha256_lf": "fab6a9c763b1afb4106f4f68cb91b11b7158cb4892ca5857a4b1d66c3806d03b"
+    },
+    "measure_analog.py": {
+      "sha256_lf": "beeae3c7850aa61f9521c181ac3eea89d41f77a9ad7f460453f505fef5546351"
+    },
+    "scripts/aggregate_benchmarks.py": {
+      "sha256_lf": "662a7cfc22a4e90182b4de309d61bbc99b55cbc24a7aec35ded7a2f8f48b2829"
+    },
+    "scripts/benchmark_runner.py": {
+      "sha256_lf": "841ed2ce3c3f32a1ff6e3f05e2e2e3221162d3602d7859a94cdd6e44cd5f5cea"
+    },
+    "scripts/calculate_accuracy_metrics.py": {
+      "sha256_lf": "92dac399f2f9297375bda0e279e5de3a5f9e56518999d0e362b448615fe9f993"
+    },
+    "scripts/interactive_accuracy_collector.py": {
+      "sha256_lf": "1aff2cd24d0fea87217847a584ae7c9821b72e36a4ec127430d6a03f3a3fc1c4"
+    },
+    "scripts/verify_magc.py": {
+      "sha256_lf": "aeb4fbdba90725ad6b79be24f06d29620f0640cd94c87232c245dee0de0ab652"
+    },
+    "tests/fixtures/magc/README.md": {
+      "sha256_lf": "390d70484182dd898e6ebd0a1917ac82081ad059db46857d350038fe94ff8c7e"
+    },
+    "tests/fixtures/magc/legacy-hardware-quality.json": {
+      "sha256_lf": "d4ae7b2561b3f1023d5fc2afeb2934034cc75dac2aa3b98ce03b29eb5df6853c"
+    },
+    "tests/magc_worker_fakes.py": {
+      "sha256_lf": "b998d13797d0b39cbbd52b873f6c03e6beda2e9f801c8666f0bfe5c11ce3c82e"
+    },
+    "tests/test_magc_calibration_cli.py": {
+      "sha256_lf": "462b9d66d2d424c8814e3de4a67957cebb968ed09687adceee73fb030c6f6023"
+    },
+    "tests/test_magc_calibration_data.py": {
+      "sha256_lf": "65afbab93ad72f551310e6908ebd59109f7eaba14b166070a6ea9b73c6713c0f"
+    },
+    "tests/test_magc_calibration_scoring.py": {
+      "sha256_lf": "be1b4487bc5fd60523ff1379c5c01c800decf0d63a4f650ac6a1dd4fab2a757c"
+    },
+    "tests/test_magc_calibration_search.py": {
+      "sha256_lf": "e95c00bc4d7523a35cf8f050a442357ac40c9900e91ff575342a3189176321b1"
+    },
+    "tests/test_magc_live_audio.py": {
+      "sha256_lf": "3373c7e003b31397c6481c11f405ce240607aabaf2f2472c2b0e6335e0550afc"
+    },
+    "tests/test_magc_live_engine.py": {
+      "sha256_lf": "39c8c26482b74fbb474d9fd1693d41204d499332276bf4cd95c8eaa10a258635"
+    },
+    "tests/test_magc_live_integrity_fix.py": {
+      "sha256_lf": "3a61888652bbb48ff94a56dde3fd333ed302ae2d1a6ce98bd5350e6ac1ca905d"
+    },
+    "tests/test_magc_live_recording.py": {
+      "sha256_lf": "de4f27dc715d0cb9e6fe083816370edb617373ef775bccf4809f3218226b0fc2"
+    },
+    "tests/test_magc_live_runner.py": {
+      "sha256_lf": "9fbb3172d3ca6f2b0955a56a67ca1db1693b1415066dbcae395a178f39d80dff"
+    },
+    "tests/test_magc_no_audio.py": {
+      "sha256_lf": "9785ae12f972eccca80789d314bc1bbb73e9b9afc913cef836a61890d635627a"
+    },
+    "tests/test_magc_policies.py": {
+      "sha256_lf": "d0005f8124937827662b4c14d07adce02d961ffa14c9b86824b099ff9c7673c1"
+    },
+    "tests/test_magc_replay.py": {
+      "sha256_lf": "c5706830140ab2f5727f06ff8beec72bee2f2d6d7799d7a435c95002d652d460"
+    },
+    "tests/test_magc_runtime.py": {
+      "sha256_lf": "87204f3dac63355c2e75a9d6af56bab4a50288f77462c63795e51050c0852ab0"
+    },
+    "tests/test_magc_shutdown_repair.py": {
+      "sha256_lf": "23d9b82d0d9efe7d5fdbab95fd1ebcf0a9bf58cdd9b5fb014f4b787252bd8970"
+    }
+  },
+  "original_untracked_files_preserved": [
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-b-task2-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-b-task2-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-c-task3-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-c-task3-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-d-task4-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/agent-d-task4-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/vision-core-v0.1-final-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/agent-reports/vision-core-v0.1-final-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/research/WORKTREE_PARALLELISM_SOP.md",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/Коадаптивная_музыкальная_система_описание.docx",
+      "handling": "Original Office file retained locally; proposal prose exported without author metadata"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "docs/Методология_эксперимента_шаблон.docx",
+      "handling": "Original Office file retained locally; proposal prose exported without author metadata"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/aggregated_results.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/README.txt",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/command_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/frame_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/lifecycle_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/measurement-settings.ini",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/metadata.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/quality.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/resource_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/source-manifest.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_1/summary.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/README.txt",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/command_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/frame_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/lifecycle_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/measurement-settings.ini",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/metadata.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/quality.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/resource_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/source-manifest.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_2/summary.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/README.txt",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/command_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/frame_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/lifecycle_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/measurement-settings.ini",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/metadata.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/quality.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/resource_samples.csv",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/source-manifest.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "experiments_output/benchmarks/run_3/summary.json",
+      "handling": "Local empirical experiment output; no publication"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "measure_analog.py",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "scripts/aggregate_benchmarks.py",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "scripts/benchmark_runner.py",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "scripts/calculate_accuracy_metrics.py",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "MusicPower",
+      "path": "scripts/interactive_accuracy_collector.py",
+      "handling": "Reusable source/document copied into feature branch; original left untouched"
+    },
+    {
+      "worktree": "gesture-a",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-a-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-a",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-a-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-b",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-b-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-b",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-b-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-c",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-c-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-c",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-c-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-cr002",
+      "path": "docs/agent-reports/gesture-engine-v0.2-cr-002-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-cr002",
+      "path": "docs/agent-reports/gesture-engine-v0.2-cr-002-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-d",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-d-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-d",
+      "path": "docs/agent-reports/gesture-engine-v0.2-agent-d-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr002-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr002-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr003-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-cr003-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-i",
+      "path": "docs/agent-reports/gesture-engine-v0.2-final-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-a",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-a-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-a",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-a-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-b",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-b-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-b",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-b-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-c",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-c-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-c",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-c-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-cr004",
+      "path": "docs/agent-reports/gesture-ml-v0.3-cr-004-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-cr004",
+      "path": "docs/agent-reports/gesture-ml-v0.3-cr-004-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-d",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-d-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-d",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-d-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-e",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-e-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-e",
+      "path": "docs/agent-reports/gesture-ml-v0.3-agent-e-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-i",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-cr004-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-i",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-cr004-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-i",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "gesture-ml-i",
+      "path": "docs/agent-reports/gesture-ml-v0.3-final-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v0.4-a",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-a-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v0.4-d",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v0.4-d",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-evidence.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v0.4-d",
+      "path": "docs/agent-reports/music-engine-v0.4-agent-d-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v04-b",
+      "path": "music-engine-v0.4-agent-b-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "music-v04-b",
+      "path": "music-engine-v0.4-agent-b-review.zip",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "vision-cr003",
+      "path": "docs/agent-reports/vision-core-cr-003-camera-shutdown-diff.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    },
+    {
+      "worktree": "vision-cr003",
+      "path": "docs/agent-reports/vision-core-cr-003-camera-shutdown-review.sha256.txt",
+      "handling": "Duplicate historical review package; tracked implementation already published; original hashes inventoried"
+    }
+  ],
+  "recovered_magc_originals": {
+    "docs/agent-reports/magc-hw-01-fix-01/fault-reproduction.txt": {
+      "sha256_original": "9689c187c7137a5e76785266078d2581513101f1871340de25ba51ef967f4fdc",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/first-green.txt": {
+      "sha256_original": "a9ce07faa4900252c96a507e410633ec70b832b26b3a2ed12c9904ad81dde44f",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/full-regression.txt": {
+      "sha256_original": "5c458e858616c011bd53bce897de0ac0c2e729a7c39b3759e1243e2ce1c9cecc",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/guarded-test-processes.json": {
+      "sha256_original": "5c18bdf6e2b742786bf7e80a2d6761ef837788c6e8c9954c9df41fef0c1b0eef",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/HANDOFF.md": {
+      "sha256_original": "f82229126895c00eb5451f864fd1c93f4874245f0bb02088468d2f07c7d9f730",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/integrity-after.json": {
+      "sha256_original": "b9f97b8f1ba8e9302fa719b1d026b3fdd91662d4a9f9c51b85ab6eb0a9beff55",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/integrity-log.txt": {
+      "sha256_original": "b9f97b8f1ba8e9302fa719b1d026b3fdd91662d4a9f9c51b85ab6eb0a9beff55",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/intermediate-full-regression.txt": {
+      "sha256_original": "43ff0204132b79fce833520a5c4e98f44750cc4a7af1d53047da21b755b57444",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/intermediate-test-metadata.json": {
+      "sha256_original": "b5080e2b8a3896c95448e969b0e7e0f8e6bea243da0119b288e535b92374e381",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/missing-terminal-red.txt": {
+      "sha256_original": "d16603b3bf1da06301144ceade43df3a5cb495aa99b6566d1d714a4a2bc715d4",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/new-tests.txt": {
+      "sha256_original": "624d38bf531422691e471dd0e18fb8b75f38b406461d8315962001b91fc187cc",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/no-audio-red.txt": {
+      "sha256_original": "e186bdec17d075924887dce55a670b1e96639bebdf2b87d67174a71c20086eb9",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/PLAN.md": {
+      "sha256_original": "57fb9809f9af0ec09a52b53b3e6a27f6034794e0780b87fdd557639fc870c425",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/postimages.sha256.json": {
+      "sha256_original": "0f58ce9870e9a2def65890d8314ec7386e3dc533b7270d6ce4092f6ec83c1bb2",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/preimages.json": {
+      "sha256_original": "bcf0303eab744422acf181eba294de7a5d28c579fc752065ae5e6bbc71c46dd1",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/pytest_guarded.py": {
+      "sha256_original": "07e8c86188e25f98c1f66e53acba9bf6813131a8ae8a118199f1c575d374956c",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/repair.patch": {
+      "sha256_original": "7cc19bf7ded7083452db9b46152238bd7f54aed517efa366480357f4237d3770",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/REPORT.json": {
+      "sha256_original": "d4c9778a9c390d3a134ce8f2164f34ba7dd7ad454449e16263640fbe947ed515",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/reproduce_faults.py": {
+      "sha256_original": "33e803abc3b0d877060d17b59363f1e3309084eb756e304f1948bd4b973585d8",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/REVIEW.md": {
+      "sha256_original": "72a741ea8b1d1198a00b89c906db09c91926fb0367e313b22d1d37431e1f5522",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/run_checks.py": {
+      "sha256_original": "2b9441979de88e6830e4d4579b72c9181b307edd8e86983f58b88b8c545ac7d6",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/shutdown-red.txt": {
+      "sha256_original": "8c93a9b876d5e62285bdb97bbeeddcd4640e75d9d85c0c23c7080ae50b58f7b4",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/targeted-first.txt": {
+      "sha256_original": "9eccc2f8979707ced00a0192b386cff0f35818c134467d5a32a68fed9b075894",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/targeted-regression-first.txt": {
+      "sha256_original": "abfbf16da3bae0bd3b658cedc16097b9c4e50f497b6fa3d7ca41f4a097de143f",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/targeted-regression.txt": {
+      "sha256_original": "e4812c388e305a66ae0535b4abd81ecedcb43996a5873b805fe3c8faa9da6f59",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/terminate-race-green.txt": {
+      "sha256_original": "b2a83a565a851afe7a808383db73d416cb3f1838024809afb0f409dc4b97d7e3",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/terminate-race-red.txt": {
+      "sha256_original": "42b83d984efb82d402eef23f5c287b8e9926d3fdcced8bfce1010863ab02919e",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/test-metadata.json": {
+      "sha256_original": "62eb0098bef840f568d0314050f541ee4b1ff689aa7947e2b8b5d9e07c7259f2",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/verify_integrity.py": {
+      "sha256_original": "0e8d263182498646a651b7520d097c69bbf2ff207181a4c66f337025f8f2308a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-camera-close-result.json": {
+      "sha256_original": "f5fc7a91d4b86fdeae4b83aa276f173986e94277164642e834ef179cad891527",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-inference-result.json": {
+      "sha256_original": "0d3538a1061ec3e8f15f7cb48415031157864b6ab00d05b8068a15736f526431",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-tracker-close-result.json": {
+      "sha256_original": "f622695781e0ebaf3ea4aa34033d02230c69543f3e69c64425207d6a19899585",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/close-error-result.json": {
+      "sha256_original": "c9032e91ed720e31c100c6b2848de1d73711ca08c0b069e75c5749a03d0771ba",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/feeder-pressure-result.json": {
+      "sha256_original": "4fe21d5e8fbbe89d7edfea2c7296f52929d024da7b16835c76ee2cd4ff7a1393",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/normal-result.json": {
+      "sha256_original": "e0c8c199e97ef9642ed9883af3495df25202dfae1ee6ac3a65a76ccd719ee9da",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/slow-close-result.json": {
+      "sha256_original": "89f35850fee9966646e247b99ff5115a47c80e35ce0f770f168860a51af0b7fd",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/summary.json": {
+      "sha256_original": "380d3809076b16fe0ea280e5ab88789fb2d0b559b33169efe0d45251d6b3f20a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-camera-close/events.jsonl": {
+      "sha256_original": "7bcea94072651631885520738bf6ad4ce503b56aead05088aae2005562a59de8",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-camera-close/manifest.json": {
+      "sha256_original": "fc62797f633866b57f23087b5d2ae488e09e18ff4e6666c7ca45a8ebfd997e7c",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-camera-close/quality.json": {
+      "sha256_original": "9949deb2ad77e8cf1c4f7ca0c417c8b20f3feac8a9b412ee6aaf4d6559d7d529",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-inference/events.jsonl": {
+      "sha256_original": "f8199a9a4a0dbb93888c50ec1972314246fc9a80ecce3f887b2ba58e2cb2521a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-inference/manifest.json": {
+      "sha256_original": "becc1356998a4337acada84ed3aabd6f0348f941091a47ae3c20782b0b9123dd",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-inference/quality.json": {
+      "sha256_original": "4b470026a06f89e4d3ad3e7b18aba968305935eb5d0d7f7d769c291ce8835fef",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-tracker-close/events.jsonl": {
+      "sha256_original": "aca18b1aba4c1c0f7266cd93feda5addf7422a1cb44fcff285b8d90f6e9d00e0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-tracker-close/manifest.json": {
+      "sha256_original": "1c91b9cacb8b35a809a6260a9dfc7bc9b14a728c229e2c46ef6bd16400729ec5",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/blocked-tracker-close/quality.json": {
+      "sha256_original": "e9723f5c704190ad585db7be5f2161a7747dbd9504f55bfdd525ac53d7f7c028",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/close-error/events.jsonl": {
+      "sha256_original": "51c58b422173c928bf2547ece5d40ca2041d1d308278a0094b2891a9640b96fb",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/close-error/manifest.json": {
+      "sha256_original": "f1a55d69fed3c9b9dba3699ccf2b1142fa54c00a042f59a62065dae339b13216",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/close-error/quality.json": {
+      "sha256_original": "3b62b91c70791b4e6a3ccd6792f79f3ea5f30c8448e634f3004ace28dc30a7bc",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/feeder-pressure/events.jsonl": {
+      "sha256_original": "3b0a0c3f3724c3423ec6df63b542b1bf3be2e8349ac21ff8f5a0dbc21f69e89d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/feeder-pressure/manifest.json": {
+      "sha256_original": "28040b8c112477e14b54fb7ee98a3c9dbd8e710fb808276d008e2f18e798dfc5",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/feeder-pressure/quality.json": {
+      "sha256_original": "f475bd81aaebf2dc87ec832634802d788e68133f88be25c0c63e308f972ce16a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/normal/events.jsonl": {
+      "sha256_original": "c246031e22afababe7d614fb6b157562aa6a015075fc8a8fe15a1d2312eb0af4",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/normal/manifest.json": {
+      "sha256_original": "e6f6fea857588204c8990472cd82aa3a3c5ef72f3a20402fceffb9a830070b5d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/normal/quality.json": {
+      "sha256_original": "9f8fc271048ea28385d7197c497b264b3a9bd98da88b9e331ee461a764d61c78",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/slow-close/events.jsonl": {
+      "sha256_original": "b15fe6f70bdf00d2f670fba4c90e4c16669661ec3c8d25bd2a9d566c5e9afdf9",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/slow-close/manifest.json": {
+      "sha256_original": "42049a44038f9a5dcbf31539745be4c9aa89c335f8407f5d5eb7c61c6feb4d31",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/fault-runs/slow-close/quality.json": {
+      "sha256_original": "fc8ffb49b3c40e395aa43fba49bdbedc4169c154a7d04ddceebaeed58ffe2a8b",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/preimages/experiments/magc/LIVE.md": {
+      "sha256_original": "a0ed4a8fac78be991e421097f31f3a31b7c5722a61af310801635a8ceb356f5d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/preimages/experiments/magc/live/runner.py": {
+      "sha256_original": "e9604a7381f4eeab590ffe21a19fed4bbe9208f86c8d07ed9da3f31af36155aa",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/preimages/experiments/magc/live/vision.py": {
+      "sha256_original": "04b3f829217ceb72d3d2ff0933533435e60cf6c14991e79aa56a8baf956b2799",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-hw-01-fix-01/preimages/experiments/magc/live/__main__.py": {
+      "sha256_original": "cd0a61234a1fa2262bdd1c69ec24e54a51b50fd7d3c6e793e0684463583b7f66",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r1/common-safety-equivalence.json": {
+      "sha256_original": "b98517bed421236e9011371c83a6cc16abc78e49c5bfa44cbea856221e8a131d",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/determinism.json": {
+      "sha256_original": "2365f5142914d46f4cd71f4d0b377f6d0f0c2c95b663b619189721799f38728a",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/focused-regression.txt": {
+      "sha256_original": "5c09a048ceb7a3aeed4668bd2053400330f84dde6354bb8bd62329f781e41726",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/full-regression.txt": {
+      "sha256_original": "c51935abdb0d191254089e4ae0456b123ede18ceb3452c9ccf4c6b069999a609",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/HANDOFF.md": {
+      "sha256_original": "092fc3e89ae7aa171e9c3dba93281c7628879f0cbd2d8529c37f4bfec58fdff7",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/initial-full-regression.txt": {
+      "sha256_original": "c2775c0ba7d506fd7bbd7d1681fbc58940a137300b05cf76c31a6c74a666f35c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/new-tests.txt": {
+      "sha256_original": "869052c3a1a5a520f3cb4f3ea14f8fd73543cef0829160fb32501eaec0c74722",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/ownership.json": {
+      "sha256_original": "72345773a5eed09481a1b3c77c1cb378299a982291071c7d7d7c9bec8ff0e5a5",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/PLAN.md": {
+      "sha256_original": "9c032d884f28465df9fc69d6a313f4936c136ed0c9348c04d7a9ab7deeb2c41e",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/postimages.sha256.json": {
+      "sha256_original": "8cc6c90fb8d0cdb50d66b6fe551184137756409c096dec8649f6f1b27a0f2e47",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/REVIEW.md": {
+      "sha256_original": "dfdb09303e98a89ca694c1f1405053d52e6586dc18982d559b34e2342756531a",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/source-integrity.json": {
+      "sha256_original": "9cd98d8e244ffba3da4ff597559661f440661cc8f1cb66b2e0a6ef7c0fd97d1d",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/test-metadata.json": {
+      "sha256_original": "e53ecb870d1436d93d6dbf2060c827cab05ebb4b4ffbccf9c5be809c77edd41c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/A.json": {
+      "sha256_original": "f53fb3e284f31266cae82ee926e264a2ea1d42a9e9589e91b61c8e270f01230c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/B.json": {
+      "sha256_original": "cfca07972e5e7c8868374f77ddcee556fb451c433844ab35b54c5c87cb43be47",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/C.json": {
+      "sha256_original": "af3ca110ed4724bd24061ebf4903638ff05ae76757281dbc9d8ac4352c2b308c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/D.json": {
+      "sha256_original": "53ed60b94b92cd164700cab855dd1665e89f3a8765650af4844c13a339a945dd",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/faults/summary.json": {
+      "sha256_original": "680ed0dc76f03c00599c36f78b920f177b7d41c00cb1b868033ca626ddf572c9",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/A.json": {
+      "sha256_original": "60ae27cf08425d58f9d6cb9cccfbeecde572d56e51d96d9aca87b2f3d9544e69",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/B.json": {
+      "sha256_original": "8a12173658e4e517243b65e5e085b09063655f0cc83b76a101a449e00e117142",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/C.json": {
+      "sha256_original": "9278b76608a81f9a2c8d6a518019566321a8048f1aaf3c79aedca5524bc100c3",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/D.json": {
+      "sha256_original": "a2e901ae42f7223af39185bd6dc72fad5004ea0dba8f5c363a3f912681cb779e",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/low_fps/summary.json": {
+      "sha256_original": "4da4b7999bef224fdb9760542d5f9d51a0a41b47910cafc69f567790b78cf7d0",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/A.json": {
+      "sha256_original": "aa0dd6fddf23edcf77552508ba3c92e2be31345952cd63dc087a24df498bc27b",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/B.json": {
+      "sha256_original": "9d6230cf837aa74cbe2cdb1d681d0968fcda032f8f3d0bd7f576d29e1284df7a",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/C.json": {
+      "sha256_original": "de84e5b26a6b3763958047ff2e5236b8a64e2493a623039025369d39316798cd",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/D.json": {
+      "sha256_original": "c3583ee39397d8688a9e2d6df263ec5668cd81c51814e6582fcb333a83b24d6c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r1/replay/nominal/summary.json": {
+      "sha256_original": "103292ab0b16771bffb7e6030056684f2dfd3e68b6ee906fb9986f483edcf2f3",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/determinism.json": {
+      "sha256_original": "d9ae4b71c29865f23c8ab23516d8614f991e5303b65b2a5f91519290cfc4d74f",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/focused-and-r1-regression.txt": {
+      "sha256_original": "98d2c0ff261b58ea4089d0959eeffe28eda27c3f8fe83d600d043152f909aafc",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/full-regression.txt": {
+      "sha256_original": "4ec12f712db21f6810ec5725832a124158a5c20bcc059896252443f2c3a5863a",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/HANDOFF.md": {
+      "sha256_original": "d76f78abd4e98fed96f892baa0820f104e970f5f4442b6d2fb603ba79ea16427",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/integrity.json": {
+      "sha256_original": "dc0ce771cddfc59b1ebd7bc7e80937817f6f7122608aae4a8072751a16ccb30f",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/miss-boundary-green.txt": {
+      "sha256_original": "5227ff6302711bfaa1d28b6831bf8bd8b32856c1de1a303f5ec5b3a27d9251d7",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/miss-boundary-red.txt": {
+      "sha256_original": "806496e3152d797952ef1433bf105efe4fa518ecf9b6e2ee5f54245539f1830f",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/numeric-boundary-green.txt": {
+      "sha256_original": "2427a4d7258fe717b1852ff826fe6b77946fc938fc3ae47ece04a011d05aba2b",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/numeric-boundary-red.txt": {
+      "sha256_original": "0473c0abfbfa993fa39b9a659648651a88746657bddd04021f566a21b4bc7040",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/PLAN.md": {
+      "sha256_original": "22e64744e5cef65d77149cdbbcc98e60bb4325a12df667377f517f37bbe3abad",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/postimages.sha256.json": {
+      "sha256_original": "d9ca7d37328b3a2f11134d27fe886ac7fd7e27eff618f8188fea414eddbe2af9",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/r1-preserved-snapshot.json": {
+      "sha256_original": "fd364732f88d5acac9cca659b01a974458558f6cc594e62dbbd06e635f334425",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/REVIEW.md": {
+      "sha256_original": "6e2d596a3b915a0c31f09e56fea5d058ed4bf87be097f1d8542e4570443936ee",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-input.json": {
+      "sha256_original": "96581692ced3ea8864ab29371f355503405ffb819e01da239dac21547990aa4b",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-low-support-input.json": {
+      "sha256_original": "91fb180df270246a08b4c5256ab2b9849a956854fadbdfa1b04504457950a0c6",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/test-metadata.json": {
+      "sha256_original": "9b65d15ca0c729314212edce42bcb0ca26fde419019d09737c808ac27fa886c1",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/verify_manifest.py": {
+      "sha256_original": "e6cd9bba579082881fa03cd6b109f3146a1d706f1d5e76670193cd97bb9199b6",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-a/verify_repeats.py": {
+      "sha256_original": "75ebff5bcc9232a62ec9ea87f54dcf89da63599e7272a4cb4b66fb20360d5975",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-a1.json": {
+      "sha256_original": "5c11bbb8fc9addd05c5e719223048294ab67eaeaecd03caa0b03914a169ada3f",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-a2.json": {
+      "sha256_original": "1a57121d91dba80db7c6213c5fff0fc70ec7f00da9b31511d8be1223e0f7e0e7",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/D-b1.json": {
+      "sha256_original": "6de06a0ec0ed93c32faccd7176c20c00b05520421b55f3fd2e3d8637df74fa6e",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/offsets.json": {
+      "sha256_original": "776a17dfd68bdbc458cad997e2528855c7ef5995d5e10f9d0b186952a1d71393",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/report.json": {
+      "sha256_original": "27a6437b700d6a3157284b313c14e26565977db7aadd78af143447912382a86e",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-fallback-result/summary.json": {
+      "sha256_original": "c19e9664dee37b9b064346f7401ac0fa3a6bba26c39233629ec9c1ba52ccdad0",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-a1.json": {
+      "sha256_original": "d20fad3bc17426827aa89cddb7e23e78029d55b4f3f03bbbbbaf512d793e08eb",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-a2.json": {
+      "sha256_original": "9e41886229831049f1a67cab186c66c1fe9adc644839a85d3c4abe6bbbf9de3c",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/D-b1.json": {
+      "sha256_original": "fa9cb8e1fdb6704eb3e6fa54bdc40a36b729bdc893eb8e213491a2b40f2fc9a1",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/offsets.json": {
+      "sha256_original": "d36587cad801080b3b6db80f0d42508ed7ccc3029fd6c6c15155b157c913595a",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/report.json": {
+      "sha256_original": "1279f5c4740776c1226a4fdf02194e9b7e66719279574ce337426b38391134b9",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-a/synthetic-result/summary.json": {
+      "sha256_original": "e8a8f14f013820aa3934bb9d02d416b5a0d61c1dc90a30be558aa0080b829f05",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/baseline-and-integrity.json": {
+      "sha256_original": "1272eabbfce80c683f27c5437877e71313a461e84998249f8003fb8d61595aab",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/blocked-cli.txt": {
+      "sha256_original": "6f06a8de9e5618c527d8aa1beaec891e3034c7faa4468e7d9bbd6d66d630d9b3",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/blocked-diagnostic.json": {
+      "sha256_original": "780ad747ee740abb13ef6fd7881087cc6c83889c1dd76b9b9660ed8ae419e8bf",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/focused-regression.txt": {
+      "sha256_original": "5ed31031571d7507406f0a67d8abadba073bd05203c515363ff0b10128706c4a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/full-regression.txt": {
+      "sha256_original": "486127fa5e3c33d5bdc0cdff6af485d92fc39a307377d2c475c13839a2a8fdd7",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/HANDOFF.md": {
+      "sha256_original": "75ab1ef64d2f19faf88e97bbc917dbfb92844c087bed535d9a8a194e1233aa3e",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/new-tests.txt": {
+      "sha256_original": "0a610252129ea571f82acc9a969c5f550918bc52237b64578a55d1e0d40251d0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/PLAN.md": {
+      "sha256_original": "ac7f65e248110e804655c720b1b304e9a9f4bc8f8ca47f18a0bffda41040ac81",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/postimages.sha256.json": {
+      "sha256_original": "1c586938fe8f4e5275bc5d8b62e3057cbd447f87d18646018678a77357e6b96a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/replay_and_verify.py": {
+      "sha256_original": "0021884420ea5c130e51c1e3a20e507c427bdf23ef43aaedcc675e03cd35134b",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/review-boundaries-red.txt": {
+      "sha256_original": "16f61ee6cf39e97d6c9d505366b476c62f87aa68ec9c782fe2a4781648ee697d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/REVIEW.md": {
+      "sha256_original": "28cc837753cc86b06e87c198e541dea179a5243e019be873f9031d298ead2fa7",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/test-metadata.json": {
+      "sha256_original": "1fa312e4925c27d17ec51a9fb10b478ff89e45a9edd3cd4732ece8881cb6f327",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/worker-cleanup-red.txt": {
+      "sha256_original": "f98999a8a1edcd325bde72ea71992cdc9b1a446e33737b96ae1d09e58f9bd15a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/blocked-vision-run/events.jsonl": {
+      "sha256_original": "81ac5c708e73f71e4b09103560826aa0a5c090b0fb79252838d41b3fcb912531",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/blocked-vision-run/manifest.json": {
+      "sha256_original": "fe3e65e9c59266a3c9392493710f2c2502b334a64db4d7cefb5adf384ecb2422",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/blocked-vision-run/quality.json": {
+      "sha256_original": "d9cfb4f8f9b69959dedee8b609568926927e2cccd7491ff62f569a0fb5ab8a14",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-blocked-run/events.jsonl": {
+      "sha256_original": "c14864c05712fde1a125de83ca26ae4059a96c5bed2fcfab556be77947aaedb7",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-blocked-run/manifest.json": {
+      "sha256_original": "fa39b54bbd4c62043033ac22dac8039f75f2f18f41b93bcb342ab3712cda663d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-blocked-run/quality.json": {
+      "sha256_original": "79df9327e5dbbbe9cf206e503b0feb3e7cba8bd54db0b29203ebe2667497d479",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-replay/A.json": {
+      "sha256_original": "fdae0b89275de5c426a13f69862b8fd0f987aeb9140d322d6c6a35ff63a15872",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-replay/B.json": {
+      "sha256_original": "97974721b202b4852fa66d7ede893a74c245ff1b844151401f7c2939393b1dfe",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-replay/C.json": {
+      "sha256_original": "e0fce4fa98ff2793f780ce24c94f5359a2dd4f8ed057496e47e97aa82bba6d42",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-replay/D.json": {
+      "sha256_original": "d3c447247c950e8b0277049f447daa9679e47f86f5a938e372eac427a6041599",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-replay/summary.json": {
+      "sha256_original": "f0f5a2874bad57d7bf3699787f08f96d5c308c4fa263c93b9fa883ae51e07cb0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/events.jsonl": {
+      "sha256_original": "3692697335f6be7194d457e75a0b246f9f4a209e9d759ca187d8e4bcc8269291",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/manifest.json": {
+      "sha256_original": "1ed810acd5e0de89c2aa1a153c911ae706deb836433739d1bd5f657c096075ea",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/final-simulated-run/quality.json": {
+      "sha256_original": "a1cda60d05ca158b52d408b6df2a81bee03c43680cf28d279893bec54345e0d5",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b/replay/A.json": {
+      "sha256_original": "5870f225c70551f731ea641a6597ab74e58fe2ef7ea465e6036260672b5a95ff",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/replay/B.json": {
+      "sha256_original": "1781381cc5ebeff7c0bf7a3eaecb359db27fcbeaa4f3dc186c5aae1533b9455c",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/replay/C.json": {
+      "sha256_original": "7ee7c328213f57b5db9202102136bd2227b148c0500209243f4cfcd5c2506810",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/replay/D.json": {
+      "sha256_original": "a456f3ccfdbaef76db730733a7c1c90bd22a3eea290e79779bb2c7066743f396",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/replay/summary.json": {
+      "sha256_original": "edb903000aa678190ceb95df6d5f972b8cf009d6bb1d319fa61c5802db65b798",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/simulated-run/events.jsonl": {
+      "sha256_original": "0cecadc758e5adf3871d9b4daf07c94b8463e576280f5e38c0960e4f5ade9b67",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/simulated-run/manifest.json": {
+      "sha256_original": "1d1423d89605bbf0b4cfe75778aa2d5872fae6807fcbf0fe705d99e9431e2e1a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b/simulated-run/quality.json": {
+      "sha256_original": "44d6f765a7623de5cb4f5a655c4dc69c0dc5fd9f8194a4b6f8c1390509a83b66",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/audit-cache-green.txt": {
+      "sha256_original": "b45b7c1cf36b2e7591a9f94efc94bb8fb6747f8821070e5fa425676344cfe10a",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/audit-cache-red.txt": {
+      "sha256_original": "d37899219d22e6091ab5d98bdf9c1b67781b310881222583f00a01f11881a5ed",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-replay-A.json": {
+      "sha256_original": "f131a59ecd4cc0a3253910811ec727d3ce261c47589d1e6d470aae3167a6cf5d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-replay-B.json": {
+      "sha256_original": "81dc766ab5a4fc27d3f397c7dfc5a9bfe189a921a75fa8935e0c34f304e0a3be",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-replay-C.json": {
+      "sha256_original": "d480aa78c99255311e3b3e0345b092fef200adc1c0c5957e9ef87f6345addd30",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-replay-D.json": {
+      "sha256_original": "29167fff2b795a7b64362a671a975ce3b24b47f7833eafb7f14a9463017d7386",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/failure-reason-red.txt": {
+      "sha256_original": "ec7cde5a3ce5cef037cc56d1738627b50261cd27c1cef77799a7d804d2114f28",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/first-green-check.txt": {
+      "sha256_original": "fb39b6e303a4a61fe98777e96e28f79c2291ff570e45899b0d228b3528f078d4",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/full-regression.txt": {
+      "sha256_original": "9e95054c49ae5b3f0d70e3f2ae28fdd30e0c46be87ef46c7e899a5c86b183337",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/HANDOFF.md": {
+      "sha256_original": "5f125be00b6535e3ec4a29a0b0129034600ac892a0dd811bf15dab14157683cf",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/integrity-and-determinism.json": {
+      "sha256_original": "a8f29784128ce382ef0fd50d27af0b461d481eb74038ffd2eb79e6e7405554b0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/integrity-log.txt": {
+      "sha256_original": "a8f29784128ce382ef0fd50d27af0b461d481eb74038ffd2eb79e6e7405554b0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/intermediate-full-regression.txt": {
+      "sha256_original": "ae3e66f1689ab5c695bf4e5537e359dab38cf8f81dcece033273b83c7e2c94bd",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/intermediate-test-metadata.json": {
+      "sha256_original": "e6e7c5bf7a9246b94f07f683372eb1292d2c893b2ca5c607113e94b6b2531ccd",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/METHOD.md": {
+      "sha256_original": "553ee92faf9e713548eeff88e921579e217845534ce2bb574948d34ce6457a97",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/original-review-reproductions.json": {
+      "sha256_original": "7946f402e8ff820d060414cf03d50ae468b1fc36bd405e4ae05f20fc965d3a2d",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/PLAN.md": {
+      "sha256_original": "c8b96e274e7225f856ffdea15ec2a4ad87596e14280cd20354f10640c43cff77",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/postimages.sha256.json": {
+      "sha256_original": "d94a9df7012106436a888d019205dc1b62d6cd5ec028761b3e35ca8ee452778b",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/preimages.json": {
+      "sha256_original": "887d329c29d6953a72c8f28fdda0191b10bc3ada56fe2932b8086f1883b5aa84",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/prior-regression.txt": {
+      "sha256_original": "ea7ebc9bff009da55986507369f1269935059412fcc70ff8621408ee6afae0ca",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/recording-identity-red.txt": {
+      "sha256_original": "77e3f9f9dab7dc66f124866ef27cbff1def649a8f7db0499ea1c24cb78a2b9fa",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/red.txt": {
+      "sha256_original": "91b39297df3fa93c889c846312aaaba618862160e1c1de7d7060f4812f9af248",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/repair.patch": {
+      "sha256_original": "7042e97990a930e5694af227b701c32683d3a1eb773b78b5e0c35c713e722d46",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/reproduce.py": {
+      "sha256_original": "2495795bad70511c533b6996625a2d2984f536c565a7bf1dad35137e01981509",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/reproduction.json": {
+      "sha256_original": "cb52641fc6b657d7f9558b12e3acd3c2f71ff1e902098ca72edf9d5ae284dcef",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/REVIEW.md": {
+      "sha256_original": "4683359e802747aff393615b1f75eb91ee69cdfd4598b2828cf818b46fc0fc98",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/run_checks.py": {
+      "sha256_original": "4a3e52feb3177b96fcd978488b48519dcbafc64edb4c59706606906306aa7e40",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/targeted.txt": {
+      "sha256_original": "8fb516fa6952ea4eace72cfb6d7daa1b547c14adc06ebb039ee13a8b1048fbf8",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/test-metadata.json": {
+      "sha256_original": "1ca45eec947568ba10b47cf8e05c648bad7ffacad473c82717ec935adf223713",
+      "publication": "included; see portable binding receipt"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/verify_integrity.py": {
+      "sha256_original": "58e707e53feff2ef1288e87c7b7ecfed4260d4e428b3dfcdd8573efffd26c2d2",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-simulated-run/events.jsonl": {
+      "sha256_original": "30e98a47674cd063b438e1f16eb9eed25bcc773227000b89b486d8698f0cfb09",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-simulated-run/manifest.json": {
+      "sha256_original": "24eb2827b961f0787c274939bad44a6be8c4dfd4ac966d6a362ed1a4f382df93",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/calibrated-simulated-run/quality.json": {
+      "sha256_original": "1e1ac662c2eb0599add68cf9b20f9d73b62efe48bb0f03ffc8cb0000297353ac",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/preimages/experiments/magc/live/recording.py": {
+      "sha256_original": "b6982f7a3548d0c2651ba77bf17039ff615915853b619c1b2fca468de01ba711",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/preimages/experiments/magc/live/runner.py": {
+      "sha256_original": "48d6528d2c31a73753f572e9a6a164def48e7aa819b9c1958e5e3a07e8a18d72",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/preimages/experiments/magc/live/__main__.py": {
+      "sha256_original": "1c53b3aec1a4a81bc9193b14ad42578c4300509238368086724c3f86c655c74e",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/quality-write-failure/events.jsonl": {
+      "sha256_original": "69f94e6733cd1373c1b84df59b8e18b4a787d52da417c4144ad23effaebe1ffb",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "docs/agent-reports/magc-r2-b-fix-01/quality-write-failure/manifest.json": {
+      "sha256_original": "554cfab4d0fbf7b45cd3da743975dfe644236bd4a034201ce49920da906cc0d0",
+      "publication": "local recovered original only; raw/intermediate/duplicate evidence omitted"
+    },
+    "experiments/magc/CALIBRATION.md": {
+      "sha256_original": "3b254e1d47eb3d815878b7fe6d6438f2d642b30a055bab472eaee436856db81c",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/contracts.py": {
+      "sha256_original": "c65d61dc9bae4c0e3e0ad028787021e6020b1ae19f89a6a2d37f1147e082657e",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/executor.py": {
+      "sha256_original": "42d2b535acd37b94e48792ef830734ba5d285a4360db941430223cfba0b9efe7",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/LIVE.md": {
+      "sha256_original": "7b60c1c2fd079962aded66c938f3945c3d01690283ba78c3402cba3d121ae709",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/policies.py": {
+      "sha256_original": "ce3102f69516d4040ec919f11959f6658a3fc10910bd1944365294a9c27ab482",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/README.md": {
+      "sha256_original": "4c024cd707fae56abe8c99297d1834a966790dbeb765f322972654f15281fd7b",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/replay.py": {
+      "sha256_original": "c47992fa6cd30468d675f72ac77fdd751d27a948955d26163733bcbd5551a882",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/runtime.py": {
+      "sha256_original": "fab6a9c763b1afb4106f4f68cb91b11b7158cb4892ca5857a4b1d66c3806d03b",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/__init__.py": {
+      "sha256_original": "a3ef96702db9255224d1be4cf58d6d8aaf5b8de4c1ca60b2470f87409d3d968f",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/data.py": {
+      "sha256_original": "128165bb93d374757abd0f9a8e5f325d4dd3872e1b519673e8970282f4e0c5ba",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/scoring.py": {
+      "sha256_original": "55769be2052d459f1e696b2f3480fe6cee5b34bcb6c5bd133968b46c151c13ea",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/search.py": {
+      "sha256_original": "2d2fc6ab9f52d987d0aaa56ce7a001c98c530b252a1829d4a1ed410289aad70e",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/synthetic.py": {
+      "sha256_original": "33c1401de038b28e0dd9cb095e5ec9bc6e450682dd9e3c338dd503cad514ab34",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/__init__.py": {
+      "sha256_original": "f26a2354d2a747e3460c8ac11267f4da2c55d98e7f33fea23050e5946e107a0b",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/calibration/__main__.py": {
+      "sha256_original": "2c10153bdaceabaf893ca4d4cdc58fad057071cdeb649c4902125ebf224c907d",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/fixtures/faults.json": {
+      "sha256_original": "015bcbcf205aa60f5119d5f18e8e99bf1333d287b3aca4295526e3550d68238e",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/fixtures/low_fps.json": {
+      "sha256_original": "f339f729ca19e0b3e56899ff06c54f1daef90685c0cfeac5b90d42b346ce807e",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/fixtures/nominal.json": {
+      "sha256_original": "c144910b2189df156f3ac732aa8421f24687d8a513508f7d713559c549e11dbc",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/audio.py": {
+      "sha256_original": "5fc350ec893200d26a4949d6975098ebbe1af41ad7fcf89e0b1dcc490865c478",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/calibration_import.py": {
+      "sha256_original": "0245b3fbe4ee4f6750e3de96fd469a0a55c65de01ecd2b810830b4805ba49584",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/codec.py": {
+      "sha256_original": "19f031b96f45340c68a0b7cd49d740b1e2f8072fb2b329f3c0f7d1716deba53c",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/engine.py": {
+      "sha256_original": "9e7e3ebdd6d255153d05736ab188c2f0a993645eebce171b10e38ccebb41e7d5",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/metadata.py": {
+      "sha256_original": "5d94b68d424cf9d7da03852799368df1b9d67a447844ee5ae2dffae0bbec876c",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/no_audio.py": {
+      "sha256_original": "f3deec8bdaa3b00c80f22e50e082ebc4ac11cad802d2ee221387d582f322fe05",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/recording.py": {
+      "sha256_original": "677c4593bc15b9b3a2f3831be8152b0be879f4e4c8a4c186b06f73499a222eac",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/runner.py": {
+      "sha256_original": "8ec31d47ecab97d2f6481c6ee24bc1f6229c603c7e8a3ab058e264f3a5ef1f19",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/shutdown.py": {
+      "sha256_original": "98335c57f6d73e6c1912e28bff348c6dfdf767067818f8e0e9e5aa248323b9e3",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/vision.py": {
+      "sha256_original": "4138096b251848e68c55b6acd76db477fde7f3cd2bc89c909f672665fcc7322e",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/__init__.py": {
+      "sha256_original": "30798fdb4503538c755dda62b3ce4cdd8c21ad9b7caa4bdf1afc633d114cc995",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/__main__.py": {
+      "sha256_original": "7341a3227c16a91b0a892e8b7f730c5507b8842c37f74a19ae195f95411cd26d",
+      "publication": "included; see portable binding receipt"
+    },
+    "experiments/magc/live/bootstrap/sitecustomize.py": {
+      "sha256_original": "106a6a5385ef459da900991627e2be02f9ef313b7954c58db5dd624ef359e745",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/magc_worker_fakes.py": {
+      "sha256_original": "b998d13797d0b39cbbd52b873f6c03e6beda2e9f801c8666f0bfe5c11ce3c82e",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_action_mapping.py": {
+      "sha256_original": "aeb17c89557bf8ce0570e4ee6444227bc251996f2a315b6154301d9197fcf921",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_capture.py": {
+      "sha256_original": "ea351f8dd3b9cb58edaa5f6774a68a083c6633be662b7fb9389626ba5cc8b6b0",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_features.py": {
+      "sha256_original": "bdf3c7e25d0eae7fc3e9acebf0b2c82995517da3e09a45dfda25d4034ad4e034",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_evaluation.py": {
+      "sha256_original": "14703a4ac7b3774fa4db398e979d25e0ab79ac7d949a5c964916d26a00bd5238",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_models.py": {
+      "sha256_original": "f17014716c87633a20b3da5b2f9ef4d48096f774263e066b9a40623c740d16a5",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_pad.py": {
+      "sha256_original": "124546a5d11ee5ade57bcfdbe2b6c3af40976bdce9bdf5b11c71df386c6be331",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_pipeline.py": {
+      "sha256_original": "c9b90fd0facf67306d923647140363732ab72addba3d94f1d46781835b9fd4fd",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_recognizer.py": {
+      "sha256_original": "5dd68f0b58ff5de37efdba83ed7e7fa1940ef0d755ab6d0eff4446496c162a32",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gesture_stabilizer.py": {
+      "sha256_original": "270047c258aeeb11d6bcdff8fcc02d91b96789916f884617e8bcccf2206aa0c4",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_app.py": {
+      "sha256_original": "4b6e4058a6b458afc51190ae3da8255f97d0607465c763dfed0f4b5693b1c09e",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_main_window.py": {
+      "sha256_original": "3c892e1d4f13b127186bac2f36881b7a50c8db0277078d145ddfbaeef5b0e39d",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_preview.py": {
+      "sha256_original": "5a76f3dc2122513c38c2d579507dc9f3782c905b311a0c5caef97330ba5c5bf6",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_profiles.py": {
+      "sha256_original": "801e3093164fc7cb4d2050bd734ce5ede5e449fabd0af2600a34e2c5fd9a623d",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_settings.py": {
+      "sha256_original": "144012fc620d3ccda6985c3358d36528346976f509bf7a42e48a6c388ac618a4",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_gui_worker.py": {
+      "sha256_original": "0af59df1ae80f36e554adbb8b8dfd5654a82df89f63b744e110e6ebf56c7e272",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_calibration_cli.py": {
+      "sha256_original": "462b9d66d2d424c8814e3de4a67957cebb968ed09687adceee73fb030c6f6023",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_calibration_data.py": {
+      "sha256_original": "65afbab93ad72f551310e6908ebd59109f7eaba14b166070a6ea9b73c6713c0f",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_calibration_scoring.py": {
+      "sha256_original": "be1b4487bc5fd60523ff1379c5c01c800decf0d63a4f650ac6a1dd4fab2a757c",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_calibration_search.py": {
+      "sha256_original": "e95c00bc4d7523a35cf8f050a442357ac40c9900e91ff575342a3189176321b1",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_live_audio.py": {
+      "sha256_original": "3373c7e003b31397c6481c11f405ce240607aabaf2f2472c2b0e6335e0550afc",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_live_engine.py": {
+      "sha256_original": "39c8c26482b74fbb474d9fd1693d41204d499332276bf4cd95c8eaa10a258635",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_live_integrity_fix.py": {
+      "sha256_original": "3a61888652bbb48ff94a56dde3fd333ed302ae2d1a6ce98bd5350e6ac1ca905d",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_live_recording.py": {
+      "sha256_original": "de4f27dc715d0cb9e6fe083816370edb617373ef775bccf4809f3218226b0fc2",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_live_runner.py": {
+      "sha256_original": "9fbb3172d3ca6f2b0955a56a67ca1db1693b1415066dbcae395a178f39d80dff",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_no_audio.py": {
+      "sha256_original": "9785ae12f972eccca80789d314bc1bbb73e9b9afc913cef836a61890d635627a",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_policies.py": {
+      "sha256_original": "d0005f8124937827662b4c14d07adce02d961ffa14c9b86824b099ff9c7673c1",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_replay.py": {
+      "sha256_original": "c5706830140ab2f5727f06ff8beec72bee2f2d6d7799d7a435c95002d652d460",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_runtime.py": {
+      "sha256_original": "87204f3dac63355c2e75a9d6af56bab4a50288f77462c63795e51050c0852ab0",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_magc_shutdown_repair.py": {
+      "sha256_original": "e0cf3200debe18d219351e4d0e3b798b36c924a0ce145079e0b6fd26f5b487a6",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_measure_runtime.py": {
+      "sha256_original": "3c59507c4b1f5ac2f1d0cfc9cd7f7a719c18205dd6385ecabca0b001e6e16075",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_models.py": {
+      "sha256_original": "6902b0ee5a8b9fa35de2766253662814d51d3f8e496e87ac92d9eceb231ecb9a",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_motion.py": {
+      "sha256_original": "823f936030b9ffafc0c52b3c08f30c278674f32566732251c027475739976398",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_audio.py": {
+      "sha256_original": "64f097b5e3a1ea16874ae8e5de5ad662d7747c0788ef78fbc81b37eefe592b6f",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_controller.py": {
+      "sha256_original": "b45ca2de97413e9631cda9c8caf5732cf607273a9738ac39468585eaa84f4bad",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_hand_control.py": {
+      "sha256_original": "a6ccdcb78323e42c058dff3f4044d15a4e01cc746231aa8869c5242e738aac76",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_hud.py": {
+      "sha256_original": "3f8bb9f8cec8232c7fb3bf024f165fb0cdf19d29757ab818b976196a0c9514b6",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_models.py": {
+      "sha256_original": "18ab46090b180996ee374eba5ffa81a5ed6b3c24b5fa3ac6d325bbb1a8510d65",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_pitch.py": {
+      "sha256_original": "c3134c1af5cda4d8679e26b16c4eae70ee5b0f53621b9c5f14a2b421a123cd6f",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_runtime.py": {
+      "sha256_original": "0ed6b90ec67b960fdfedb5a72270d6829fb00271355686542ef35990bd197987",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_music_session.py": {
+      "sha256_original": "1ad0e079ce6ed47c3f6ca57a8bd9419f082b5dc770bf0d16949b48efea16e1ad",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_packaging.py": {
+      "sha256_original": "af5bdd3dd800abc2b352825cf34643a15208e56b04237ee712461d02d42d9e3d",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_pipeline.py": {
+      "sha256_original": "c4d0d6bc235f81d446e1efce40b6d4ebca9c2c9dd8bd392e797b3180d5a69779",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_profile_contracts.py": {
+      "sha256_original": "b414f4f76529d5a76ff546f35b6edc8cba8430bb563ad051d734a42476c584f7",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_stability.py": {
+      "sha256_original": "68e9bbb8b8a23e525cf19bc4fecdf1c92c7c64335d1e71a81bf767cd41293fd6",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_storage.py": {
+      "sha256_original": "2114a0148e0331ac2d0901715466ea3d95110fda5ff22fcf820912237a493615",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_tracker.py": {
+      "sha256_original": "dbd87292f9014e27ec78b7659b171602ede426cf6d634dca608e5fe479f079f7",
+      "publication": "included; see portable binding receipt"
+    },
+    "tests/test_two_hand_tracker.py": {
+      "sha256_original": "18fdd1a5bae88cff02b9e001d39bda214f111be84600b99918033d65eb8d618c",
+      "publication": "included; see portable binding receipt"
+    }
+  },
+  "ignored_local_categories": [
+    "venvs",
+    "caches",
+    "camera/audio data",
+    "models/SoundFonts",
+    "experiments_output",
+    "original Office metadata",
+    "redundant review packages"
+  ]
+}
