@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from math import isfinite
 from pathlib import Path
 import sys
 
@@ -68,11 +69,14 @@ def compute_metrics(trials: list[dict]) -> dict:
         matrix[true_idx][pred_idx] += 1
 
         lat = r.get("latency_ms")
-        if lat:
+        if lat is not None and lat != "":
             try:
-                latencies.append(float(lat))
-            except ValueError:
+                value = float(lat)
+            except (TypeError, ValueError):
                 pass
+            else:
+                if isfinite(value) and value >= 0:
+                    latencies.append(value)
 
     total_trials = sum(sum(row) for row in matrix)
 
@@ -156,18 +160,38 @@ def format_markdown_report(report: dict) -> str:
     m = report["confusion_matrix_5x5"]
     pc = report["per_class"]
 
+    # These are reference counts from the historical 250-trial collector, not
+    # evidence that the study protocol, labels, or acquisition were valid.
+    comparable = report["total_trials"] == 250 and all(
+        pc[name]["support"] == 50 for name in LABELS
+    )
+    all_known_supported = all(pc[name]["support"] > 0 for name in KNOWN_LABELS)
+    unknown_supported = pc["UNKNOWN"]["support"] > 0
+    known_supported = report["known_trials"] > 0
+
+    def percentage(key: str, available: bool) -> str:
+        return f"{report[key] * 100:.2f}%" if available else "НЕТ ДАННЫХ"
+
+    def status(met: bool, available: bool = True) -> str:
+        if not comparable or not available:
+            return "НЕ ОЦЕНЕНО"
+        return "ДОСТИГНУТ" if met else "НЕ ДОСТИГНУТ"
+
     lines = []
     lines.append("# Протокол испытаний точности распознавания жестов MusicPower (Раздел 4.6.2)")
     lines.append("")
     lines.append(f"- **Всего попыток**: {report['total_trials']}")
-    lines.append(f"- **Общая Accuracy (250 попыток)**: **{report['overall_accuracy'] * 100:.2f}%**")
-    lines.append(f"- **Accuracy по 4 известным жестам (200 попыток)**: **{report['known_accuracy'] * 100:.2f}%**")
-    lines.append(f"- **Macro-F1 (среднее 4 известных жестов)**: **{report['macro_f1_4'] * 100:.2f}%**")
-    lines.append(f"- **Доля корректного распознавания UNKNOWN (Rejection Recall)**: **{report['rejection_recall'] * 100:.2f}%**")
-    lines.append(f"- **Коэффициент ложного допуска (FAR на неизвестных позах)**: **{report['false_acceptance_rate'] * 100:.2f}%**")
-    lines.append(f"- **Коэффициент ложного отказа (FRR на известных жестах)**: **{report['known_false_rejection_rate'] * 100:.2f}%**")
-    if report["latency_stats"]["median_ms"] is not None:
-        lines.append(f"- **Задержка этапа классификации (median / p95)**: {report['latency_stats']['median_ms']:.2f} мс / {report['latency_stats']['p95_ms']:.2f} мс")
+    lines.append(f"- **Общая Accuracy (N={report['total_trials']})**: **{percentage('overall_accuracy', report['total_trials'] > 0)}**")
+    lines.append(f"- **Accuracy по 4 известным жестам (N={report['known_trials']})**: **{percentage('known_accuracy', known_supported)}**")
+    lines.append(f"- **Macro-F1 (среднее 4 известных жестов)**: **{percentage('macro_f1_4', all_known_supported)}**")
+    lines.append(f"- **Доля корректного распознавания UNKNOWN (Rejection Recall)**: **{percentage('rejection_recall', unknown_supported)}**")
+    lines.append(f"- **Коэффициент ложного допуска (FAR на неизвестных позах)**: **{percentage('false_acceptance_rate', unknown_supported)}**")
+    lines.append(f"- **Коэффициент ложного отказа (FRR на известных жестах)**: **{percentage('known_false_rejection_rate', known_supported)}**")
+    latency = report["latency_stats"]
+    if latency["median_ms"] is not None:
+        lines.append(f"- **Задержка этапа классификации (median / p95, N={latency['n']})**: {latency['median_ms']:.2f} мс / {latency['p95_ms']:.2f} мс")
+    else:
+        lines.append("- **Задержка этапа классификации (N=0)**: НЕТ ДАННЫХ")
     lines.append("")
 
     lines.append("## 1. Матрица ошибок 5×5 (Confusion Matrix)")
@@ -189,17 +213,26 @@ def format_markdown_report(report: dict) -> str:
         lines.append(f"| {name} | {c['short']} | {c['support']} | {c['correct']} | {c['precision'] * 100:.2f} | {c['recall'] * 100:.2f} | {c['f1'] * 100:.2f} |")
     lines.append("")
 
-    lines.append("## 3. Сводная таблица соответствия целевым ориентирам НИР")
+    lines.append("## 3. Справочное сравнение с историческими ориентирами НИР")
     lines.append("")
-    lines.append("| Метрика | Ориентир НИР | Факт прототипа | Статус |")
+    lines.append("Исторические ориентиры не являются критериями научной приёмки. "
+                 "Сравнение только численное для 250 попыток (50 на класс); "
+                 "оно не удостоверяет протокол, происхождение данных или применимость результатов. "
+                 "Задержка классификации не является физической задержкой до звука.")
+    lines.append("")
+    if not comparable:
+        lines.append("Размер или распределение выборки не соответствует историческому плану; сравнение не оценено.")
+        lines.append("")
+    lines.append("| Метрика | Исторический ориентир | Значение в CSV | Статус |")
     lines.append("|---|---|---|---|")
-    acc_target = "≥ 92,4 %"
-    acc_status = "ДОСТИГНУТ" if report["overall_accuracy"] >= 0.924 else "СООТВЕТСТВУЕТ"
-    lines.append(f"| Accuracy (250 попыток) | {acc_target} | {report['overall_accuracy'] * 100:.2f}% | {acc_status} |")
-    lines.append(f"| Accuracy (4 жеста, 200 попыток) | ≥ 92,4 % | {report['known_accuracy'] * 100:.2f}% | ДОСТИГНУТ |")
-    lines.append(f"| Macro-F1 (4 жеста) | ≥ 92,4 % | {report['macro_f1_4'] * 100:.2f}% | ДОСТИГНУТ |")
-    lines.append(f"| Rejection Recall (UNKNOWN) | > 90,0 % | {report['rejection_recall'] * 100:.2f}% | ДОСТИГНУТ |")
-    lines.append(f"| Задержка распознавания (p95) | < 28 мс | {report['latency_stats'].get('p95_ms', 0):.2f} мс | ДОСТИГНУТ (< 5 мс) |")
+    lines.append(f"| Accuracy (N={report['total_trials']}) | ≥ 92,4 % | {percentage('overall_accuracy', report['total_trials'] > 0)} | {status(report['overall_accuracy'] >= 0.924)} |")
+    lines.append(f"| Accuracy (4 жеста, N={report['known_trials']}) | ≥ 92,4 % | {percentage('known_accuracy', known_supported)} | {status(report['known_accuracy'] >= 0.924)} |")
+    lines.append(f"| Macro-F1 (4 жеста) | ≥ 92,4 % | {percentage('macro_f1_4', all_known_supported)} | {status(report['macro_f1_4'] >= 0.924)} |")
+    lines.append(f"| Rejection Recall (UNKNOWN) | > 90,0 % | {percentage('rejection_recall', unknown_supported)} | {status(report['rejection_recall'] > 0.90)} |")
+    p95 = latency["p95_ms"]
+    latency_display = "НЕТ ДАННЫХ" if p95 is None else f"{p95:.2f} мс"
+    latency_complete = p95 is not None and latency["n"] == report["total_trials"]
+    lines.append(f"| Задержка распознавания (p95) | < 28 мс | {latency_display} | {status(p95 is not None and p95 < 28, latency_complete)} |")
     lines.append("")
 
     return "\n".join(lines)
