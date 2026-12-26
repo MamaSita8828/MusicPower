@@ -14,6 +14,7 @@ Performs:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import csv
 import json
 from math import isfinite
@@ -29,6 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LABELS = ["OPEN_PALM", "FIST", "VICTORY", "INDEX_UP", "UNKNOWN"]
 SHORT_LABELS = {"OPEN_PALM": "OP", "FIST": "FI", "VICTORY": "VI", "INDEX_UP": "IX", "UNKNOWN": "UN"}
 KNOWN_LABELS = ["OPEN_PALM", "FIST", "VICTORY", "INDEX_UP"]
+_MISSING_CSV_FIELD = object()
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -48,6 +50,26 @@ def parse_args(argv=None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def read_trial_csv(path: Path) -> list[dict]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle, restval=_MISSING_CSV_FIELD, strict=True)
+        header = reader.fieldnames or []
+        if (any(not name.strip() for name in header)
+                or len(header) != len(set(header))
+                or not {"true_label", "predicted_label"}.issubset(header)):
+            raise ValueError("expected unique, non-blank headers including true_label and predicted_label")
+        return list(reader)
+
+
+def normalized_trial_id(raw: object) -> str | None:
+    # Collector IDs are positive decimal integers, global within a CSV.
+    if isinstance(raw, str):
+        value = raw.strip()
+        if value.isascii() and value.isdecimal():
+            return value.lstrip("0") or None
+    return None
+
+
 def compute_metrics(trials: list[dict]) -> dict:
     if not trials:
         raise ValueError("No trial records provided.")
@@ -58,27 +80,58 @@ def compute_metrics(trials: list[dict]) -> dict:
     # 5x5 confusion matrix: matrix[true_idx][pred_idx]
     matrix = [[0] * n_classes for _ in range(n_classes)]
     latencies = []
+    latency_missing = latency_invalid = 0
+    excluded = Counter()
 
-    for r in trials:
-        true_name = r.get("true_label")
-        pred_name = r.get("predicted_label")
-        if true_name not in label_to_idx:
+    has_trial_ids = any("trial_id" in row for row in trials)
+    trial_ids = [normalized_trial_id(row.get("trial_id")) for row in trials]
+    id_counts = Counter(trial_id for trial_id in trial_ids if trial_id is not None)
+    duplicate_ids = {trial_id for trial_id, count in id_counts.items() if count > 1}
+
+    for row, trial_id in zip(trials, trial_ids):
+        if None in row or any(value is _MISSING_CSV_FIELD for value in row.values()):
+            excluded["malformed_row"] += 1
             continue
-        pred_idx = label_to_idx.get(pred_name, label_to_idx["UNKNOWN"])
-        true_idx = label_to_idx[true_name]
-        matrix[true_idx][pred_idx] += 1
+        if has_trial_ids and trial_id is None:
+            raw_id = row.get("trial_id")
+            reason = ("missing_trial_id" if raw_id is None or
+                      (isinstance(raw_id, str) and not raw_id.strip()) else "invalid_trial_id")
+            excluded[reason] += 1
+            continue
+        if trial_id in duplicate_ids:
+            excluded["duplicate_trial_id"] += 1
+            continue
+        true_name = row.get("true_label")
+        pred_name = row.get("predicted_label")
+        if not isinstance(true_name, str) or true_name not in label_to_idx:
+            excluded["invalid_true_label"] += 1
+            continue
+        if not isinstance(pred_name, str) or pred_name not in label_to_idx:
+            excluded["invalid_predicted_label"] += 1
+            continue
+        matrix[label_to_idx[true_name]][label_to_idx[pred_name]] += 1
 
-        lat = r.get("latency_ms")
-        if lat is not None and lat != "":
-            try:
-                value = float(lat)
-            except (TypeError, ValueError):
-                pass
+        lat = row.get("latency_ms")
+        if lat is None or (isinstance(lat, str) and not lat.strip()):
+            latency_missing += 1
+            continue
+        try:
+            value = float(lat)
+        except (TypeError, ValueError, OverflowError):
+            latency_invalid += 1
+        else:
+            if not isfinite(value) or value < 0:
+                latency_invalid += 1
             else:
-                if isfinite(value) and value >= 0:
-                    latencies.append(value)
+                latencies.append(value)
 
     total_trials = sum(sum(row) for row in matrix)
+    if not has_trial_ids:
+        trial_id_check = "unavailable"
+    elif None in trial_ids:
+        trial_id_check = "incomplete"
+    else:
+        trial_id_check = "checked"
 
     # Per-class calculations
     per_class = {}
@@ -152,6 +205,16 @@ def compute_metrics(trials: list[dict]) -> dict:
         "labels": LABELS,
         "per_class": per_class,
         "latency_stats": latency_stats,
+        "input_quality": {
+            "rows_read": len(trials),
+            "rows_scored": total_trials,
+            "rows_excluded": sum(excluded.values()),
+            "excluded_by_reason": dict(excluded),
+            "trial_id_check": trial_id_check,
+            "duplicate_trial_ids": len(duplicate_ids) if has_trial_ids else None,
+            "latency_missing": latency_missing,
+            "latency_invalid": latency_invalid,
+        },
     }
     return report
 
@@ -159,11 +222,14 @@ def compute_metrics(trials: list[dict]) -> dict:
 def format_markdown_report(report: dict) -> str:
     m = report["confusion_matrix_5x5"]
     pc = report["per_class"]
+    quality = report["input_quality"]
 
     # These are reference counts from the historical 250-trial collector, not
     # evidence that the study protocol, labels, or acquisition were valid.
-    comparable = report["total_trials"] == 250 and all(
-        pc[name]["support"] == 50 for name in LABELS
+    comparable = (
+        quality["rows_excluded"] == 0
+        and report["total_trials"] == 250
+        and all(pc[name]["support"] == 50 for name in LABELS)
     )
     all_known_supported = all(pc[name]["support"] > 0 for name in KNOWN_LABELS)
     unknown_supported = pc["UNKNOWN"]["support"] > 0
@@ -181,6 +247,20 @@ def format_markdown_report(report: dict) -> str:
     lines.append("# Протокол испытаний точности распознавания жестов MusicPower (Раздел 4.6.2)")
     lines.append("")
     lines.append(f"- **Всего попыток**: {report['total_trials']}")
+    lines.append(f"- **Строки CSV: прочитано / оценено / исключено**: "
+                 f"{quality['rows_read']} / {quality['rows_scored']} / {quality['rows_excluded']}")
+    if quality["excluded_by_reason"]:
+        reasons = ", ".join(
+            f"`{reason}`: {count}" for reason, count in sorted(quality["excluded_by_reason"].items())
+        )
+        lines.append(f"- **Причины исключения**: {reasons}")
+    if quality["trial_id_check"] == "unavailable":
+        lines.append("- **Проверка ID**: недоступна (нет столбца trial_id; дубли не проверены)")
+    else:
+        id_check = "неполная" if quality["trial_id_check"] == "incomplete" else "выполнена"
+        lines.append(f"- **Проверка ID**: {id_check}; повторяющихся ID: {quality['duplicate_trial_ids']}")
+    lines.append(f"- **Латентность среди оценённых строк: пропуски / некорректные**: "
+                 f"{quality['latency_missing']} / {quality['latency_invalid']}")
     lines.append(f"- **Общая Accuracy (N={report['total_trials']})**: **{percentage('overall_accuracy', report['total_trials'] > 0)}**")
     lines.append(f"- **Accuracy по 4 известным жестам (N={report['known_trials']})**: **{percentage('known_accuracy', known_supported)}**")
     lines.append(f"- **Macro-F1 (среднее 4 известных жестов)**: **{percentage('macro_f1_4', all_known_supported)}**")
@@ -221,7 +301,7 @@ def format_markdown_report(report: dict) -> str:
                  "Задержка классификации не является физической задержкой до звука.")
     lines.append("")
     if not comparable:
-        lines.append("Размер или распределение выборки не соответствует историческому плану; сравнение не оценено.")
+        lines.append("Размер, распределение или качество выборки не соответствует историческому плану; сравнение не оценено.")
         lines.append("")
     lines.append("| Метрика | Исторический ориентир | Значение в CSV | Статус |")
     lines.append("|---|---|---|---|")
@@ -246,9 +326,11 @@ def main(argv=None):
         print("Please run scripts/interactive_accuracy_collector.py to collect trials first.", file=sys.stderr)
         return 1
 
-    with csv_file.open("r", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        trials = list(reader)
+    try:
+        trials = read_trial_csv(csv_file)
+    except (OSError, ValueError, csv.Error) as error:
+        print(f"Invalid trial CSV: {error}", file=sys.stderr)
+        return 1
 
     if not trials:
         print(f"CSV file is empty: {csv_file}", file=sys.stderr)

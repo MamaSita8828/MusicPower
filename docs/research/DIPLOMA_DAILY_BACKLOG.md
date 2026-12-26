@@ -8,7 +8,22 @@ Initial baseline check: 2026-12-26 (Asia/Bishkek).
 - The historical snapshot records software verification, not hardware or participant acceptance. No production merge is authorized for this package; a separate development branch allows review before any integration.
 - Each cycle should be a bounded useful task, favoring independently runnable checks, and stopping if resource or permission conditions prevent a safe run.
 
-## Current result — MP-D01 (2026-12-26)
+## Current result — MP-D02 (2026-12-27)
+
+**Scope:** offline CSV scoring only (`scripts/calculate_accuracy_metrics.py` and its synthetic regression suite). The separate `musicpower.gesture_eval` evaluator and the collector were not changed.
+
+- JSON `input_quality` and Markdown list rows read, scored and excluded, with one primary reason per excluded row. Missing or invalid labels never become `UNKNOWN`. A real `UNKNOWN` is still scored; `NO_HAND` for a known gesture with predicted `UNKNOWN` counts as a false rejection, and `SUCCESS` is not a correctness label.
+- `trial_id` is a positive decimal identity across the whole collector CSV, not scoped to `session_id`. Leading zeros do not distinguish an ID. All occurrences of a repeated ID are ineligible for scoring; missing and invalid IDs are shown explicitly. Legacy CSVs without `trial_id` still work and report identity verification as unavailable, with unknown duplicate count (`null`).
+- A structurally invalid CSV (e.g. duplicate headers or a broken quoted record) fails with a diagnostic, without generating a report. Ragged rows are counted as exclusions; malformed or missing latency in otherwise valid rows excludes the latency only. Classification latency is not physical audio latency.
+- Historical reference thresholds are not rated when input rows have been excluded, even if the remaining 250 trials form a balanced sample. Existing valid-input metrics and thresholds are unchanged.
+
+Windows Python 3.11.16: all 7 existing offline tests passed on the baseline; the 5 new regression cases exposed the defects. After the change, 12/12 targeted tests passed, including the actual CSV-to-JSON/Markdown command. Fixtures are synthetic. Camera, audio, participant research and measured efficacy were not validated.
+
+Reproduce the scoped verification: `python -B -m unittest discover -s tests -p test_accuracy_report.py -v`.
+
+Cloud verification: 12/12 targeted tests passed (with three CSV-format subtests) on Python 3.11.18. Full-project pytest collection stopped on `NO_AUDIO_PRELOADED_MODULE: _sounddevice` in `test_magc_live_integrity_fix.py`, `test_magc_live_runner.py` and `test_magc_shutdown_repair.py`. The unchanged MP-D01 baseline produced the same three errors in the same environment; this is not a full-suite pass.
+
+## Previous result — MP-D01 (2026-12-26)
 
 **Goal:** prevent false success claims and a crash in the offline accuracy Markdown report.
 **Priority:** research integrity (P2; directly confirmed defect, independent of hardware).
@@ -34,7 +49,7 @@ Each day: verify actual baseline and task ownership first, implement one bounded
 
 | Slot | Task ID | Priority | Goal / scope | Dependency | Owner | Acceptance criteria | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | MP-D02 | P2 research integrity | Validate CSV inputs to offline accuracy metrics; investigate invalid true/predicted labels, duplicate trial IDs and malformed measurements, without silently treating unknown strings as rejected gestures. | MP-D01; actual collector CSV contract | Coordinator, assigned implementation/testing | Tests cover malformed/duplicate input and explain excluded or rejected observations; valid fixtures still yield hand-calculated counts. No fabricated measurements. | QUEUED |
+| 1 | MP-D02 | P2 research integrity | Validate CSV inputs to offline accuracy metrics; investigate invalid true/predicted labels, duplicate trial IDs and malformed measurements, without silently treating unknown strings as rejected gestures. | MP-D01; actual collector CSV contract | Coordinator, assigned implementation/testing | Tests cover malformed/duplicate input and explain excluded or rejected observations; valid fixtures still yield hand-calculated counts. No fabricated measurements. | SOFTWARE PASS (12 targeted tests) |
 | 2 | MP-D03 | P1 core stability | Review collector resume/skip/redo lifecycle and safe exit, reproduce one concrete defect via hardware-free state inspection or fake camera only. | MP-D02; existing collector plan and tests | Coordinator, isolated executor | Reproduction and regression test on documented resume/redo path; no duplicate IDs and no loss of prior completed trials for confirmed fix. If no defect, select next useful verified task. | QUEUED |
 | 3 | MP-D04 | P1 core stability | Inspect production camera/worker lifecycle against existing CR-003 and tests; address only a newly demonstrated failure (e.g. camera acquisition/start/close exceptions). | Current production lineage; injected resources | Coordinator, isolated executor | Targeted test proves exception cleanup and no leaked owned resources; no real camera claims; protected production branch unchanged until accepted. | QUEUED |
 | 4 | MP-D05 | P1/P2 | Review MAGC live runner/recorder terminal behavior using existing synthetic fault tests; correct proven unhandled edge or explicit diagnostic gap. | Verified MAGC branch and no-audio harness | Coordinator, isolated executor | No device calls; deterministic test of chosen stop/error/completeness contract, no false complete recording. | QUEUED |
@@ -46,6 +61,6 @@ Each day: verify actual baseline and task ownership first, implement one bounded
 
 - Current audio-dispatch hardware and graceful shutdown remain unaccepted; real camera/audio use, participant data, and any consent/retention protocol require distinct authorization and verified conditions.
 - The baseline's MAGC R1, R2-A and R2-B software infrastructure is preserved. A synthetic fixture, prior functional acceptance, or software test does not establish scientific efficacy or physical latency.
-- No numerical diploma-completion percentage is claimed: the whole-project acceptance denominator has not been agreed. Queue progress is separately one completed scoped software task against seven planned follow-up slots.
+- No numerical diploma-completion percentage is claimed: the whole-project acceptance denominator has not been agreed. Queue progress is two completed scoped software tasks (MP-D01 and MP-D02), not a diploma completion measure.
 - Only the reviewed/approved branch can become the diploma production integration target. Do not change `main`, tags, or existing worktrees simply to increase activity.
 - This package was AI-assisted. Human review and understanding of the method, code, and limitations are required before a defense. No participant data or raw measurement records are included.

@@ -95,4 +95,109 @@ class AccuracyReportTests(unittest.TestCase):
             md = (path / "accuracy_report.md").read_text(encoding="utf-8")
             self.assertEqual(data["latency_stats"]["n"], 0)
             self.assertIsNone(data["latency_stats"]["p95_ms"])
+            self.assertEqual(data["input_quality"]["trial_id_check"], "unavailable")
+            self.assertIsNone(data["input_quality"]["duplicate_trial_ids"])
             self.assertIn("| Задержка распознавания (p95) | < 28 мс | НЕТ ДАННЫХ | НЕ ОЦЕНЕНО |", md)
+
+    def run_cli(self, csv_text):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            csv_file = path / "trials.csv"
+            csv_file.write_text(csv_text, encoding="utf-8")
+            output = path / "report"
+            root = Path(__file__).resolve().parents[1]
+            result = subprocess.run(
+                [sys.executable, "-B", str(root / "scripts/calculate_accuracy_metrics.py"),
+                 "--csv", str(csv_file), "--output-dir", str(output)],
+                capture_output=True, text=True, encoding="utf-8", check=False,
+            )
+            json_path = output / "accuracy_metrics.json"
+            md_path = output / "accuracy_report.md"
+            data = json.loads(json_path.read_text(encoding="utf-8")) if json_path.exists() else None
+            md = md_path.read_text(encoding="utf-8") if md_path.exists() else None
+            return result, data, md
+
+    def test_invalid_labels_are_excluded_not_counted_as_unknown(self):
+        data = compute_metrics([
+            trial("UNKNOWN", "UNKNOWN", "8"),
+            trial("UNKNOWN", "UNKNWON", "730"),
+            trial("FIST", None, "830"),
+            trial("FISST", "FIST", "930"),
+            trial(None, "FIST", "940"),
+            trial("FIST", "UNKNOWN", "12"),
+        ])
+        self.assertEqual(data["total_trials"], 2)
+        self.assertEqual(data["overall_accuracy"], 0.5)
+        self.assertEqual(data["known_false_rejections"], 1)
+        self.assertEqual(data["per_class"]["UNKNOWN"]["correct"], 1)
+        self.assertEqual(data["latency_stats"]["n"], 2)
+        self.assertEqual(data["latency_stats"]["mean_ms"], 10)
+        self.assertEqual(data["input_quality"]["rows_read"], 6)
+        self.assertEqual(data["input_quality"]["rows_excluded"], 4)
+        self.assertEqual(data["input_quality"]["excluded_by_reason"], {
+            "invalid_true_label": 2, "invalid_predicted_label": 2,
+        })
+        self.assertEqual(data["input_quality"]["trial_id_check"], "unavailable")
+
+    def test_collector_duplicate_ids_across_sessions_exclude_every_copy(self):
+        result, data, markdown = self.run_cli(
+            "trial_id,session_id,true_label,predicted_label,latency_ms,status\n"
+            "1,S01,UNKNOWN,UNKNOWN,10,SUCCESS\n"
+            "01,S02,FIST,FIST,10,SUCCESS\n"
+            "2,S01,FIST,UNKNOWN,6,NO_HAND\n"
+            "3,S02,FIST,VICTORY,not-a-number,SUCCESS\n"
+            ",S02,FIST,FIST,10,SUCCESS\n"
+            "0,S02,FIST,FIST,10,SUCCESS\n"
+            "6,S02,FIST,FIST,,SUCCESS\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(data["total_trials"], 3)
+        self.assertAlmostEqual(data["overall_accuracy"], 1 / 3)
+        self.assertEqual(data["known_false_rejections"], 1)
+        self.assertEqual(data["latency_stats"]["n"], 1)
+        self.assertEqual(data["input_quality"], {
+            "rows_read": 7, "rows_scored": 3, "rows_excluded": 4,
+            "excluded_by_reason": {"duplicate_trial_id": 2,
+                                  "missing_trial_id": 1, "invalid_trial_id": 1},
+            "trial_id_check": "incomplete", "duplicate_trial_ids": 1,
+            "latency_missing": 1, "latency_invalid": 1,
+        })
+        self.assertIn("duplicate_trial_id", markdown)
+
+    def test_ragged_rows_do_not_turn_into_scored_legacy_trials(self):
+        result, data, _ = self.run_cli(
+            "true_label,predicted_label,latency_ms\n"
+            "FIST,FIST\n"
+            "FIST,FIST,8,SUCCESS\n"
+            "FIST,FIST,\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(data["total_trials"], 1)
+        self.assertEqual(data["input_quality"]["excluded_by_reason"], {"malformed_row": 2})
+        self.assertEqual(data["latency_stats"]["n"], 0)
+
+    def test_malformed_header_or_csv_fails_with_no_report(self):
+        for payload in (
+            "true_label,true_label,latency_ms\nFIST,FIST,3\n",
+            "wrong,predicted_label,latency_ms\nFIST,FIST,3\n",
+            'true_label,predicted_label,latency_ms\nFIST,"FIST,3\n',
+        ):
+            with self.subTest(payload=payload):
+                result, data, markdown = self.run_cli(payload)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("Invalid trial CSV", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertIsNone(data)
+                self.assertIsNone(markdown)
+
+    def test_balanced_scored_rows_with_exclusions_do_not_claim_targets(self):
+        rows = [trial(label, label, "10") for label in LABELS for _ in range(50)]
+        rows.append(trial("TYPO", "FIST", "10"))
+        data = compute_metrics(rows)
+        self.assertEqual(data["total_trials"], 250)
+        self.assertEqual(data["overall_accuracy"], 1)
+        self.assertEqual(data["input_quality"]["rows_excluded"], 1)
+        markdown = format_markdown_report(data)
+        self.assertIn("invalid_true_label", markdown)
+        self.assertNotIn("| ДОСТИГНУТ |", markdown)
+        self.assertEqual(sum(line.endswith("| НЕ ОЦЕНЕНО |") for line in markdown.splitlines()), 5)
