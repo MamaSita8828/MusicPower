@@ -10,7 +10,6 @@ Controls in camera window:
   SPACE / ENTER: Record current trial
   A:             Toggle auto-capture mode (captures stable gesture every 2s)
   S:             Skip current trial
-  R:             Redo last trial in current session
   Q / ESC:       Quit and save progress
 """
 
@@ -18,9 +17,11 @@ from __future__ import annotations
 
 import argparse
 import csv
+from math import isfinite
 import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -75,19 +76,60 @@ def parse_args(argv=None) -> argparse.Namespace:
 
 
 def load_existing_trials(csv_path: Path) -> list[dict]:
-    if not csv_path.is_file():
+    if not csv_path.exists():
         return []
-    with csv_path.open("r", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        return list(reader)
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f, strict=True)
+        if reader.fieldnames != CSV_HEADER:
+            raise ValueError("expected the collector's six-column CSV header")
+        rows = []
+        seen_ids = set()
+        for row in reader:
+            line = reader.line_num
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"line {line}: wrong number of fields")
+            raw_id = row["trial_id"].strip()
+            if not raw_id.isascii() or not raw_id.isdecimal() or int(raw_id) <= 0:
+                raise ValueError(f"line {line}: invalid trial_id")
+            trial_id = int(raw_id)
+            if trial_id in seen_ids:
+                raise ValueError(f"line {line}: duplicate global trial_id")
+            seen_ids.add(trial_id)
+            if row["session_id"] not in ("S01", "S02"):
+                raise ValueError(f"line {line}: invalid session_id")
+            if row["true_label"] not in CLASSES or row["predicted_label"] not in CLASSES:
+                raise ValueError(f"line {line}: invalid gesture label")
+            try:
+                latency = float(row["latency_ms"])
+            except ValueError:
+                raise ValueError(f"line {line}: invalid latency_ms") from None
+            if not isfinite(latency) or latency < 0:
+                raise ValueError(f"line {line}: invalid latency_ms")
+            if row["status"] not in ("SUCCESS", "NO_HAND"):
+                raise ValueError(f"line {line}: invalid status")
+            rows.append(row)
+        return rows
 
 
 def save_trials(csv_path: Path, rows: list[dict]) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
-    with csv_path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_HEADER)
-        writer.writeheader()
-        writer.writerows(rows)
+    temporary = None
+    try:
+        # Keep the last complete CSV until the next one is fully written.
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=csv_path.parent,
+            prefix=f".{csv_path.name}.", suffix=".tmp", delete=False,
+        ) as f:
+            temporary = Path(f.name)
+            writer = csv.DictWriter(f, fieldnames=CSV_HEADER)
+            writer.writeheader()
+            writer.writerows(rows)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporary, csv_path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def build_plan(sessions: list[str], trials_per_class: int) -> list[tuple[str, str, int]]:
@@ -101,8 +143,11 @@ def build_plan(sessions: list[str], trials_per_class: int) -> list[tuple[str, st
 
 def run_collection(args: argparse.Namespace) -> int:
     csv_path = args.output.resolve()
-    existing_trials = load_existing_trials(csv_path)
-    completed_keys = {(r["session_id"], r["true_label"]) for r in existing_trials}
+    try:
+        existing_trials = load_existing_trials(csv_path)
+    except (OSError, UnicodeError, csv.Error, ValueError) as e:
+        print(f"Cannot resume collection: {e}. Existing CSV was not modified.", file=sys.stderr)
+        return 1
     counts = {}
     for r in existing_trials:
         key = (r["session_id"], r["true_label"])
@@ -149,7 +194,7 @@ def run_collection(args: argparse.Namespace) -> int:
 
     motion_estimator = MotionEstimator()
     trials = list(existing_trials)
-    next_trial_id = len(trials) + 1
+    next_trial_id = max((int(row["trial_id"]) for row in trials), default=0) + 1
 
     plan_idx = 0
     last_sequence = -1
@@ -243,6 +288,14 @@ def run_collection(args: argparse.Namespace) -> int:
             capture_triggered = False
 
             now = time.monotonic()
+            if key in (ord("s"), ord("S")):  # Skip takes priority over auto-capture.
+                plan_idx += 1
+                feedback_msg = "Попытка пропущена"
+                feedback_color = (0, 165, 255)
+                if auto_mode:
+                    last_auto_capture_time = now
+                continue
+
             if auto_mode and (now - last_auto_capture_time >= auto_interval):
                 capture_triggered = True
                 last_auto_capture_time = now
@@ -253,10 +306,6 @@ def run_collection(args: argparse.Namespace) -> int:
                 auto_mode = not auto_mode
                 feedback_msg = "Авто-режим включен" if auto_mode else "Авто-режим выключен"
                 feedback_color = (0, 255, 255)
-            elif key in (ord("s"), ord("S")):  # Skip
-                plan_idx += 1
-                feedback_msg = "Попытка пропущена"
-                feedback_color = (0, 165, 255)
             elif key in (27, ord("q"), ord("Q")):  # Esc or Q
                 print("Exiting on user request...")
                 break
