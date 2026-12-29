@@ -138,7 +138,12 @@ class LatestFrameCamera:
             capture = cv2.VideoCapture(self._camera_index)
             self._capture = capture
             self._released = False
-            if not capture.isOpened():
+            try:
+                opened = capture.isOpened()
+            except Exception:
+                self._release_capture()
+                raise
+            if not opened:
                 self._release_capture()
                 raise RuntimeError(f"Could not open camera {self._camera_index}")
             self._thread = Thread(

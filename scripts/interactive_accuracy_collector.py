@@ -192,23 +192,25 @@ def run_collection(args: argparse.Namespace) -> int:
         print(f"Cannot initialize HandTracker: {e}", file=sys.stderr)
         return 1
 
-    motion_estimator = MotionEstimator()
-    trials = list(existing_trials)
-    next_trial_id = max((int(row["trial_id"]) for row in trials), default=0) + 1
-
-    plan_idx = 0
-    last_sequence = -1
-    auto_mode = False
-    last_auto_capture_time = 0.0
-    auto_interval = 2.0  # seconds between auto-captures
-
-    window_name = "MusicPower - Accuracy Protocol Collection (250 Trials)"
-    cv2.namedWindow(window_name, cv2.WINDOW_AUTOSIZE)
-
-    feedback_msg = "Нажмите ПРОБЕЛ для записи жеста"
-    feedback_color = (255, 255, 255)
-
+    window_created = False
     try:
+        motion_estimator = MotionEstimator()
+        trials = list(existing_trials)
+        next_trial_id = max((int(row["trial_id"]) for row in trials), default=0) + 1
+
+        plan_idx = 0
+        last_sequence = -1
+        auto_mode = False
+        last_auto_capture_time = 0.0
+        auto_interval = 2.0  # seconds between auto-captures
+
+        window_name = "MusicPower - Accuracy Protocol Collection (250 Trials)"
+        cv2.namedWindow(window_name, cv2.WINDOW_AUTOSIZE)
+        window_created = True
+
+        feedback_msg = "Нажмите ПРОБЕЛ для записи жеста"
+        feedback_color = (255, 255, 255)
+
         while plan_idx < len(remaining_plan):
             sid, true_label, attempt_num = remaining_plan[plan_idx]
 
@@ -334,7 +336,8 @@ def run_collection(args: argparse.Namespace) -> int:
     finally:
         camera.close()
         tracker.close()
-        cv2.destroyAllWindows()
+        if window_created:
+            cv2.destroyAllWindows()
 
     print(f"\nCollection session finished. Total records in {csv_path}: {len(trials)}")
     return 0

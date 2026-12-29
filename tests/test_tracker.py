@@ -463,6 +463,30 @@ def test_camera_startup_open_failure_is_clear_and_releases(monkeypatch) -> None:
     assert capture.read_calls == 0
 
 
+def test_camera_is_opened_exception_releases_before_caller_cleanup(monkeypatch) -> None:
+    capture = ControlledCapture()
+    failure = RuntimeError("synthetic isOpened failure")
+
+    def fail_open_check():
+        raise failure
+
+    monkeypatch.setattr(capture, "isOpened", fail_open_check)
+    monkeypatch.setattr(tracker_module.cv2, "VideoCapture", lambda source: capture)
+    worker_starts = []
+    monkeypatch.setattr(Thread, "start", lambda thread: worker_starts.append(thread))
+    camera = LatestFrameCamera(camera_index=2)
+    try:
+        with pytest.raises(RuntimeError, match="synthetic isOpened failure") as raised:
+            camera.start()
+        assert raised.value is failure
+        assert capture.release_calls == 1
+        assert capture.read_calls == 0
+        assert worker_starts == []
+    finally:
+        camera.close()
+    assert capture.release_calls == 1
+
+
 def test_camera_is_lazy_and_returns_none_before_publication(camera_rig) -> None:
     camera, capture, sources = camera_rig
     assert sources == []

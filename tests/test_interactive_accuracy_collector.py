@@ -83,6 +83,40 @@ class CollectorLifecycleTests(unittest.TestCase):
         self.assertEqual(result, 0)
         return texts
 
+    def test_window_init_failure_releases_acquired_resources_and_preserves_csv(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "synthetic.csv"
+            collector.save_trials(path, [record(1)])
+            before = path.read_bytes()
+            model = path.with_name("synthetic-model.task")
+            model.touch()
+            args = argparse.Namespace(output=path, session="S01",
+                                      trials_per_class=1, model=model, camera=-1)
+            camera = SyntheticCamera()
+            tracker = SyntheticTracker()
+            failure = RuntimeError("synthetic window initialization failure")
+            with (
+                patch.object(collector, "LatestFrameCamera", return_value=camera),
+                patch.object(collector, "HandTracker", return_value=tracker),
+                patch.object(camera, "start") as start,
+                patch.object(camera, "close") as camera_close,
+                patch.object(tracker, "close") as tracker_close,
+                patch.object(camera, "get_latest") as get_latest,
+                patch.object(collector.cv2, "namedWindow", side_effect=failure),
+                patch.object(collector.cv2, "destroyAllWindows") as destroy,
+                patch.object(collector, "save_trials") as save,
+            ):
+                with self.assertRaisesRegex(RuntimeError, "synthetic window initialization failure") as raised:
+                    collector.run_collection(args)
+                self.assertIs(raised.exception, failure)
+                start.assert_called_once_with()
+                camera_close.assert_called_once_with()
+                tracker_close.assert_called_once_with()
+                get_latest.assert_not_called()
+                destroy.assert_not_called()
+                save.assert_not_called()
+            self.assertEqual(path.read_bytes(), before)
+
     def test_due_skip_takes_priority_and_next_capture_is_b(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "synthetic.csv"
