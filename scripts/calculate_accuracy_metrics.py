@@ -31,6 +31,10 @@ LABELS = ["OPEN_PALM", "FIST", "VICTORY", "INDEX_UP", "UNKNOWN"]
 SHORT_LABELS = {"OPEN_PALM": "OP", "FIST": "FI", "VICTORY": "VI", "INDEX_UP": "IX", "UNKNOWN": "UN"}
 KNOWN_LABELS = ["OPEN_PALM", "FIST", "VICTORY", "INDEX_UP"]
 _MISSING_CSV_FIELD = object()
+# Session allocation from the historical reference plan; counts are not
+# proof of acquisition, valid poses, or scientific acceptance.
+REFERENCE_SESSIONS = ("S01", "S02")
+REFERENCE_TRIALS_PER_CELL = 25
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -82,6 +86,9 @@ def compute_metrics(trials: list[dict]) -> dict:
     latencies = []
     latency_missing = latency_invalid = 0
     excluded = Counter()
+    has_sessions = any("session_id" in row for row in trials)
+    coverage_counts = Counter()
+    missing_session_rows = unknown_session_rows = 0
 
     has_trial_ids = any("trial_id" in row for row in trials)
     trial_ids = [normalized_trial_id(row.get("trial_id")) for row in trials]
@@ -110,6 +117,16 @@ def compute_metrics(trials: list[dict]) -> dict:
             excluded["invalid_predicted_label"] += 1
             continue
         matrix[label_to_idx[true_name]][label_to_idx[pred_name]] += 1
+
+        # Attribute exactly the same scored rows, even when latency is absent
+        # or invalid. The true label, not the prediction/status, selects a cell.
+        session = row.get("session_id")
+        if isinstance(session, str) and session in REFERENCE_SESSIONS:
+            coverage_counts[(session, true_name)] += 1
+        elif session is None or (isinstance(session, str) and not session.strip()):
+            missing_session_rows += 1
+        else:
+            unknown_session_rows += 1
 
         lat = row.get("latency_ms")
         if lat is None or (isinstance(lat, str) and not lat.strip()):
@@ -191,7 +208,36 @@ def compute_metrics(trials: list[dict]) -> dict:
         "p95_ms": sorted(latencies)[int(0.95 * len(latencies))] if latencies else None,
     }
 
+    coverage_cells = {}
+    for session in REFERENCE_SESSIONS:
+        cells = {}
+        for name in LABELS:
+            scored = coverage_counts[(session, name)] if has_sessions else None
+            expected = REFERENCE_TRIALS_PER_CELL
+            cells[name] = {
+                "expected": expected,
+                "scored": scored,
+                "missing": max(0, expected - scored) if scored is not None else None,
+                "excess": max(0, scored - expected) if scored is not None else None,
+            }
+        coverage_cells[session] = cells
+    if not has_sessions:
+        coverage_status = "unavailable"
+    elif (missing_session_rows == 0 and unknown_session_rows == 0
+          and all(cell["scored"] == cell["expected"]
+                  for cells in coverage_cells.values() for cell in cells.values())):
+        coverage_status = "matches"
+    else:
+        coverage_status = "mismatch"
+
     report = {
+        "scored_row_coverage": {
+            "status": coverage_status,
+            "cells": coverage_cells,
+            "attributed_scored_rows": sum(coverage_counts.values()),
+            "missing_session_rows": missing_session_rows,
+            "unknown_session_rows": unknown_session_rows,
+        },
         "total_trials": total_trials,
         "overall_accuracy": overall_accuracy,
         "known_trials": known_trials,
@@ -313,6 +359,36 @@ def format_markdown_report(report: dict) -> str:
     latency_display = "НЕТ ДАННЫХ" if p95 is None else f"{p95:.2f} мс"
     latency_complete = p95 is not None and latency["n"] == report["total_trials"]
     lines.append(f"| Задержка распознавания (p95) | < 28 мс | {latency_display} | {status(p95 is not None and p95 < 28, latency_complete)} |")
+    lines.append("")
+
+
+    coverage = report["scored_row_coverage"]
+    lines.append("## 4. Покрытие учтённых строк (scored-row coverage)")
+    lines.append("")
+    lines.append(f"- **Статус распределения**: `{coverage['status']}`")
+    lines.append(f"- **Учтённые строки: известные / без сессии / неизвестная сессия**: "
+                 f"{coverage['attributed_scored_rows']} / {coverage['missing_session_rows']} / "
+                 f"{coverage['unknown_session_rows']}")
+    lines.append("")
+    lines.append("Отдельная проверка распределения по S01/S02 и истинным классам "
+                 "(25 строк на ячейку), не критерий научной приёмки. "
+                 "Численные пороги выше сравниваются отдельно; совпадение распределения "
+                 "не подтверждает выполнение протокола, идентичность участников, "
+                 "слепой сбор данных или реальное предъявление позы. В частности, "
+                 "CSV без признака наличия руки не различает отсутствие руки и "
+                 "видимую неподдерживаемую позу при метке UNKNOWN.")
+    lines.append("")
+    if coverage["status"] == "unavailable":
+        lines.append("Столбец session_id отсутствует; распределение недоступно "
+                     "(прочерк означает отсутствие сведений, а не ноль).")
+        lines.append("")
+    lines.append("| Сессия | Истинный класс | Ожидается | Учтено | Не хватает | Избыток |")
+    lines.append("|---|---|---:|---:|---:|---:|")
+    for session, cells in coverage["cells"].items():
+        for name, cell in cells.items():
+            values = ["—" if cell[key] is None else str(cell[key])
+                      for key in ("expected", "scored", "missing", "excess")]
+            lines.append(f"| {session} | {name} | " + " | ".join(values) + " |")
     lines.append("")
 
     return "\n".join(lines)

@@ -201,3 +201,111 @@ class AccuracyReportTests(unittest.TestCase):
         self.assertIn("invalid_true_label", markdown)
         self.assertNotIn("| ДОСТИГНУТ |", markdown)
         self.assertEqual(sum(line.endswith("| НЕ ОЦЕНЕНО |") for line in markdown.splitlines()), 5)
+
+
+    def test_session_coverage_balanced_and_crossed_with_same_aggregate_metrics(self):
+        def sample(first_session_counts):
+            rows = []
+            for label, first_count in zip(LABELS, first_session_counts):
+                for i in range(50):
+                    row = trial(label, label if i % 5 else "FIST", str(i))
+                    row.update(trial_id=str(len(rows) + 1), session_id="S01" if i < first_count else "S02")
+                    rows.append(row)
+            return compute_metrics(rows)
+
+        balanced = sample([25] * 5)
+        crossed = sample([50, 50, 25, 0, 0])
+        self.assertIn("scored_row_coverage", balanced)
+        complete = balanced.pop("scored_row_coverage")
+        incomplete = crossed.pop("scored_row_coverage")
+        self.assertEqual(balanced, crossed)
+        self.assertEqual(complete["status"], "matches")
+        self.assertEqual(incomplete["status"], "mismatch")
+        self.assertEqual(complete["cells"]["S01"]["FIST"], {
+            "expected": 25, "scored": 25, "missing": 0, "excess": 0,
+        })
+        self.assertEqual(incomplete["cells"]["S02"]["FIST"], {
+            "expected": 25, "scored": 0, "missing": 25, "excess": 0,
+        })
+        self.assertEqual(incomplete["cells"]["S02"]["UNKNOWN"], {
+            "expected": 25, "scored": 50, "missing": 0, "excess": 25,
+        })
+        self.assertEqual(incomplete["cells"]["S01"]["VICTORY"]["scored"], 25)
+        self.assertEqual(incomplete["attributed_scored_rows"], 250)
+
+    def test_session_coverage_24_26_and_single_session_mismatch(self):
+        for count in (24, 50):
+            with self.subTest(count=count):
+                rows = []
+                for label in LABELS:
+                    for i in range(50):
+                        row = trial(label, label, "5")
+                        row.update(trial_id=str(len(rows) + 1), session_id="S01" if i < count else "S02")
+                        rows.append(row)
+                data = compute_metrics(rows)
+                self.assertIn("scored_row_coverage", data)
+                coverage = data["scored_row_coverage"]
+                self.assertEqual(coverage["status"], "mismatch")
+                self.assertEqual(coverage["cells"]["S01"]["OPEN_PALM"], {
+                    "expected": 25, "scored": count,
+                    "missing": max(25 - count, 0), "excess": max(count - 25, 0),
+                })
+                self.assertEqual(coverage["cells"]["S02"]["UNKNOWN"]["scored"], 50 - count)
+
+    def test_session_coverage_legacy_unavailable_no_invented_counts(self):
+        rows = [trial(label, label, "5") for label in LABELS for _ in range(50)]
+        data = compute_metrics(rows)
+        self.assertIn("scored_row_coverage", data)
+        coverage = data["scored_row_coverage"]
+        self.assertEqual(coverage["status"], "unavailable")
+        self.assertEqual(coverage["cells"]["S01"]["UNKNOWN"], {
+            "expected": 25, "scored": None, "missing": None, "excess": None,
+        })
+        self.assertEqual(data["total_trials"], 250)
+        self.assertEqual(data["input_quality"]["trial_id_check"], "unavailable")
+        self.assertEqual(coverage["missing_session_rows"], 250)
+
+    def test_session_coverage_only_scored_rows_includes_invalid_latency_and_no_hand(self):
+        result, data, md = self.run_cli(
+            "trial_id,session_id,true_label,predicted_label,latency_ms,status\n"
+            "1,S01,FIST,FIST,5,SUCCESS\n"
+            "01,S02,OPEN_PALM,OPEN_PALM,5,SUCCESS\n"
+            "2,S01,FIST,UNKNOWN,not-a-number,NO_HAND\n"
+            "3,S02,UNKNOWN,UNKNOWN,,SUCCESS\n"
+            "4,S03,INDEX_UP,INDEX_UP,5,SUCCESS\n"
+            "5,,VICTORY,VICTORY,5,SUCCESS\n"
+            "6,S01,TYPO,FIST,5,SUCCESS\n"
+            "7,S02,UNKNOWN,TYPO,5,SUCCESS\n"
+            "8,S01,FIST,FIST,5\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("scored_row_coverage", data)
+        coverage = data["scored_row_coverage"]
+        self.assertEqual(coverage["status"], "mismatch")
+        self.assertEqual(coverage["attributed_scored_rows"], 2)
+        self.assertEqual(coverage["missing_session_rows"], 1)
+        self.assertEqual(coverage["unknown_session_rows"], 1)
+        self.assertEqual(data["total_trials"], 4)
+        self.assertEqual(data["known_false_rejections"], 1)
+        self.assertEqual(data["latency_stats"]["n"], 2)
+        self.assertEqual(coverage["cells"]["S01"]["FIST"]["scored"], 1)
+        self.assertEqual(coverage["cells"]["S02"]["UNKNOWN"]["scored"], 1)
+        self.assertEqual(coverage["cells"]["S02"]["OPEN_PALM"]["scored"], 0)
+        self.assertIn("scored-row coverage", md)
+        self.assertIn("`mismatch`", md)
+        self.assertIn("| S01 | FIST | 25 | 1 | 24 | 0 |", md)
+
+    def test_missing_and_unknown_session_ids_do_not_hide_coverage_mismatch(self):
+        rows = [trial(label, label, "5") for label in LABELS for _ in range(50)]
+        # Construct the exact reference assignment without relying on ID identity.
+        for i, row in enumerate(rows):
+            row["session_id"] = "S01" if i % 50 < 25 else "S02"
+        rows.append(dict(trial("FIST", "FIST"), session_id="S99"))
+        rows.append(dict(trial("FIST", "FIST"), session_id=" "))
+        data = compute_metrics(rows)
+        self.assertIn("scored_row_coverage", data)
+        coverage = data["scored_row_coverage"]
+        self.assertEqual(coverage["status"], "mismatch")
+        self.assertEqual(coverage["attributed_scored_rows"], 250)
+        self.assertEqual(coverage["unknown_session_rows"], 1)
+        self.assertEqual(coverage["missing_session_rows"], 1)
