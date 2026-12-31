@@ -5,6 +5,7 @@ Protocol:
 - 25 trials per class for 5 classes: OPEN_PALM, FIST, VICTORY, INDEX_UP, UNKNOWN
 - Total trials: 250 (125 in S01, 125 in S02)
 - Output CSV columns: trial_id, session_id, true_label, predicted_label, latency_ms, status
+- New status values: TRACKED, NOT_DETECTED, INVALID_LANDMARKS; legacy values remain readable.
 
 Controls in camera window:
   SPACE / ENTER: Record current trial
@@ -54,10 +55,13 @@ DESCRIPTIONS = {
     "FIST": "Кулак (все 4 пальца согнуты)",
     "VICTORY": "Знак 'V' (указательный и средний выпрямлены, безымянный и мизинец согнуты)",
     "INDEX_UP": "Указательный вверх (только указательный выпрямлен)",
-    "UNKNOWN": "Неподдерживаемая поза (3 пальца, знак 'OK', 'рок/коза', ребро ладони, или нет руки)",
+    "UNKNOWN": "Неподдерживаемая поза (3 пальца, знак 'OK', 'рок/коза', ребро ладони)",
 }
 
 CSV_HEADER = ["trial_id", "session_id", "true_label", "predicted_label", "latency_ms", "status"]
+# SUCCESS and NO_HAND are retained for historical recordings, without
+# retroactively inferring whether their frames contained usable landmarks.
+VALID_STATUSES = {"SUCCESS", "NO_HAND", "TRACKED", "NOT_DETECTED", "INVALID_LANDMARKS"}
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -105,7 +109,7 @@ def load_existing_trials(csv_path: Path) -> list[dict]:
                 raise ValueError(f"line {line}: invalid latency_ms") from None
             if not isfinite(latency) or latency < 0:
                 raise ValueError(f"line {line}: invalid latency_ms")
-            if row["status"] not in ("SUCCESS", "NO_HAND"):
+            if row["status"] not in VALID_STATUSES:
                 raise ValueError(f"line {line}: invalid status")
             rows.append(row)
         return rows
@@ -228,19 +232,22 @@ def run_collection(args: argparse.Namespace) -> int:
 
             # Process frame and measure latency
             t0 = time.perf_counter_ns()
+            observation = "NOT_DETECTED"
             try:
                 hand_frame = tracker.process_bgr(bgr, timestamp_s)
+                if hand_frame is not None:
+                    motion = motion_estimator.update(hand_frame)
+                    features = extract_features(hand_frame, motion)
+                    prediction = recognize_gesture(features)
+                    observation = "TRACKED"
             except InvalidLandmarksError:
                 hand_frame = None
+                observation = "INVALID_LANDMARKS"
 
             if hand_frame is None:
                 motion_estimator.reset()
                 prediction = unknown_prediction()
                 features = None
-            else:
-                motion = motion_estimator.update(hand_frame)
-                features = extract_features(hand_frame, motion)
-                prediction = recognize_gesture(features)
             t1 = time.perf_counter_ns()
             latency_ms = (t1 - t0) / 1e6
 
@@ -268,8 +275,8 @@ def run_collection(args: argparse.Namespace) -> int:
             cv2.putText(bgr, desc_str[:70], (15, 95), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (200, 200, 200), 1)
 
             # Current live prediction and latency
-            match_color = (0, 255, 0) if pred_label == true_label else (0, 165, 255)
-            status_text = f"Сейчас в кадре: {pred_label} (задержка: {latency_ms:.1f} ms) | Score: {prediction.score:.2f}"
+            match_color = (0, 255, 0) if observation == "TRACKED" and pred_label == true_label else (0, 165, 255)
+            status_text = f"{observation}: {pred_label} ({latency_ms:.1f} ms) | Score: {prediction.score:.2f}"
             cv2.putText(bgr, status_text, (15, 120), cv2.FONT_HERSHEY_SIMPLEX, 0.55, match_color, 2)
 
             # Bottom status bar
@@ -313,7 +320,7 @@ def run_collection(args: argparse.Namespace) -> int:
                 break
 
             if capture_triggered:
-                status = "SUCCESS" if (hand_frame is not None or true_label == "UNKNOWN") else "NO_HAND"
+                status = observation
                 record = {
                     "trial_id": str(next_trial_id),
                     "session_id": sid,
@@ -325,8 +332,9 @@ def run_collection(args: argparse.Namespace) -> int:
                 trials.append(record)
                 save_trials(csv_path, trials)
 
-                matched = (pred_label == true_label)
-                feedback_msg = f"Записано: #{next_trial_id} {true_label} -> {pred_label} ({'ВЕРНО' if matched else 'ОШИБКА'})"
+                matched = observation == "TRACKED" and pred_label == true_label
+                verdict = ("ВЕРНО" if matched else "ОШИБКА") if observation == "TRACKED" else observation
+                feedback_msg = f"Записано: #{next_trial_id} {true_label} -> {pred_label} ({verdict})"
                 feedback_color = (0, 255, 0) if matched else (0, 0, 255)
                 print(f"Recorded Trial #{next_trial_id}: [{sid}] True={true_label:<10} Pred={pred_label:<10} Latency={latency_ms:.2f}ms Status={status}")
 

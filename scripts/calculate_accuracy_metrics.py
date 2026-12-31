@@ -35,6 +35,11 @@ _MISSING_CSV_FIELD = object()
 # proof of acquisition, valid poses, or scientific acceptance.
 REFERENCE_SESSIONS = ("S01", "S02")
 REFERENCE_TRIALS_PER_CELL = 25
+TRACKING_STATUS_KEYS = {
+    "TRACKED": "tracked", "NOT_DETECTED": "not_detected",
+    "INVALID_LANDMARKS": "invalid_landmarks", "SUCCESS": "legacy_success",
+    "NO_HAND": "legacy_no_hand",
+}
 
 
 def parse_args(argv=None) -> argparse.Namespace:
@@ -89,6 +94,9 @@ def compute_metrics(trials: list[dict]) -> dict:
     has_sessions = any("session_id" in row for row in trials)
     coverage_counts = Counter()
     missing_session_rows = unknown_session_rows = 0
+    tracking_counts = Counter({key: 0 for key in (*TRACKING_STATUS_KEYS.values(),
+                                                 "unspecified", "unrecognized")})
+    tracked_unknown_support = tracked_unknown_correct = 0
 
     has_trial_ids = any("trial_id" in row for row in trials)
     trial_ids = [normalized_trial_id(row.get("trial_id")) for row in trials]
@@ -117,6 +125,20 @@ def compute_metrics(trials: list[dict]) -> dict:
             excluded["invalid_predicted_label"] += 1
             continue
         matrix[label_to_idx[true_name]][label_to_idx[pred_name]] += 1
+
+        # Keep the historical label-only matrix reproducible. Only new, explicit
+        # TRACKED evidence qualifies an UNKNOWN target for this separate metric.
+        raw_status = row.get("status")
+        if raw_status is None or (isinstance(raw_status, str) and not raw_status.strip()):
+            tracking_key = "unspecified"
+        elif isinstance(raw_status, str):
+            tracking_key = TRACKING_STATUS_KEYS.get(raw_status, "unrecognized")
+        else:
+            tracking_key = "unrecognized"
+        tracking_counts[tracking_key] += 1
+        if tracking_key == "tracked" and true_name == "UNKNOWN":
+            tracked_unknown_support += 1
+            tracked_unknown_correct += int(pred_name == "UNKNOWN")
 
         # Attribute exactly the same scored rows, even when latency is absent
         # or invalid. The true label, not the prediction/status, selects a cell.
@@ -231,6 +253,15 @@ def compute_metrics(trials: list[dict]) -> dict:
         coverage_status = "mismatch"
 
     report = {
+        "tracking_evidence": {
+            "status_counts": dict(tracking_counts),
+            "tracked_unknown_support": tracked_unknown_support,
+            "tracked_unknown_correct": tracked_unknown_correct,
+            "tracked_unknown_rejection_recall": (tracked_unknown_correct / tracked_unknown_support
+                                                   if tracked_unknown_support else None),
+            "tracked_unknown_false_acceptance_rate": ((tracked_unknown_support - tracked_unknown_correct)
+                                                       / tracked_unknown_support if tracked_unknown_support else None),
+        },
         "scored_row_coverage": {
             "status": coverage_status,
             "cells": coverage_cells,
@@ -375,8 +406,8 @@ def format_markdown_report(report: dict) -> str:
                  "Численные пороги выше сравниваются отдельно; совпадение распределения "
                  "не подтверждает выполнение протокола, идентичность участников, "
                  "слепой сбор данных или реальное предъявление позы. В частности, "
-                 "CSV без признака наличия руки не различает отсутствие руки и "
-                 "видимую неподдерживаемую позу при метке UNKNOWN.")
+                 "исторические статусы или CSV без явного статуса трекинга не различают "
+                 "отсутствие пригодных ориентиров и видимую неподдерживаемую позу при UNKNOWN.")
     lines.append("")
     if coverage["status"] == "unavailable":
         lines.append("Столбец session_id отсутствует; распределение недоступно "
@@ -389,6 +420,25 @@ def format_markdown_report(report: dict) -> str:
             values = ["—" if cell[key] is None else str(cell[key])
                       for key in ("expected", "scored", "missing", "excess")]
             lines.append(f"| {session} | {name} | " + " | ".join(values) + " |")
+    lines.append("")
+
+    evidence = report["tracking_evidence"]
+    lines.append("## 5. Доступность трекинга и отклонение UNKNOWN при наблюдаемой руке")
+    lines.append("")
+    lines.append("- **Статусы учтённых строк**: " + ", ".join(
+        f"`{name}`: {count}" for name, count in evidence["status_counts"].items()))
+    n = evidence["tracked_unknown_support"]
+    for label, key in (("Rejection Recall", "tracked_unknown_rejection_recall"),
+                       ("False Acceptance Rate", "tracked_unknown_false_acceptance_rate")):
+        rate = evidence[key]
+        value = f"{rate * 100:.2f}%" if rate is not None else "НЕТ ДАННЫХ"
+        lines.append(f"- **{label} среди явно TRACKED целей UNKNOWN (N={n})**: {value}")
+    lines.append("")
+    lines.append("TRACKED означает полученные пригодные ориентиры, а не независимую проверку позы. "
+                 "NOT_DETECTED не доказывает физическое отсутствие руки; INVALID_LANDMARKS означает "
+                 "непригодные ориентиры. Старые SUCCESS/NO_HAND и строки без статуса не восстанавливают "
+                 "это различие. Общая историческая матрица и численные ориентиры выше сохранены "
+                 "для воспроизводимости и не являются доказательством видимого отклонения позы.")
     lines.append("")
 
     return "\n".join(lines)

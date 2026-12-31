@@ -18,6 +18,48 @@ def trial(true, predicted, latency=""):
 
 
 class AccuracyReportTests(unittest.TestCase):
+    def test_tracked_unknown_rejection_is_separate_from_label_only_metrics(self):
+        def sample(status):
+            rows = []
+            for sid in ("S01", "S02"):
+                for label in LABELS:
+                    for _ in range(25):
+                        rows.append(dict(trial(label, label, "10"), trial_id=str(len(rows)+1),
+                                         session_id=sid, status=status if label == "UNKNOWN" else "TRACKED"))
+            return compute_metrics(rows)
+
+        tracked, absent = sample("TRACKED"), sample("NOT_DETECTED")
+        legacy = sample("SUCCESS")
+        for report in (tracked, absent, legacy):
+            self.assertEqual(report["total_trials"], 250)
+            self.assertEqual(report["rejection_recall"], 1.0)
+            self.assertEqual(report["scored_row_coverage"]["status"], "matches")
+        for report, support, recall in ((tracked, 50, 1.0), (absent, 0, None), (legacy, 0, None)):
+            section = report["tracking_evidence"]
+            self.assertEqual(section["tracked_unknown_support"], support)
+            self.assertEqual(section["tracked_unknown_rejection_recall"], recall)
+        self.assertEqual(absent["tracking_evidence"]["status_counts"]["not_detected"], 50)
+        self.assertEqual(legacy["tracking_evidence"]["status_counts"]["legacy_success"], 50)
+        self.assertIn("N=0", format_markdown_report(absent))
+
+    def test_tracking_evidence_filters_scored_rows_and_counts_false_accepts(self):
+        rows = [dict(trial("UNKNOWN", "UNKNOWN"), trial_id="1", status="TRACKED"),
+                dict(trial("UNKNOWN", "FIST"), trial_id="2", status="TRACKED"),
+                dict(trial("UNKNOWN", "UNKNOWN"), trial_id="3", status="INVALID_LANDMARKS"),
+                dict(trial("UNKNOWN", "UNKNOWN"), trial_id="4", status="NO_HAND"),
+                dict(trial("FIST", "UNKNOWN"), trial_id="5"),
+                dict(trial("TYPO", "UNKNOWN"), trial_id="6", status="TRACKED"),
+                dict(trial("UNKNOWN", "UNKNOWN"), trial_id="7", status="TRACKED"),
+                dict(trial("UNKNOWN", "UNKNOWN"), trial_id="07", status="TRACKED")]
+        data = compute_metrics(rows)
+        section = data["tracking_evidence"]
+        self.assertEqual(section["tracked_unknown_support"], 2)
+        self.assertEqual(section["tracked_unknown_rejection_recall"], 0.5)
+        self.assertEqual(section["tracked_unknown_false_acceptance_rate"], 0.5)
+        self.assertEqual(section["status_counts"], {"tracked": 2, "not_detected": 0,
+                         "invalid_landmarks": 1, "legacy_success": 0,
+                         "legacy_no_hand": 1, "unspecified": 1, "unrecognized": 0})
+
     def test_low_scores_do_not_claim_historical_targets_met(self):
         rows = [
             trial(label, "FIST" if label != "FIST" else "VICTORY", "40")

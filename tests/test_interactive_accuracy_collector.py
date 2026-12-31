@@ -8,7 +8,7 @@ import tempfile
 import time
 from types import ModuleType, SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 
 import numpy as np
 
@@ -59,7 +59,7 @@ class SyntheticTracker:
 
 
 class CollectorLifecycleTests(unittest.TestCase):
-    def run_sequence(self, path, keys, times):
+    def run_sequence(self, path, keys, times, tracking=None, predicted="UNKNOWN"):
         model = path.with_name("synthetic-model.task")
         model.touch()
         args = argparse.Namespace(output=path, session="S01", trials_per_class=1,
@@ -70,7 +70,11 @@ class CollectorLifecycleTests(unittest.TestCase):
                                 sleep=lambda _: None)
         with (
             patch.object(collector, "LatestFrameCamera", return_value=SyntheticCamera()),
-            patch.object(collector, "HandTracker", return_value=SyntheticTracker()),
+            patch.object(collector, "HandTracker", return_value=tracking or SyntheticTracker()),
+            patch.object(collector, "MotionEstimator", return_value=MagicMock()),
+            patch.object(collector, "extract_features"),
+            patch.object(collector, "recognize_gesture", return_value=SimpleNamespace(
+                label=collector.GestureLabel(predicted), score=0.5)),
             patch.object(collector, "time", clock),
             patch.object(collector.cv2, "namedWindow"),
             patch.object(collector.cv2, "imshow"),
@@ -82,6 +86,37 @@ class CollectorLifecycleTests(unittest.TestCase):
             result = collector.run_collection(args)
         self.assertEqual(result, 0)
         return texts
+
+    def test_unknown_target_capture_distinguishes_tracking_and_legacy_resume(self):
+        for mode, expected, predicted in (("tracked", "TRACKED", "UNKNOWN"),
+                                            ("tracked", "TRACKED", "FIST"),
+                                            ("missing", "NOT_DETECTED", "UNKNOWN"),
+                                            ("invalid", "INVALID_LANDMARKS", "UNKNOWN")):
+            with self.subTest(mode=mode, predicted=predicted), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "synthetic.csv"
+                old = [dict(record(i + 1, label=label), status="SUCCESS")
+                       for i, label in enumerate(collector.CLASSES[:-1])]
+                collector.save_trials(path, old)
+                tracking = MagicMock()
+                if mode == "tracked":
+                    tracking.process_bgr.return_value = SimpleNamespace(
+                        landmarks=SimpleNamespace(image_landmarks=[]))
+                elif mode == "invalid":
+                    tracking.process_bgr.side_effect = collector.InvalidLandmarksError("synthetic invalid")
+                else:
+                    tracking.process_bgr.return_value = None
+                self.run_sequence(path, [32], [0.0], tracking, predicted)
+                rows = collector.load_existing_trials(path)
+                self.assertEqual(rows[:4], old)
+                self.assertEqual(rows[4]["status"], expected)
+                self.assertEqual(rows[4]["predicted_label"], predicted)
+                self.assertEqual(rows[4]["trial_id"], "5")
+
+    def test_missing_known_pose_is_non_observation_not_success(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "synthetic.csv"
+            self.run_sequence(path, [32, ord("q")], [0.0, 0.1])
+            self.assertEqual(collector.load_existing_trials(path)[0]["status"], "NOT_DETECTED")
 
     def test_window_init_failure_releases_acquired_resources_and_preserves_csv(self):
         with tempfile.TemporaryDirectory() as tmp:

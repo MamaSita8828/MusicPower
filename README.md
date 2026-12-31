@@ -1,8 +1,8 @@
 # MusicPower v1.0 Coursework Release
 
-## Experimental snapshot branch
+## Development and research status
 
-This branch preserves the v1.1 production baseline and the separate MAGC research
+The development `main` preserves the v1.1 production baseline and the separate MAGC research
 pipeline. See [MAGC](experiments/magc/README.md),
 [calibration](experiments/magc/CALIBRATION.md),
 [live infrastructure](experiments/magc/LIVE.md), and
@@ -13,8 +13,13 @@ scientific advantage. Local recordings and experiment datasets are excluded.
 
 The additional measurement scripts are preserved research utilities. Hardware
 entry points require a separate authorized run. In particular, the accuracy
-Markdown formatter contains fixed target/status wording; its labels are not
-validated acceptance conclusions. Use independently checked numeric results.
+Markdown report compares numeric values against historical reference thresholds,
+not scientific acceptance criteria. New collector records distinguish usable
+tracking (`TRACKED`), no detection (`NOT_DETECTED`), and invalid landmarks
+(`INVALID_LANDMARKS`). The report preserves historical label-only metrics and
+adds a separate UNKNOWN rejection rate only for explicitly tracked attempts;
+legacy rows cannot recover tracking evidence. These are software results, not
+measurements of participants or physical sound latency.
 
 MusicPower is a coursework prototype for hand-controlled music.
 
