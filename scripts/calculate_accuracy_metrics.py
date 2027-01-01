@@ -89,7 +89,9 @@ def compute_metrics(trials: list[dict]) -> dict:
     # 5x5 confusion matrix: matrix[true_idx][pred_idx]
     matrix = [[0] * n_classes for _ in range(n_classes)]
     latencies = []
+    tracked_latencies = []
     latency_missing = latency_invalid = 0
+    tracked_latency_missing = tracked_latency_invalid = 0
     excluded = Counter()
     has_sessions = any("session_id" in row for row in trials)
     coverage_counts = Counter()
@@ -151,18 +153,24 @@ def compute_metrics(trials: list[dict]) -> dict:
             unknown_session_rows += 1
 
         lat = row.get("latency_ms")
+        is_tracked = tracking_key == "tracked"
         if lat is None or (isinstance(lat, str) and not lat.strip()):
             latency_missing += 1
+            tracked_latency_missing += int(is_tracked)
             continue
         try:
             value = float(lat)
         except (TypeError, ValueError, OverflowError):
             latency_invalid += 1
+            tracked_latency_invalid += int(is_tracked)
         else:
             if not isfinite(value) or value < 0:
                 latency_invalid += 1
+                tracked_latency_invalid += int(is_tracked)
             else:
                 latencies.append(value)
+                if is_tracked:
+                    tracked_latencies.append(value)
 
     total_trials = sum(sum(row) for row in matrix)
     if not has_trial_ids:
@@ -223,11 +231,25 @@ def compute_metrics(trials: list[dict]) -> dict:
     known_false_rejections = sum(matrix[i][un_idx] for i in range(4))
     known_false_rejection_rate = known_false_rejections / known_trials if known_trials > 0 else 0.0
 
-    latency_stats = {
-        "n": len(latencies),
-        "mean_ms": sum(latencies) / len(latencies) if latencies else None,
-        "median_ms": sorted(latencies)[len(latencies) // 2] if latencies else None,
-        "p95_ms": sorted(latencies)[int(0.95 * len(latencies))] if latencies else None,
+    def processing_stats(values):
+        # Preserve the historical upper-middle and p95 index conventions.
+        ordered = sorted(values)
+        n = len(values)
+        return {
+            "n": n,
+            "mean_ms": sum(values) / n if n else None,
+            "median_ms": ordered[n // 2] if n else None,
+            "p95_ms": ordered[int(0.95 * n)] if n else None,
+        }
+
+    latency_stats = processing_stats(latencies)
+    tracked_rows = tracking_counts["tracked"]
+    tracked_processing_stats = {
+        **processing_stats(tracked_latencies),
+        "tracked_rows": tracked_rows,
+        "coverage": len(tracked_latencies) / tracked_rows if tracked_rows else None,
+        "missing": tracked_latency_missing,
+        "invalid": tracked_latency_invalid,
     }
 
     coverage_cells = {}
@@ -282,6 +304,15 @@ def compute_metrics(trials: list[dict]) -> dict:
         "labels": LABELS,
         "per_class": per_class,
         "latency_stats": latency_stats,
+        "tracked_processing_stats": tracked_processing_stats,
+        "latency_scope": {
+            "pooled": "all_recorded_processing_intervals",
+            "tracked": "frame_tracking_motion_features_and_recognition",
+            "fallback": "tracking_and_fallback_without_recognition",
+            "legacy_boundaries": "unknown",
+            "median_index": "n // 2 (zero-based, sorted)",
+            "p95_index": "int(0.95 * n) (zero-based, sorted)",
+        },
         "input_quality": {
             "rows_read": len(trials),
             "rows_scored": total_trials,
@@ -345,10 +376,26 @@ def format_markdown_report(report: dict) -> str:
     lines.append(f"- **Коэффициент ложного допуска (FAR на неизвестных позах)**: **{percentage('false_acceptance_rate', unknown_supported)}**")
     lines.append(f"- **Коэффициент ложного отказа (FRR на известных жестах)**: **{percentage('known_false_rejection_rate', known_supported)}**")
     latency = report["latency_stats"]
-    if latency["median_ms"] is not None:
-        lines.append(f"- **Задержка этапа классификации (median / p95, N={latency['n']})**: {latency['median_ms']:.2f} мс / {latency['p95_ms']:.2f} мс")
-    else:
-        lines.append("- **Задержка этапа классификации (N=0)**: НЕТ ДАННЫХ")
+    tracked = report["tracked_processing_stats"]
+    for label, stats in (("Все записанные интервалы обработки", latency),
+                         ("Обработка кадров с явным TRACKED", tracked)):
+        values = (f"{stats['median_ms']:.2f} мс / {stats['p95_ms']:.2f} мс"
+                  if stats["n"] else "НЕТ ДАННЫХ")
+        lines.append(f"- **{label} (median / p95, N={stats['n']})**: {values}")
+    coverage_text = (f"{tracked['coverage'] * 100:.2f}%"
+                     if tracked["coverage"] is not None else "НЕТ ДАННЫХ")
+    lines.append(f"- **Явные TRACKED / оценённые строки**: {tracked['tracked_rows']} / {report['total_trials']}")
+    lines.append(f"- **Покрытие замерами среди TRACKED (валидные / все TRACKED)**: "
+                 f"{tracked['n']} / {tracked['tracked_rows']} ({coverage_text}); "
+                 f"пропуски / некорректные: {tracked['missing']} / {tracked['invalid']}")
+    lines.append("Текущий таймер охватывает трекинг, вычисление признаков и распознавание "
+                 "для TRACKED (включая UNKNOWN), а для кадров без пригодных ориентиров — "
+                 "трекинг и резервную обработку без распознавания. Общий показатель сохраняет "
+                 "исторический пул, но границы старых замеров неизвестны. Захват и копирование "
+                 "кадра, подтверждение жеста и звук не входят в текущий замер. "
+                 "В этом CSV нет замеров отдельного таймера классификатора; это не задержка классификации "
+                 "и не физическая задержка до звука. Медиана и p95 сохраняют исторические "
+                 "индексы отсортированных значений: n // 2 и int(0.95 * n) (с нуля).")
     lines.append("")
 
     lines.append("## 1. Матрица ошибок 5×5 (Confusion Matrix)")
@@ -375,7 +422,8 @@ def format_markdown_report(report: dict) -> str:
     lines.append("Исторические ориентиры не являются критериями научной приёмки. "
                  "Сравнение только численное для 250 попыток (50 на класс); "
                  "оно не удостоверяет протокол, происхождение данных или применимость результатов. "
-                 "Задержка классификации не является физической задержкой до звука.")
+                 "Временные ориентиры не сравниваются: интервал обработки кадра "
+                 "не эквивалентен отдельному замеру классификатора.")
     lines.append("")
     if not comparable:
         lines.append("Размер, распределение или качество выборки не соответствует историческому плану; сравнение не оценено.")
@@ -386,10 +434,6 @@ def format_markdown_report(report: dict) -> str:
     lines.append(f"| Accuracy (4 жеста, N={report['known_trials']}) | ≥ 92,4 % | {percentage('known_accuracy', known_supported)} | {status(report['known_accuracy'] >= 0.924)} |")
     lines.append(f"| Macro-F1 (4 жеста) | ≥ 92,4 % | {percentage('macro_f1_4', all_known_supported)} | {status(report['macro_f1_4'] >= 0.924)} |")
     lines.append(f"| Rejection Recall (UNKNOWN) | > 90,0 % | {percentage('rejection_recall', unknown_supported)} | {status(report['rejection_recall'] > 0.90)} |")
-    p95 = latency["p95_ms"]
-    latency_display = "НЕТ ДАННЫХ" if p95 is None else f"{p95:.2f} мс"
-    latency_complete = p95 is not None and latency["n"] == report["total_trials"]
-    lines.append(f"| Задержка распознавания (p95) | < 28 мс | {latency_display} | {status(p95 is not None and p95 < 28, latency_complete)} |")
     lines.append("")
 
 

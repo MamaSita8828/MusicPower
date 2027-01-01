@@ -18,6 +18,109 @@ def trial(true, predicted, latency=""):
 
 
 class AccuracyReportTests(unittest.TestCase):
+    def test_tracked_processing_does_not_pool_fallbacks(self):
+        rows = []
+        for sid in ("S01", "S02"):
+            for label in LABELS:
+                for i in range(25):
+                    tracked = i == 0
+                    rows.append(dict(trial(label, label if tracked else "UNKNOWN",
+                                           "40" if tracked else "2"),
+                                     trial_id=str(len(rows) + 1), session_id=sid,
+                                     status="TRACKED" if tracked else "NOT_DETECTED"))
+        data = compute_metrics(rows)
+        self.assertEqual(data["latency_stats"], {
+            "n": 250, "mean_ms": 3.52, "median_ms": 2, "p95_ms": 2,
+        })
+        self.assertIn("tracked_processing_stats", data)
+        tracked = data["tracked_processing_stats"]
+        self.assertEqual(tracked["n"], 10)
+        self.assertEqual(tracked["tracked_rows"], 10)
+        self.assertEqual(tracked["coverage"], 1.0)
+        self.assertEqual(tracked["median_ms"], 40)
+        self.assertEqual(tracked["p95_ms"], 40)
+        # TRACKED includes true UNKNOWN and is not a correctness filter.
+        self.assertEqual(data["tracking_evidence"]["tracked_unknown_support"], 2)
+        md = format_markdown_report(data)
+        self.assertIn("Все записанные интервалы обработки", md)
+        self.assertIn("TRACKED", md)
+        self.assertIn("40.00 мс", md)
+        self.assertNotIn("< 28 мс", md)
+        self.assertNotIn("Задержка этапа классификации", md)
+
+    def test_tracked_processing_preserves_historical_percentile_convention(self):
+        rows = [dict(trial("FIST", "UNKNOWN", "10"), status="TRACKED") for _ in range(19)]
+        rows.append(dict(trial("UNKNOWN", "FIST", "100"), status="TRACKED"))
+        data = compute_metrics(rows)
+        self.assertIn("tracked_processing_stats", data)
+        self.assertEqual(data["tracked_processing_stats"]["median_ms"], 10)
+        self.assertEqual(data["tracked_processing_stats"]["p95_ms"], 100)
+        self.assertEqual(data["latency_stats"]["p95_ms"], 100)
+
+    def test_tracked_timing_coverage_counts_only_scored_rows(self):
+        rows = [dict(trial("UNKNOWN", "FIST", "0"), trial_id="1", status="TRACKED"),
+                dict(trial("FIST", "UNKNOWN", ""), trial_id="2", status="TRACKED"),
+                dict(trial("FIST", "FIST", "NaN"), trial_id="3", status="TRACKED"),
+                dict(trial("FIST", "FIST", "-1"), trial_id="4", status="TRACKED"),
+                dict(trial("FIST", "UNKNOWN", "2"), trial_id="5", status="INVALID_LANDMARKS"),
+                dict(trial("TYPO", "FIST", "999"), trial_id="6", status="TRACKED"),
+                dict(trial("FIST", "FIST", "999"), trial_id="7", status="TRACKED"),
+                dict(trial("FIST", "FIST", "999"), trial_id="07", status="TRACKED")]
+        data = compute_metrics(rows)
+        self.assertIn("tracked_processing_stats", data)
+        tracked = data["tracked_processing_stats"]
+        self.assertEqual(tracked["tracked_rows"], 4)
+        self.assertEqual(tracked["n"], 1)
+        self.assertEqual(tracked["coverage"], 0.25)
+        self.assertEqual(tracked["missing"], 1)
+        self.assertEqual(tracked["invalid"], 2)
+        self.assertEqual(tracked["median_ms"], 0)
+        self.assertEqual(tracked["p95_ms"], 0)
+        self.assertEqual(data["input_quality"]["latency_missing"], 1)
+        self.assertEqual(data["input_quality"]["latency_invalid"], 2)
+
+    def test_no_explicit_tracked_processing_evidence_is_unavailable(self):
+        for rows in (
+            [trial("FIST", "FIST", "3")],
+            [dict(trial("FIST", "FIST", "3"), status="SUCCESS"),
+             dict(trial("FIST", "UNKNOWN", "1"), status="NO_HAND"),
+             dict(trial("UNKNOWN", "UNKNOWN", "2"), status="NOT_DETECTED")],
+        ):
+            with self.subTest(rows=rows):
+                data = compute_metrics(rows)
+                self.assertIn("tracked_processing_stats", data)
+                tracked = data["tracked_processing_stats"]
+                self.assertEqual(tracked["tracked_rows"], 0)
+                self.assertEqual(tracked["n"], 0)
+                self.assertIsNone(tracked["coverage"])
+                self.assertIsNone(tracked["median_ms"])
+                self.assertIsNone(tracked["p95_ms"])
+                self.assertGreater(data["latency_stats"]["n"], 0)
+        data = compute_metrics([dict(trial("FIST", "FIST"), status="TRACKED")])
+        self.assertIn("tracked_processing_stats", data)
+        tracked = data["tracked_processing_stats"]
+        self.assertEqual(tracked["coverage"], 0)
+        self.assertEqual(tracked["missing"], 1)
+        self.assertIsNone(tracked["median_ms"])
+
+    def test_cli_reports_tracked_processing_and_legacy_interval_boundaries(self):
+        result, data, md = self.run_cli(
+            "trial_id,session_id,true_label,predicted_label,latency_ms,status\n"
+            "1,S01,UNKNOWN,UNKNOWN,40,TRACKED\n"
+            "2,S01,FIST,UNKNOWN,2,NOT_DETECTED\n"
+            "3,S02,FIST,FIST,3,SUCCESS\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("tracked_processing_stats", data)
+        self.assertEqual(data["tracked_processing_stats"]["p95_ms"], 40)
+        self.assertEqual(data["tracked_processing_stats"]["n"], 1)
+        self.assertEqual(data["latency_stats"]["n"], 3)
+        self.assertEqual(data["latency_scope"]["pooled"], "all_recorded_processing_intervals")
+        self.assertEqual(data["latency_scope"]["legacy_boundaries"], "unknown")
+        self.assertIn("границы старых замеров неизвестны", md)
+        self.assertIn("отдельного таймера классификатора", md)
+        self.assertNotIn("< 28 мс", md)
+
     def test_tracked_unknown_rejection_is_separate_from_label_only_metrics(self):
         def sample(status):
             rows = []
@@ -68,7 +171,7 @@ class AccuracyReportTests(unittest.TestCase):
         ]
         report = format_markdown_report(compute_metrics(rows))
         metric_rows = [line for line in report.splitlines() if "НЕ ДОСТИГНУТ" in line]
-        self.assertEqual(len(metric_rows), 5)
+        self.assertEqual(len(metric_rows), 4)
         self.assertNotIn("| СООТВЕТСТВУЕТ |", report)
         self.assertNotIn("ДОСТИГНУТ (< 5 мс)", report)
         self.assertIn("40.00 мс", report)
@@ -78,7 +181,7 @@ class AccuracyReportTests(unittest.TestCase):
         report = format_markdown_report(compute_metrics(rows))
         self.assertEqual(
             sum(line.endswith("| ДОСТИГНУТ |") for line in report.splitlines()),
-            5,
+            4,
         )
         self.assertIn("исторические ориентиры", report.lower())
         self.assertIn("не являются критериями научной приёмки", report.lower())
@@ -89,7 +192,8 @@ class AccuracyReportTests(unittest.TestCase):
         rows += [trial("UNKNOWN", "FIST", "28")] * 5
         report = format_markdown_report(compute_metrics(rows))
         self.assertIn("| Rejection Recall (UNKNOWN) | > 90,0 % | 90.00% | НЕ ДОСТИГНУТ |", report)
-        self.assertIn("| Задержка распознавания (p95) | < 28 мс | 28.00 мс | НЕ ДОСТИГНУТ |", report)
+        self.assertIn("28.00 мс", report)
+        self.assertNotIn("< 28 мс", report)
 
     def test_partial_sample_prints_actual_denominators_and_no_target_claim(self):
         report = format_markdown_report(compute_metrics([trial("FIST", "FIST", "3")]))
@@ -115,7 +219,8 @@ class AccuracyReportTests(unittest.TestCase):
         rows = [trial(label, label, "10") for label in LABELS for _ in range(50)]
         rows[0]["latency_ms"] = ""
         report = format_markdown_report(compute_metrics(rows))
-        self.assertIn("| Задержка распознавания (p95) | < 28 мс | 10.00 мс | НЕ ОЦЕНЕНО |", report)
+        self.assertNotIn("< 28 мс", report)
+        self.assertIn("10.00 мс", report)
         self.assertIn("N=249", report)
 
     def test_cli_without_latency_generates_json_and_markdown(self):
@@ -139,7 +244,9 @@ class AccuracyReportTests(unittest.TestCase):
             self.assertIsNone(data["latency_stats"]["p95_ms"])
             self.assertEqual(data["input_quality"]["trial_id_check"], "unavailable")
             self.assertIsNone(data["input_quality"]["duplicate_trial_ids"])
-            self.assertIn("| Задержка распознавания (p95) | < 28 мс | НЕТ ДАННЫХ | НЕ ОЦЕНЕНО |", md)
+            self.assertNotIn("< 28 мс", md)
+            self.assertIn("Все записанные интервалы обработки", md)
+            self.assertIn("НЕТ ДАННЫХ", md)
 
     def run_cli(self, csv_text):
         with tempfile.TemporaryDirectory() as tmp:
@@ -242,7 +349,7 @@ class AccuracyReportTests(unittest.TestCase):
         markdown = format_markdown_report(data)
         self.assertIn("invalid_true_label", markdown)
         self.assertNotIn("| ДОСТИГНУТ |", markdown)
-        self.assertEqual(sum(line.endswith("| НЕ ОЦЕНЕНО |") for line in markdown.splitlines()), 5)
+        self.assertEqual(sum(line.endswith("| НЕ ОЦЕНЕНО |") for line in markdown.splitlines()), 4)
 
 
     def test_session_coverage_balanced_and_crossed_with_same_aggregate_metrics(self):

@@ -18,7 +18,17 @@ not scientific acceptance criteria. New collector records distinguish usable
 tracking (`TRACKED`), no detection (`NOT_DETECTED`), and invalid landmarks
 (`INVALID_LANDMARKS`). The report preserves historical label-only metrics and
 adds a separate UNKNOWN rejection rate only for explicitly tracked attempts;
-legacy rows cannot recover tracking evidence. These are software results, not
+legacy rows cannot recover tracking evidence. The report preserves numeric
+`latency_stats` for all valid recorded intervals and separately reports
+`tracked_processing_stats` (explicit TRACKED rows, including UNKNOWN; valid
+count, coverage among TRACKED, missing/invalid counts, median and p95).
+Zero valid TRACKED timings leave the summary values unavailable. The current
+collector measures frame processing after capture/copy: tracking, motion and
+feature extraction, and recognition for TRACKED, or fallback handling without
+recognition otherwise. Legacy timing boundaries cannot be inferred. Neither
+summary is classifier-only, gesture confirmation, or physical sound latency;
+no timing threshold is evaluated. Historical sorted indices n // 2 and
+int(0.95 * n) are preserved (zero-based). These are software results, not
 measurements of participants or physical sound latency.
 
 MusicPower is a coursework prototype for hand-controlled music.
