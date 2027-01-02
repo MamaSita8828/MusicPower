@@ -18,6 +18,91 @@ def trial(true, predicted, latency=""):
 
 
 class AccuracyReportTests(unittest.TestCase):
+    def test_tracked_known_frr_distinguishes_fallbacks_from_tracked_rejections(self):
+        def sample(missed_status):
+            rows = []
+            for sid in ("S01", "S02"):
+                for label in LABELS:
+                    for i in range(25):
+                        missed = label != "UNKNOWN" and i < 5
+                        rows.append(dict(trial(label, "UNKNOWN" if missed else label, "10"),
+                                         trial_id=str(len(rows) + 1), session_id=sid,
+                                         status=missed_status if missed else "TRACKED"))
+            return compute_metrics(rows)
+
+        fallback, tracked = sample("NOT_DETECTED"), sample("TRACKED")
+        for data in (fallback, tracked):
+            self.assertEqual(data["total_trials"], 250)
+            self.assertEqual(data["known_trials"], 200)
+            self.assertEqual(data["known_false_rejections"], 40)
+            self.assertEqual(data["known_false_rejection_rate"], 0.2)
+            self.assertEqual(data["known_accuracy"], 0.8)
+            self.assertEqual(data["tracking_evidence"]["tracked_unknown_support"], 50)
+        self.assertEqual(fallback["confusion_matrix_5x5"], tracked["confusion_matrix_5x5"])
+        for data, support, rejected, coverage, rate in (
+            (fallback, 160, 0, 0.8, 0.0), (tracked, 200, 40, 1.0, 0.2),
+        ):
+            with self.subTest(support=support):
+                evidence = data["tracking_evidence"]
+                self.assertIn("tracked_known_support", evidence)
+                self.assertEqual(evidence["tracked_known_support"], support)
+                self.assertEqual(evidence["tracked_known_false_rejections"], rejected)
+                self.assertEqual(evidence["tracked_known_coverage"], coverage)
+                self.assertEqual(evidence["tracked_known_false_rejection_rate"], rate)
+
+    def test_cli_tracked_known_frr_uses_scored_rows_regardless_of_latency(self):
+        result, data, md = self.run_cli(
+            "trial_id,session_id,true_label,predicted_label,latency_ms,status\n"
+            "1,S01,FIST,FIST,7,TRACKED\n"
+            "2,S01,FIST,UNKNOWN,,TRACKED\n"
+            "3,S01,FIST,VICTORY,bad,TRACKED\n"
+            "4,S01,FIST,UNKNOWN,2,NOT_DETECTED\n"
+            "5,S01,FIST,UNKNOWN,2,INVALID_LANDMARKS\n"
+            "6,S01,FIST,UNKNOWN,4,SUCCESS\n"
+            "7,S02,FIST,FIST,2,NOT_DETECTED\n"
+            "8,S02,UNKNOWN,UNKNOWN,8,TRACKED\n"
+            "9,S02,TYPO,UNKNOWN,8,TRACKED\n"
+            "10,S02,FIST,UNKNOWN,8,TRACKED\n"
+            "010,S02,FIST,UNKNOWN,8,TRACKED\n"
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(data["total_trials"], 8)
+        self.assertEqual(data["known_trials"], 7)
+        self.assertEqual(data["known_false_rejections"], 4)
+        self.assertAlmostEqual(data["known_false_rejection_rate"], 4 / 7)
+        self.assertEqual(data["tracked_processing_stats"]["n"], 2)
+        evidence = data["tracking_evidence"]
+        self.assertIn("tracked_known_support", evidence)
+        self.assertEqual(evidence["tracked_known_support"], 3)
+        self.assertEqual(evidence["tracked_known_false_rejections"], 1)
+        self.assertAlmostEqual(evidence["tracked_known_coverage"], 3 / 7)
+        self.assertAlmostEqual(evidence["tracked_known_false_rejection_rate"], 1 / 3)
+        self.assertIn("3 / 7 (42.86%)", md)
+        self.assertIn("FRR среди явно TRACKED известных жестов", md)
+        self.assertIn("1 / 3 (33.33%)", md)
+
+    def test_tracked_known_frr_unavailable_without_explicit_tracking(self):
+        rows = [dict(trial("FIST", "UNKNOWN"), status="SUCCESS"),
+                dict(trial("FIST", "UNKNOWN"), status="NO_HAND"),
+                dict(trial("FIST", "UNKNOWN"), status="NOT_DETECTED"),
+                trial("FIST", "UNKNOWN"),
+                dict(trial("UNKNOWN", "UNKNOWN"), status="TRACKED")]
+        data = compute_metrics(rows)
+        self.assertEqual(data["known_false_rejection_rate"], 1.0)
+        evidence = data["tracking_evidence"]
+        self.assertIn("tracked_known_support", evidence)
+        self.assertEqual(evidence["tracked_known_support"], 0)
+        self.assertEqual(evidence["tracked_known_false_rejections"], 0)
+        self.assertEqual(evidence["tracked_known_coverage"], 0.0)
+        self.assertIsNone(evidence["tracked_known_false_rejection_rate"])
+        self.assertIn("0 / 0 (НЕТ ДАННЫХ)", format_markdown_report(data))
+
+        data = compute_metrics([dict(trial("UNKNOWN", "UNKNOWN"), status="TRACKED")])
+        evidence = data["tracking_evidence"]
+        self.assertIsNone(evidence["tracked_known_coverage"])
+        self.assertIsNone(evidence["tracked_known_false_rejection_rate"])
+
+
     def test_tracked_processing_does_not_pool_fallbacks(self):
         rows = []
         for sid in ("S01", "S02"):

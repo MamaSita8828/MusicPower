@@ -1,14 +1,42 @@
 # MusicPower — diploma work queue
 
-Initial baseline check: 2026-12-26 (Asia/Bishkek).
+Historical baseline check: 2026-12-26 (Asia/Bishkek).
 
-- Production `main` / v1.1: `b4a7685c6a7ef31e3d7fbb456249bf12645459df`.
+- Historical production `main` / v1.1: `b4a7685c6a7ef31e3d7fbb456249bf12645459df`.
 - Published MAGC snapshot: `6c8fc547ace68b9b19bc53170353df739be5aecb` (five additive commits from v1.1). This is the selected experimental starting point, not a new production release.
 - The 40 remote branches and 20 registered local worktrees were inspected read-only. No tracked worktree changes were reported; untracked historical reports, experiments and documents remain in place and are not published by this task.
-- The historical snapshot records software verification, not hardware or participant acceptance. No production merge is authorized for this package; a separate development branch allows review before any integration.
+- The historical snapshot records software verification, not hardware or participant acceptance. At initial baseline, no production merge was authorized; a separate development branch allowed review before integration.
 - Each cycle should be a bounded useful task, favoring independently runnable checks, and stopping if resource or permission conditions prevent a safe run.
 
-## Current result — MP-D02 (2026-12-27)
+## Current checkpoint — 2027-01-02
+
+The v1.1 release tag remains frozen at `b4a7685c`. Development `main` is
+authorized for reviewed, non-force daily publications since 2026-12-28. This
+packet starts from verified `a6865099de31c331ec75b26fb962ae002531351c`.
+Earlier results and the original seven-slot plan below are historical;
+the actual daily queue was reordered around confirmed defects.
+
+| Task | Verified checkpoint | Actual scoped work |
+|---|---|---|
+| MP-D01 | `7faa97a` | Historical numeric comparisons and missing-latency reporting |
+| MP-D02 | `569298e` | CSV eligibility and duplicate trial identities |
+| MP-D03 | `496814f` | Skip/resume and atomic preservation of prior trials |
+| MP-D04 | `2d1f751` | Camera/tracker cleanup on startup exceptions |
+| MP-D05 | `bb18892` | Scored-row session/class coverage |
+| MP-D06 | `77e81d3` | TRACKED vs unavailable observations and conditional UNKNOWN rejection |
+| MP-D07 | `a686509` | Pooled vs TRACKED frame-processing timing |
+| MP-D08 | Current candidate | Conditional known-gesture FRR and coverage; targeted tests before review |
+
+Remaining independent work from the historical queue: examine actual MAGC
+recorder terminal behavior and audio-dispatch instrumentation, validate a
+concrete invalid-profile/setup defect in the v1.1 GUI if demonstrated, and
+complete the separate acquisition/protocol and hardware evidence when
+authorized. A separate classifier-only timer would be a different metric
+from the current frame-processing intervals. Select the next bounded task
+from actual current source/evidence; these deferred scopes are not verified
+defects or proof of implementation. Do not duplicate completed tasks.
+
+## Historical result — MP-D02 (2026-12-27)
 
 **Scope:** offline CSV scoring only (`scripts/calculate_accuracy_metrics.py` and its synthetic regression suite). The separate `musicpower.gesture_eval` evaluator and the collector were not changed.
 
@@ -43,7 +71,7 @@ python -B -m unittest discover -s tests -p test_accuracy_report.py -v
 
 Result: 7/7 PASS in an isolated cloud Python 3.12 environment, and 7/7 PASS on Windows using the existing project Python 3.11.16 interpreter. All tests use synthetic input, including an actual CLI invocation with temporary CSV/JSON/Markdown. The script itself is standard-library-only. The project requires Python 3.11 and camera/audio/GUI dependencies; this limited verification does not establish full runtime compatibility or measured gesture accuracy. The input-label and protocol-validity checks, quantile convention and complete hardware evidence are explicitly separate follow-up tasks. The original snapshot's source and release records are retained unmodified by the local checkout process.
 
-## Next seven workdays
+## Original seven-workday plan (historical, superseded by actual checkpoints above)
 
 Each day: verify actual baseline and task ownership first, implement one bounded change when a problem is confirmed, targeted tests, review, then publish one meaningful package. A day marked blocked is not PASS. Dates are planning slots, not evidence of activity. Reorder against actual findings and prioritize core stability over new features.
 
@@ -61,6 +89,6 @@ Each day: verify actual baseline and task ownership first, implement one bounded
 
 - Current audio-dispatch hardware and graceful shutdown remain unaccepted; real camera/audio use, participant data, and any consent/retention protocol require distinct authorization and verified conditions.
 - The baseline's MAGC R1, R2-A and R2-B software infrastructure is preserved. A synthetic fixture, prior functional acceptance, or software test does not establish scientific efficacy or physical latency.
-- No numerical diploma-completion percentage is claimed: the whole-project acceptance denominator has not been agreed. Queue progress is two completed scoped software tasks (MP-D01 and MP-D02), not a diploma completion measure.
-- Only the reviewed/approved branch can become the diploma production integration target. Do not change `main`, tags, or existing worktrees simply to increase activity.
+- No numerical diploma-completion percentage is claimed: the whole-project acceptance denominator has not been agreed. Verified scoped software changes are listed by checkpoint above, not a diploma completion measure.
+- Only reviewed, verified daily changes may enter development `main` by non-force publication. Do not change historical release tags or existing worktrees simply to increase activity.
 - This package was AI-assisted. Human review and understanding of the method, code, and limitations are required before a defense. No participant data or raw measurement records are included.

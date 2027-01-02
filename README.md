@@ -1,4 +1,16 @@
-# MusicPower v1.0 Coursework Release
+# MusicPower — coursework and research
+
+## Published v1.1 source release
+
+The [v1.1 release](https://github.com/MamaSita8828/MusicPower/releases/tag/v1.1)
+includes Air Instrument, polyphonic Gesture Pad, configurable gesture mappings,
+and the GUI Profile Editor. It is a source release (ZIP and tar.gz), not a
+Windows installer or standalone runnable application. The external model,
+native FluidSynth and General MIDI SoundFont described below are still required.
+See the [Russian v1.1 release report](https://github.com/MamaSita8828/MusicPower/blob/b4a7685c6a7ef31e3d7fbb456249bf12645459df/docs/agent-reports/musicpower-v1.1-final/RELEASE_CANDIDATE_v1.1.md)
+for the historical offscreen automated verification (2292 tests). It is not a
+camera/audio demonstration or current hardware/participant acceptance.
+`main` is ongoing development and research, separate from the frozen release.
 
 ## Development and research status
 
@@ -17,8 +29,13 @@ Markdown report compares numeric values against historical reference thresholds,
 not scientific acceptance criteria. New collector records distinguish usable
 tracking (`TRACKED`), no detection (`NOT_DETECTED`), and invalid landmarks
 (`INVALID_LANDMARKS`). The report preserves historical label-only metrics and
-adds a separate UNKNOWN rejection rate only for explicitly tracked attempts;
-legacy rows cannot recover tracking evidence. The report preserves numeric
+adds separate conditional rejection metrics for explicitly tracked attempts:
+UNKNOWN-target rejection recall/FAR and known-gesture FRR (predicted UNKNOWN).
+The latter uses all scored known TRACKED rows, regardless of timing availability,
+and reports its support, coverage among scored known rows, count and rate.
+A wrong known prediction is a classification error, not a false rejection.
+Zero tracked-known support leaves conditional FRR unavailable; legacy statuses
+cannot recover tracking evidence. The report preserves numeric
 `latency_stats` for all valid recorded intervals and separately reports
 `tracked_processing_stats` (explicit TRACKED rows, including UNKNOWN; valid
 count, coverage among TRACKED, missing/invalid counts, median and p95).
@@ -31,7 +48,9 @@ no timing threshold is evaluated. Historical sorted indices n // 2 and
 int(0.95 * n) are preserved (zero-based). These are software results, not
 measurements of participants or physical sound latency.
 
-MusicPower is a coursework prototype for hand-controlled music.
+## Historical v1.0 coursework baseline
+
+The v1.0 coursework prototype was designed for hand-controlled music.
 
 | Milestone | Status |
 | --- | --- |
@@ -51,13 +70,14 @@ CONTINUOUS pitch modes; Play Y → pitch C3–C6; Expression Y → MIDI CC11;
 five instruments with real FluidSynth audio; a PySide6 GUI with
 Start/Stop/restart and error cleanup; runtime measurement tooling.
 
-## Scope
+## Historical v1.0 Air Instrument scope
 
 Webcam → MediaPipe Hand Landmarker → hand-role router → Play-Hand features
 and geometric gestures → temporal stabilizer → monophonic Music Controller
 → FluidSynth commands → external General MIDI SoundFont.
 
-Only `AIR_INSTRUMENT` is implemented. `DRUM_PAD` and `LOOPER` are future work.
+At v1.0 only `AIR_INSTRUMENT` was implemented. `DRUM_PAD` and `LOOPER` were
+future work. v1.1 adds `GESTURE_PAD` as described above; no Looper release is claimed.
 The accepted one-hand Vision/Gesture diagnostic application and explicit
 JSON/NPZ sample capture remain available.
 
@@ -123,6 +143,10 @@ fatal errors print `MusicPower error` and return a nonzero exit code.
 
 ## Desktop GUI
 
+The following detailed controls and acceptance notes describe the historical
+v1.0 Air Instrument baseline. For the v1.1 mode selector and profile editor,
+see the tagged release report above.
+
 With the environment activated, launch from the project root:
 
 ```powershell
@@ -142,7 +166,7 @@ python -m musicpower.gui_app
 Release validation checked editable installation, version metadata and GUI
 imports for both workflows. The PYTHONPATH import was also checked with
 editable `.pth` processing disabled. It did not open a camera/audio session.
-Actual GUI operation is covered by the user-confirmed hardware smoke below.
+Historical v1.0 GUI operation is covered by the user-confirmed hardware smoke below.
 
 One Russian PySide6 window contains an embedded camera preview, a settings
 sidebar and seven status cards: instrument, pitch mode, note, volume,
@@ -169,7 +193,7 @@ Light / Soft Modern layout. Qt renders Russian text using system fonts.
 The GUI presents the shared `MusicSession`; music decisions remain in the
 accepted core.
 
-**Final UI / Demo v0.5 is ACCEPTED.** Current and clean automated suites
+**Final UI / Demo v0.5 was ACCEPTED.** Historical automated suites
 passed **1964 tests** with Python **3.11.16**, PySide6 **6.11.2** and Qt **6.11.2**.
 User-confirmed H3 real GUI acceptance passed **22/22**: embedded camera and
 FluidSynth audio, TWO_HAND / ONE_HAND, NORMAL / SWAPPED, initial instrument,

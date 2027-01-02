@@ -99,6 +99,7 @@ def compute_metrics(trials: list[dict]) -> dict:
     tracking_counts = Counter({key: 0 for key in (*TRACKING_STATUS_KEYS.values(),
                                                  "unspecified", "unrecognized")})
     tracked_unknown_support = tracked_unknown_correct = 0
+    tracked_known_support = tracked_known_false_rejections = 0
 
     has_trial_ids = any("trial_id" in row for row in trials)
     trial_ids = [normalized_trial_id(row.get("trial_id")) for row in trials]
@@ -129,7 +130,7 @@ def compute_metrics(trials: list[dict]) -> dict:
         matrix[label_to_idx[true_name]][label_to_idx[pred_name]] += 1
 
         # Keep the historical label-only matrix reproducible. Only new, explicit
-        # TRACKED evidence qualifies an UNKNOWN target for this separate metric.
+        # TRACKED evidence qualifies a scored row for separate conditional metrics.
         raw_status = row.get("status")
         if raw_status is None or (isinstance(raw_status, str) and not raw_status.strip()):
             tracking_key = "unspecified"
@@ -138,9 +139,13 @@ def compute_metrics(trials: list[dict]) -> dict:
         else:
             tracking_key = "unrecognized"
         tracking_counts[tracking_key] += 1
-        if tracking_key == "tracked" and true_name == "UNKNOWN":
-            tracked_unknown_support += 1
-            tracked_unknown_correct += int(pred_name == "UNKNOWN")
+        if tracking_key == "tracked":
+            if true_name == "UNKNOWN":
+                tracked_unknown_support += 1
+                tracked_unknown_correct += int(pred_name == "UNKNOWN")
+            elif true_name in KNOWN_LABELS:
+                tracked_known_support += 1
+                tracked_known_false_rejections += int(pred_name == "UNKNOWN")
 
         # Attribute exactly the same scored rows, even when latency is absent
         # or invalid. The true label, not the prediction/status, selects a cell.
@@ -277,6 +282,11 @@ def compute_metrics(trials: list[dict]) -> dict:
     report = {
         "tracking_evidence": {
             "status_counts": dict(tracking_counts),
+            "tracked_known_support": tracked_known_support,
+            "tracked_known_false_rejections": tracked_known_false_rejections,
+            "tracked_known_coverage": (tracked_known_support / known_trials if known_trials else None),
+            "tracked_known_false_rejection_rate": (tracked_known_false_rejections / tracked_known_support
+                                                   if tracked_known_support else None),
             "tracked_unknown_support": tracked_unknown_support,
             "tracked_unknown_correct": tracked_unknown_correct,
             "tracked_unknown_rejection_recall": (tracked_unknown_correct / tracked_unknown_support
@@ -467,7 +477,7 @@ def format_markdown_report(report: dict) -> str:
     lines.append("")
 
     evidence = report["tracking_evidence"]
-    lines.append("## 5. Доступность трекинга и отклонение UNKNOWN при наблюдаемой руке")
+    lines.append("## 5. Доступность трекинга и условные показатели отклонения")
     lines.append("")
     lines.append("- **Статусы учтённых строк**: " + ", ".join(
         f"`{name}`: {count}" for name, count in evidence["status_counts"].items()))
@@ -477,6 +487,21 @@ def format_markdown_report(report: dict) -> str:
         rate = evidence[key]
         value = f"{rate * 100:.2f}%" if rate is not None else "НЕТ ДАННЫХ"
         lines.append(f"- **{label} среди явно TRACKED целей UNKNOWN (N={n})**: {value}")
+    known_n = evidence["tracked_known_support"]
+    known_coverage = evidence["tracked_known_coverage"]
+    known_frr = evidence["tracked_known_false_rejection_rate"]
+    coverage_value = f"{known_coverage * 100:.2f}%" if known_coverage is not None else "НЕТ ДАННЫХ"
+    frr_value = f"{known_frr * 100:.2f}%" if known_frr is not None else "НЕТ ДАННЫХ"
+    lines.append(f"- **Покрытие явно TRACKED среди известных жестов**: "
+                 f"{known_n} / {report['known_trials']} ({coverage_value})")
+    lines.append(f"- **FRR среди явно TRACKED известных жестов**: "
+                 f"{evidence['tracked_known_false_rejections']} / {known_n} ({frr_value})")
+    lines.append("")
+    lines.append("Условный FRR учитывает все оценённые строки с известной истинной меткой и явным "
+                 "TRACKED, независимо от наличия замера времени. Ложный отказ — предсказание UNKNOWN; "
+                 "другая известная метка означает ошибку классификации, но не ложный отказ. "
+                 "Исторический FRR по всем известным меткам сохранён; условный показатель зависит "
+                 "от покрытия TRACKED и не заменяет его или исторический FRR.")
     lines.append("")
     lines.append("TRACKED означает полученные пригодные ориентиры, а не независимую проверку позы. "
                  "NOT_DETECTED не доказывает физическое отсутствие руки; INVALID_LANDMARKS означает "
